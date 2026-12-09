@@ -45,7 +45,7 @@ its skills directory per the Codex docs.
 
 ## Which skills to install
 
-Install all nine for the full pipeline, or take what you need:
+Install all ten for the full pipeline, or take what you need:
 
 | I want to... | Install |
 |---|---|
@@ -54,6 +54,7 @@ Install all nine for the full pipeline, or take what you need:
 | Plan multi-shot videos | `story-and-shots` |
 | Keep faces/products consistent | `character-consistency` |
 | Handle dialogue, subtitles, mixing | `dialogue-and-audio` |
+| Edit interviews, talks, and long videos | `editing-existing-footage` |
 | Stitch clips and export | `assembly-and-delivery` |
 | Target a specific generator | `model-adapters` |
 | Review clips before shipping | `video-qa` |
