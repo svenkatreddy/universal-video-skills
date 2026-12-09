@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": {
+    "path": "interview.mp4",
+    "duration_seconds": 1840,
+    "rights": "owned"
+  },
+  "output": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "max_duration_seconds": 60
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "start": 124.2,
+      "end": 131.8,
+      "purpose": "state the problem",
+      "caption": "The first version failed\nin a useful way."
+    },
+    {
+      "id": "proof",
+      "start": 402.0,
+      "end": 418.5,
+      "purpose": "show the test result",
+      "caption": "Three runs gave\nthe same answer."
+    },
+    {
+      "id": "payoff",
+      "start": 905.0,
+      "end": 921.0,
+      "purpose": "land the lesson",
+      "caption": "Small tests beat\nbig rewrites."
+    }
+  ],
+  "captions": {
+    "mode": "burned-in",
+    "max_chars_per_line": 32
+  },
+  "audio": {
+    "loudness_lufs": -14
+  }
+}
