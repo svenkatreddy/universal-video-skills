@@ -18,8 +18,11 @@ CAPTION_MODES = {"burned-in", "sidecar", "none"}
 
 
 def is_number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) \
-        and math.isfinite(value)
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and math.isfinite(value)
 
 
 def parse_ratio(value, errors):
@@ -33,7 +36,8 @@ def parse_ratio(value, errors):
     except ValueError:
         errors.append("output.aspect_ratio must use numbers, like '9:16'")
         return None
-    if width <= 0 or height <= 0:
+    if not math.isfinite(width) or not math.isfinite(height) \
+            or width <= 0 or height <= 0:
         errors.append("output.aspect_ratio values must be positive")
         return None
     return width / height
@@ -44,7 +48,7 @@ def validate(plan):
     if not isinstance(plan, dict):
         return ["edit plan must be a JSON object"], 0.0
 
-    if plan.get("version") != 1:
+    if plan.get("version") != 1 or isinstance(plan.get("version"), bool):
         errors.append("version must be 1")
 
     source = plan.get("source")
@@ -54,7 +58,7 @@ def validate(plan):
     if not isinstance(source.get("path"), str) or not source["path"].strip():
         errors.append("source.path must be a non-empty string")
     rights = source.get("rights")
-    if rights not in RIGHTS:
+    if not isinstance(rights, str) or rights not in RIGHTS:
         errors.append(
             "source.rights must be one of: " + ", ".join(sorted(RIGHTS))
         )
@@ -92,10 +96,11 @@ def validate(plan):
         errors.append("captions must be an object when present")
         captions = {}
     caption_mode = captions.get("mode", "none")
-    if caption_mode not in CAPTION_MODES:
+    if not isinstance(caption_mode, str) or caption_mode not in CAPTION_MODES:
         errors.append(
             "captions.mode must be one of: " + ", ".join(sorted(CAPTION_MODES))
         )
+        caption_mode = "none"
     max_chars = captions.get("max_chars_per_line")
     if max_chars is not None and (
         not isinstance(max_chars, int)

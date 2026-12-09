@@ -11,19 +11,23 @@ use. Edit from that record, not from memory of watching the file once.
 
 ## The workflow
 
-1. **Confirm the source.** Record where the footage came from and the basis
-   for using it: owned, licensed, permission, or public domain. Keep the
-   untouched source separate from every render.
-2. **Transcribe with timestamps.** Speech becomes searchable text with a
+1. **Confirm the source and consent.** Record where the footage came from
+   and the basis for using it: owned, licensed, permission, or public
+   domain. Clear consent from the people in it, and where the footage may
+   be sent for processing. Keep the untouched source separate from every
+   render.
+2. **Review tools before trusting them.** Pin the version, read the entry
+   points, and map file, network, and credential access before installing
+   a skill or running its scripts (`references/tool-and-skill-safety.md`).
+   A cloud recognizer uploads the footage, so that data flow needs
+   approval before transcription, not after.
+3. **Transcribe with timestamps.** Speech becomes searchable text with a
    start and end time for each line. Mark uncertain words instead of
    quietly guessing them (`references/transcript-first.md`).
-3. **Write the edit plan.** Pick segments by timestamp, give each one a
+4. **Write the edit plan.** Pick segments by timestamp, give each one a
    job, and state the output shape before rendering. Validate the plan
    with `scripts/validate_edit_plan.py`
    (`references/edit-plan-and-verification.md`).
-4. **Review tools before trusting them.** Pin the version, read the entry
-   points, and map file, network, and credential access before installing
-   a skill or running its scripts (`references/tool-and-skill-safety.md`).
 5. **Render locally and inspect the result.** Probe the output, check its
    duration, picture size, frame rate, captions, and loudness, then watch
    the joins. A command that exits cleanly has not proved the edit works.

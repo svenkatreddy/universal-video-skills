@@ -25,7 +25,7 @@ the cut before rendering and lets an agent rebuild the same cut later.
       "start": 124.2,
       "end": 131.8,
       "purpose": "state the problem",
-      "caption": "The first version failed in a useful way."
+      "caption": "The first version failed\nin a useful way."
     },
     {
       "id": "proof",

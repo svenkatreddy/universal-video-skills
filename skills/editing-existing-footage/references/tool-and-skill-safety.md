@@ -29,8 +29,10 @@ lead for review, not proof that a tool is safe.
 - Use a dry run or preview when one exists.
 - Watch what files it creates, what network calls it makes, and whether
   the result matches its claims.
-- Keep credentials in the agent or operating system credential store.
-  Never paste them into a skill file, edit plan, or project note.
+- Keep credentials out of the agent during first runs. After review,
+  expose only the least-privilege secret the tool needs, from an
+  operating system or external secret store. Never paste credentials
+  into a skill file, edit plan, or project note.
 
 ## People in the footage
 
