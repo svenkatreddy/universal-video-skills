@@ -29,6 +29,10 @@ what it must not do.** Everything else is commentary.
    (`../model-adapters/SKILL.md`). The grammar is universal; every model has
    quirks.
 
+When a prompt fails, diagnose the root cause and reframe for a new
+aspect ratio without breaking user locks:
+`references/prompt-diagnosis-and-reframe.md`.
+
 ## Rules that don't bend
 
 - **Concrete verbs beat adjectives.** "She strides" beats "she walks

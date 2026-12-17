@@ -10,6 +10,11 @@ pipeline.
 |---|---|---|---|
 | `video-production-walkthrough.md` | `video-production` | One job from brief to delivery, gate by gate | Start here to see how the pack fits together |
 | `production-intake.json` | `video-production` | The five intake answers as a file | Copy the shape for your own job record |
+| `serial-episode-profile.md` | `video-production` | Beat map, clip budget, dub matrix for one narrated episode | Plan a serial episode before generating |
+| `production-graph.json` | `video-production` | Typed nodes, ports, takes, explicit run scope | Validate it with the router skill's graph script |
+| `episode-runtime-audit.md` | `story-and-shots` | Global bible, rhythm audit, shot table for 60 seconds | Prove the episode fits before generating |
+| `model-routing-ledger.md` | `model-adapters` | Estimate, ceiling, actuals with retries counted | Price a run before confirming it |
+| `localization-matrix.md` | `dialogue-and-audio` | Language versions by rung, casting, and status | Decide subtitles, dub, or lip-sync per market |
 | `beat-sheet.md` | `story-and-shots` | Seven beats with seconds budgeted | Model for breaking a story before shot-listing |
 | `storyboard.md` | `story-and-shots` | The same project boarded panel by panel | See how beats become shots with join notes |
 | `character-reference-sheet.md` | `character-consistency` | Reference images plus the verbatim description block | Template for any recurring character or product |

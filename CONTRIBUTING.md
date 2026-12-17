@@ -38,8 +38,8 @@
 ffmpeg-generated synthetic clips: concat happy path, the audio-mismatch
 gate, the output==input guard, contact-sheet generation, arg validation,
 identity-QA's graceful degradation without torch, edit-plan
-validation, skill frontmatter names matching their folders, and every
-example JSON file parsing. Run it before pushing any change to a script:
+validation, skill frontmatter names matching their folders, every
+example JSON file parsing, and production-graph validation. Run it before pushing any change to a script:
 
 ```bash
 bash scripts/smoke-test.sh
@@ -48,7 +48,7 @@ bash scripts/smoke-test.sh
 It needs `ffmpeg`, `ffprobe`, and `python3` on PATH, plus Pillow
 (`pip install Pillow`). Run through `bash` (not `./`) so it works
 without the exec bit: npm tarballs and some GitHub API pushes land
-the file as 0644. All 9 checks must pass; the --frames validation
+the file as 0644. All 10 checks must pass; the --frames validation
 check runs regardless of torch, while the graceful-degradation check
 prints SKIP instead when torch is installed (the graceful path can't
 be exercised with torch present).

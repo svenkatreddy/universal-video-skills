@@ -28,6 +28,10 @@ engineered with words, pictures, and IDs that don't change.
    (`../video-qa/references/continuity.md`). Drift caught at the join is a
    reshoot; drift caught at delivery is a disaster.
 
+Casting discipline, three invariants per lead, turnaround sheets, and
+entity locks for locations, props, and products:
+`references/casting-and-entity-locks.md`.
+
 ## Rules that don't bend
 
 - **One description, frozen.** The moment two shots describe the same face

@@ -81,7 +81,10 @@ routed skill. A gate is a written artifact plus a decision, never a vibe.
    `../dialogue-and-audio/SKILL.md`.
 
 What passes between steps, and where work goes back when a gate fails:
-`references/gates-and-handoffs.md`.
+`references/gates-and-handoffs.md`. For multi-shot jobs, keep the work as a
+production graph with typed nodes, explicit run scope, and take history:
+`references/production-graph-and-takes.md`, validated by
+`scripts/validate_production_graph.py`.
 
 ## Fast track
 
@@ -93,6 +96,22 @@ with `../model-adapters/SKILL.md`, check the result with
 miniature: know the cost, look at the frames, export to spec. Simple
 jobs do not need production ceremony. They still need someone to look at
 the clip before it ships.
+
+## Context budget: load less, on purpose
+
+Every reference loaded costs context and attention. Load by job size:
+
+| Job | Load | Skip |
+|---|---|---|
+| Fast track single clip | This file, `../video-prompt-craft/SKILL.md`, one adapter sheet, `../video-qa/SKILL.md` | Story, consistency, serial, localization references |
+| Full production | This file plus each routed SKILL.md as its step starts, one reference at a time | References for steps not yet reached, other models' adapter sheets |
+| Serial episode | This file, `references/production-profiles.md`, story and consistency SKILL.md files, the asset registry | Editing-existing-footage references, unused adapter sheets |
+| Existing footage | This file, `../editing-existing-footage/SKILL.md`, its transcript reference | Prompt craft and adapter sheets unless new clips are needed |
+
+Rules: never load two adapter sheets for the same shot; never load a
+reference "just in case"; when a step ends, its references are done.
+Ready-made shapes for common jobs, with intake defaults, clip math,
+and budgets: `references/production-profiles.md`.
 
 ## Rules that don't bend
 

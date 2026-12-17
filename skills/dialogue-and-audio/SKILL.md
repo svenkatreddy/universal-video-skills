@@ -27,6 +27,9 @@ be disappointed; depend on native audio and you will be, eventually.
 5. **Mix it.** Dialogue, music, effects balanced; loudness normalized for the
    delivery platform (`references/mix.md`).
 
+Language versions, dubbing rungs, and lip-sync discipline:
+`references/localization-and-lipsync.md`.
+
 ## Rules that don't bend
 
 - **Time the lines.** Every spoken line gets a start and end time in the

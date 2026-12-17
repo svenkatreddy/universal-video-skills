@@ -27,6 +27,26 @@ shots survive into the final cut.
 4. **Write the verdict.** Ship, fix (with the one variable to change), or
    cut. No fourth option, no "maybe it'll work in the edit."
 
+Before generation, audit the plan itself: references, edge contracts,
+aspect parity, duration accounting, media health.
+`references/preflight-audit.md`.
+
+## Cheapest check first
+
+Run QA in cost order and stop at the first failure. Do not spend a
+full review on a clip a cheap check already killed.
+
+1. File facts: duration, dimensions, frame rate, audio streams. Free.
+2. Contact sheet across the full duration, tails included. Seconds.
+3. Embedding triage against the reference, where volume justifies it.
+4. Human watch at full speed with sound, only for clips that passed
+   1 to 3, plus a sample of triage passes.
+
+A failed beat goes back alone. Regenerate only the failed beat, never
+the batch around it, and cache the verdict and prompt in the
+production graph so a passed clip is never re-reviewed or re-rolled
+by accident.
+
 ## Rules that don't bend
 
 - **The brief is the spec.** "It's a nice clip" is not a pass. Does it do

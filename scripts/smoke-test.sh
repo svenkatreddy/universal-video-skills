@@ -9,6 +9,7 @@ CONCAT="$ROOT/skills/assembly-and-delivery/scripts/concat.py"
 SHEET="$ROOT/skills/video-qa/scripts/contact_sheet.py"
 SCORE="$ROOT/skills/video-qa/scripts/identity_score.py"
 EDIT_PLAN="$ROOT/skills/editing-existing-footage/scripts/validate_edit_plan.py"
+GRAPH="$ROOT/skills/video-production/scripts/validate_production_graph.py"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -147,6 +148,35 @@ for example in examples:
 print(f"{len(skills)} skills, {len(examples)} example JSON files OK")
 PY
 pass "frontmatter names and example JSON"
+
+echo "== 10. production graph validation =="
+python3 "$GRAPH" "$ROOT/examples/production-graph.json" \
+  | grep -q "^Valid production graph:" || fail "valid production graph"
+cat > "$TMP/bad-graph.json" <<'JSON'
+{
+  "version": 1,
+  "revision": 2,
+  "run_scope": {"node_ids": ["a"], "all": true},
+  "nodes": [
+    {"id": "a", "type": "video", "state": "ready"},
+    {"id": "a", "type": "hologram", "state": "ready"},
+    {"id": "b", "type": "editor", "state": "ready",
+     "takes": [{"estimated_cost": 1}], "active_take": 5}
+  ],
+  "edges": [
+    {"from": "a", "to": "b", "port": "clip"},
+    {"from": "b", "to": "a", "port": "clip"},
+    {"from": "a", "to": "ghost", "port": "clip"}
+  ]
+}
+JSON
+out=$(python3 "$GRAPH" "$TMP/bad-graph.json" 2>&1 || true)
+echo "$out" | grep -q "duplicate node id" || fail "graph id check"
+echo "$out" | grep -q "unknown node type" || fail "graph type check"
+echo "$out" | grep -q "cycle" || fail "graph cycle check"
+echo "$out" | grep -q "ambiguous" || fail "graph scope check"
+echo "$out" | grep -q "active_take" || fail "graph take check"
+pass "production graph validation"
 
 echo ""
 echo "ALL SMOKE TESTS PASSED"

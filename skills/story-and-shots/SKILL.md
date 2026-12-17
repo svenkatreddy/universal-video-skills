@@ -23,7 +23,10 @@ is your job, and it gets planned before anyone touches a prompt.
 4. **Gate it.** Run the quality gates (`references/quality-gates.md`): style
    proof first, asset lock before generation, beat cards that each carry one
    clear visual change. Max two revision rounds per gate, then move on.
-5. **Fast-track the simple stuff.** One product shot, one establishing clip?
+5. **Serial and format work.** Hooks, escalation, cliffhangers, adaptation,
+   the runtime audit, and format recipes (short drama, motion comic, music
+   video, commerce, game trailer): `references/serial-and-adaptation.md`.
+6. **Fast-track the simple stuff.** One product shot, one establishing clip?
    Skip the ceremony (`quality-gates.md` has the short path). Process should
    scale down, not just up.
 
