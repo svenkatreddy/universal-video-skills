@@ -9,6 +9,7 @@ CONCAT="$ROOT/skills/assembly-and-delivery/scripts/concat.py"
 SHEET="$ROOT/skills/video-qa/scripts/contact_sheet.py"
 SCORE="$ROOT/skills/video-qa/scripts/identity_score.py"
 EDIT_PLAN="$ROOT/skills/editing-existing-footage/scripts/validate_edit_plan.py"
+GRAPH="$ROOT/skills/video-production/scripts/validate_production_graph.py"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -108,6 +109,74 @@ echo "$out" | grep -q "duplicate segment id" || fail "edit plan id check"
 echo "$out" | grep -q "do not match aspect_ratio" \
   || fail "edit plan aspect check"
 pass "edit plan validation"
+
+echo "== 9. skill frontmatter names and example JSON =="
+python3 - "$ROOT" <<'PY' || fail "frontmatter or example JSON check"
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+skills = sorted((root / "skills").glob("*/SKILL.md"))
+if not skills:
+    print("no skills found")
+    sys.exit(1)
+for skill in skills:
+    lines = skill.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].strip() != "---":
+        print(f"{skill}: missing frontmatter")
+        sys.exit(1)
+    name = None
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if line.startswith("name:"):
+            name = line.split(":", 1)[1].strip().strip('"').strip("'")
+    if name != skill.parent.name:
+        print(f"{skill}: name {name!r} != folder {skill.parent.name!r}")
+        sys.exit(1)
+examples = sorted((root / "examples").glob("*.json"))
+if not examples:
+    print("no example JSON found")
+    sys.exit(1)
+for example in examples:
+    try:
+        json.loads(example.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        print(f"{example}: invalid JSON: {err}")
+        sys.exit(1)
+print(f"{len(skills)} skills, {len(examples)} example JSON files OK")
+PY
+pass "frontmatter names and example JSON"
+
+echo "== 10. production graph validation =="
+python3 "$GRAPH" "$ROOT/examples/production-graph.json" \
+  | grep -q "^Valid production graph:" || fail "valid production graph"
+cat > "$TMP/bad-graph.json" <<'JSON'
+{
+  "version": 1,
+  "revision": 2,
+  "run_scope": {"node_ids": ["a"], "all": true},
+  "nodes": [
+    {"id": "a", "type": "video", "state": "ready"},
+    {"id": "a", "type": "hologram", "state": "ready"},
+    {"id": "b", "type": "editor", "state": "ready",
+     "takes": [{"estimated_cost": 1}], "active_take": 5}
+  ],
+  "edges": [
+    {"from": "a", "to": "b", "port": "clip"},
+    {"from": "b", "to": "a", "port": "clip"},
+    {"from": "a", "to": "ghost", "port": "clip"}
+  ]
+}
+JSON
+out=$(python3 "$GRAPH" "$TMP/bad-graph.json" 2>&1 || true)
+echo "$out" | grep -q "duplicate node id" || fail "graph id check"
+echo "$out" | grep -q "unknown node type" || fail "graph type check"
+echo "$out" | grep -q "cycle" || fail "graph cycle check"
+echo "$out" | grep -q "ambiguous" || fail "graph scope check"
+echo "$out" | grep -q "active_take" || fail "graph take check"
+pass "production graph validation"
 
 echo ""
 echo "ALL SMOKE TESTS PASSED"

@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+- Optimization pass: context budget in the router (what to load per
+  job size, what to skip), production profiles reference (serial
+  narrated episode, single short, multi-language dub pack, talking-head
+  edit, product clip) with clip math, attempt caps, and deliverables,
+  cheapest-first QA order with regenerate-only-the-failed-beat, attempt
+  caps and stop rules in model routing, series-level asset registry,
+  and a serial episode example. Examples now total 26 files.
+
+- Production discipline across the pack: a production graph reference
+  with typed nodes, ports, stale marking, explicit run scope, provider
+  pinning, take history with per-take cost, and a graph validator
+  script with smoke-test coverage. New references for serial episodes
+  and adaptation with a runtime audit, blocking and action with 3D
+  previz, casting and entity locks, model routing and cost ledgers,
+  localization and lip-sync, preflight audit before spending, and
+  prompt diagnosis with aspect reframing. Four new examples: production
+  graph, episode runtime audit, model routing ledger, and localization
+  matrix. Examples grew to 25 files in that step.
+
+- New skill `video-production`: the all-in-one entry point. One intake,
+  a routing table from starting point to the skill that owns each step,
+  five gates (plan; rights and budget; per-clip QA; assembly verified as
+  a file; delivery), a fast track for single-clip jobs, and reference
+  files on intake, handoff artifacts, and failure routing. It routes and
+  holds gates; it does not duplicate the craft in the other ten skills.
+- Examples grew from 5 files to 21, covering all eleven skills, with an
+  index at `examples/README.md`: an end-to-end walkthrough and intake
+  record, beat sheet, negative-prompt hardening, cinematic setups,
+  character reference sheet, voiceover script, subtitles, mix notes,
+  transcript scoring, one brief translated for three models, a Veo
+  session plan, QA verdicts, assembly commands, and a delivery
+  checklist with export specs.
+- `smoke-test.sh`: new ninth check. Every `skills/*/SKILL.md` frontmatter
+  name must match its folder, and every `examples/*.json` must parse.
 - New skill `editing-existing-footage`: transcript-first editing, a JSON
   edit plan with a validator script, local render verification,
   short-form repurposing, style presets, code-rendered motion,

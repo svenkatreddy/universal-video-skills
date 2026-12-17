@@ -45,10 +45,11 @@ its skills directory per the Codex docs.
 
 ## Which skills to install
 
-Install all ten for the full pipeline, or take what you need:
+Install all eleven for the full pipeline, or take what you need:
 
 | I want to... | Install |
 |---|---|
+| Run a whole video job end to end | `video-production` (plus the skills it routes to) |
 | Write better video prompts | `video-prompt-craft` |
 | Direct camera, light, style | `cinematic-direction` |
 | Plan multi-shot videos | `story-and-shots` |
