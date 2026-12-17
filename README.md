@@ -1,10 +1,11 @@
 # Universal Video Skills
 
-A skill pack for AI agents that make video. Nine skills covering the whole
+A skill pack for AI agents that make video. Ten skills covering the whole
 job: writing prompts, directing the camera, planning multi-shot stories,
-keeping faces consistent, handling dialogue and audio, stitching the final
-cut, checking the result before it ships, and an end-to-end Veo web
-workflow for when Google's Flow is the backend.
+keeping faces consistent, handling dialogue and audio, editing footage
+that already exists, stitching the final cut, checking the result before
+it ships, and an end-to-end Veo web workflow for when Google's Flow is
+the backend.
 
 The one thing it refuses to do: lock you into a single video model. Write
 the prompt once, then translate it for whichever generator you're using
@@ -27,7 +28,7 @@ continuity discipline, the review gates, the assembly scripts were all rewritten
 from scratch, in plain English, with the model-specific bits isolated in
 adapter sheets that are dated and honest about going stale.
 
-## The nine skills
+## The ten skills
 
 | Skill | What it does |
 |---|---|
@@ -36,13 +37,14 @@ adapter sheets that are dated and honest about going stale.
 | `story-and-shots` | Beats, shot lists, storyboards, review gates, fast-track for simple jobs |
 | `character-consistency` | Asset registry, reference sheets, verbatim descriptions: no face drift |
 | `dialogue-and-audio` | Voiceover writing and casting, subtitles, mixing |
+| `editing-existing-footage` | Transcript-first cuts, edit plans, local render checks, short-form repurposing, style presets |
 | `assembly-and-delivery` | ffmpeg stitching, transitions, titles, watermarks, platform exports (16:9/9:16/1:1) |
 | `model-adapters` | Per-model translation sheets: Muse, Veo, Sora, Kling, Runway, Pika, Luma, Hailuo |
 | `video-qa` | Per-shot checklists, frame evidence, continuity across joins, written verdicts |
 | `muse-google-veo-web` | End-to-end Veo via Google Flow on the web: setup, prompting, browser ops, full-duration QA, stitching |
 
 Each skill is a thin `SKILL.md` that routes into deep reference files.
-Install all nine or just the ones you need. They're self-contained and
+Install all ten or just the ones you need. They're self-contained and
 cross-link with relative paths.
 
 ## Quick start
@@ -61,7 +63,8 @@ Per-agent install paths (Claude Code, Muse, Gemini CLI, Grok, Cursor…)
 are in [docs/install.md](docs/install.md).
 
 Then look at the [examples](examples/): a finished shot-brief, its JSON
-version, a storyboard, and an asset registry from a small sample project.
+version, a storyboard, an asset registry, and an edit plan from a small
+sample project.
 They're the fastest way to see how the pieces fit.
 
 ## The workflow, in one paragraph
@@ -71,8 +74,10 @@ style before generating anything, write each shot as a timed brief with a
 negative block, translate the brief through the target model's adapter,
 generate, review every clip against its brief with frame evidence, stitch
 with the concat script, mix the audio, subtitle everything, export per
-platform. The skills walk you through each step; the gates tell you when
-to move on.
+platform. When the footage already exists, start from a timestamped
+transcript, write the edit plan, render locally, and verify the file you
+made. The skills walk you through each step; the gates tell you when to
+move on.
 
 ## Honest limits
 

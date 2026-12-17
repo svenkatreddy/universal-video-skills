@@ -8,6 +8,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CONCAT="$ROOT/skills/assembly-and-delivery/scripts/concat.py"
 SHEET="$ROOT/skills/video-qa/scripts/contact_sheet.py"
 SCORE="$ROOT/skills/video-qa/scripts/identity_score.py"
+EDIT_PLAN="$ROOT/skills/editing-existing-footage/scripts/validate_edit_plan.py"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -80,6 +81,33 @@ else
   echo "$out" | grep -q "pip install" || fail "graceful dep message"
   pass "graceful dep message"
 fi
+
+echo "== 8. edit plan validation =="
+python3 "$EDIT_PLAN" "$ROOT/examples/edit-plan.json" \
+  | grep -q "^Valid edit plan:" || fail "valid edit plan"
+cat > "$TMP/bad-edit-plan.json" <<'JSON'
+{
+  "version": 1,
+  "source": {"path": "talk.mp4", "duration_seconds": 120, "rights": "unknown"},
+  "output": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1080,
+    "max_duration_seconds": 30
+  },
+  "segments": [
+    {"id": "a", "start": 10, "end": 8, "purpose": "broken"},
+    {"id": "a", "start": 20, "end": 55, "purpose": "too long"}
+  ],
+  "captions": {"mode": "burned-in", "max_chars_per_line": 32}
+}
+JSON
+out=$(python3 "$EDIT_PLAN" "$TMP/bad-edit-plan.json" 2>&1 || true)
+echo "$out" | grep -q "source.rights" || fail "edit plan rights check"
+echo "$out" | grep -q "duplicate segment id" || fail "edit plan id check"
+echo "$out" | grep -q "do not match aspect_ratio" \
+  || fail "edit plan aspect check"
+pass "edit plan validation"
 
 echo ""
 echo "ALL SMOKE TESTS PASSED"

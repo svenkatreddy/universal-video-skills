@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- New skill `editing-existing-footage`: transcript-first editing, a JSON
+  edit plan with a validator script, local render verification,
+  short-form repurposing, style presets, code-rendered motion,
+  reference-motion notes, and tool safety review. Includes
+  `examples/edit-plan.json`.
+
 - `stitching.md`: the transcode fix-up now covers silent clips. The old
   single command could not fix a silent odd clip (ffmpeg will not invent
   an audio stream for `-c:a`), so the concat gate kept failing after
