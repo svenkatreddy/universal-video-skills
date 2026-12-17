@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- New skill `video-production`: the all-in-one entry point. One intake,
+  a routing table from starting point to the skill that owns each step,
+  five gates (plan; rights and budget; per-clip QA; assembly verified as
+  a file; delivery), a fast track for single-clip jobs, and reference
+  files on intake, handoff artifacts, and failure routing. It routes and
+  holds gates; it does not duplicate the craft in the other ten skills.
+- Examples grew from 5 files to 21, covering all eleven skills, with an
+  index at `examples/README.md`: an end-to-end walkthrough and intake
+  record, beat sheet, negative-prompt hardening, cinematic setups,
+  character reference sheet, voiceover script, subtitles, mix notes,
+  transcript scoring, one brief translated for three models, a Veo
+  session plan, QA verdicts, assembly commands, and a delivery
+  checklist with export specs.
+- `smoke-test.sh`: new ninth check. Every `skills/*/SKILL.md` frontmatter
+  name must match its folder, and every `examples/*.json` must parse.
 - New skill `editing-existing-footage`: transcript-first editing, a JSON
   edit plan with a validator script, local render verification,
   short-form repurposing, style presets, code-rendered motion,

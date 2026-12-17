@@ -109,5 +109,44 @@ echo "$out" | grep -q "do not match aspect_ratio" \
   || fail "edit plan aspect check"
 pass "edit plan validation"
 
+echo "== 9. skill frontmatter names and example JSON =="
+python3 - "$ROOT" <<'PY' || fail "frontmatter or example JSON check"
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+skills = sorted((root / "skills").glob("*/SKILL.md"))
+if not skills:
+    print("no skills found")
+    sys.exit(1)
+for skill in skills:
+    lines = skill.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].strip() != "---":
+        print(f"{skill}: missing frontmatter")
+        sys.exit(1)
+    name = None
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if line.startswith("name:"):
+            name = line.split(":", 1)[1].strip().strip('"').strip("'")
+    if name != skill.parent.name:
+        print(f"{skill}: name {name!r} != folder {skill.parent.name!r}")
+        sys.exit(1)
+examples = sorted((root / "examples").glob("*.json"))
+if not examples:
+    print("no example JSON found")
+    sys.exit(1)
+for example in examples:
+    try:
+        json.loads(example.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        print(f"{example}: invalid JSON: {err}")
+        sys.exit(1)
+print(f"{len(skills)} skills, {len(examples)} example JSON files OK")
+PY
+pass "frontmatter names and example JSON"
+
 echo ""
 echo "ALL SMOKE TESTS PASSED"

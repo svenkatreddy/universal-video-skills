@@ -1,0 +1,41 @@
+{
+  "gates": {
+    "assembly": "pending",
+    "delivery": "pending",
+    "per_clip_qa": "pending",
+    "plan": "approved: 4 beats, 4 shots, join notes written",
+    "rights_and_budget": "cleared: nothing to license except music, 12 generation ceiling"
+  },
+  "intake": {
+    "backend": "text-to-video generator, model picked at adapter step",
+    "budget": {
+      "max_generations": 12,
+      "retry_allowance": "about two attempts per shot",
+      "tier": "cheap for drafts, standard for finals"
+    },
+    "exists_already": "one-line brief, no script, no footage",
+    "rights": {
+      "footage": "none used",
+      "likeness": "none",
+      "music": "licensed track, picked before assembly"
+    },
+    "target": {
+      "aspect_ratio": "9:16",
+      "length_seconds": 30,
+      "platform": "vertical social"
+    }
+  },
+  "job": "refillable bottle day clip",
+  "notes": "Cap counter must stay blank in generation. Numerals get added in post if needed.",
+  "route": [
+    "story-and-shots",
+    "character-consistency",
+    "video-prompt-craft",
+    "cinematic-direction",
+    "model-adapters",
+    "video-qa",
+    "dialogue-and-audio",
+    "assembly-and-delivery"
+  ],
+  "skipped_on_purpose": []
+}
