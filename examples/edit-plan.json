@@ -3,7 +3,9 @@
   "source": {
     "path": "interview.mp4",
     "duration_seconds": 1840,
-    "rights": "owned"
+    "rights": "owned",
+    "consent": "confirmed by the speaker",
+    "processing": "local only"
   },
   "output": {
     "aspect_ratio": "9:16",

@@ -11,7 +11,9 @@ the cut before rendering and lets an agent rebuild the same cut later.
   "source": {
     "path": "interview.mp4",
     "duration_seconds": 1840,
-    "rights": "owned"
+    "rights": "owned",
+    "consent": "confirmed by the speaker",
+    "processing": "local only"
   },
   "output": {
     "aspect_ratio": "9:16",
@@ -51,8 +53,9 @@ Validate it before rendering:
 python3 scripts/validate_edit_plan.py edit-plan.json
 ```
 
-The validator checks the basics that are cheap to get wrong: rights are
-stated, segment ids are unique, times run forward without overlap, the
+The validator checks the basics that are cheap to get wrong: rights,
+consent, and processing destination are stated, the source duration is
+present, segment ids are unique, times run forward without overlap, the
 total fits the stated limit, captions exist when the plan asks for them,
 and the picture size matches the stated aspect ratio.
 

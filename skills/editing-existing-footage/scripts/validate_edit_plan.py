@@ -62,11 +62,13 @@ def validate(plan):
         errors.append(
             "source.rights must be one of: " + ", ".join(sorted(RIGHTS))
         )
+    for field in ("consent", "processing"):
+        value = source.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"source.{field} must be a non-empty string")
     source_duration = source.get("duration_seconds")
-    if source_duration is not None and (
-        not is_number(source_duration) or source_duration <= 0
-    ):
-        errors.append("source.duration_seconds must be positive when present")
+    if not is_number(source_duration) or source_duration <= 0:
+        errors.append("source.duration_seconds must be a positive number")
         source_duration = None
 
     output = plan.get("output")
@@ -178,7 +180,7 @@ def validate(plan):
                         )
                         break
 
-    if max_duration is not None and total > max_duration:
+    if max_duration is not None and round(total, 6) > max_duration:
         errors.append(
             f"segments total {total:.1f}s, over the {max_duration:g}s limit"
         )
