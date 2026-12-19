@@ -1,6 +1,6 @@
 # Examples
 
-Worked examples for all eleven skills. Most follow two small fictional
+Worked examples for all twelve skills. Most follow two small fictional
 projects, a night market short and a refillable bottle clip, so the same
 material can be traced from beat sheet to delivery checklist. Read the
 row for the skill you are learning, or read top to bottom for the whole
@@ -30,6 +30,9 @@ pipeline.
 | `edit-plan.json` | `editing-existing-footage` | Validated edit plan with rights and consent | Run it through the skill's validator script |
 | `model-adapter-translation.md` | `model-adapters` | One brief translated for three models | See what changes per model and what must not |
 | `veo-session-plan.md` | `muse-google-veo-web` | Clip list, attempt budget, session order | Plan spend before opening the browser |
+| `muse-video-2-multishot.md` | `muse-video-2` | Timed three-shot prompt with dialogue and references | Copy the shot-spec shape for multi-shot clips |
+| `muse-video-2-extension-chain.md` | `muse-video-2` | Six-hop chain plan with seam rules and cost ledger | Price a chain before starting it |
+| `muse-video-2-edit-prompts.md` | `muse-video-2` | Edit prompts with keep-lists for existing footage | Restyle or swap without a reshoot |
 | `qa-verdict-report.md` | `video-qa` | Ship, fix, and cut verdicts with frame evidence | The written record every clip should get |
 | `assembly-commands.md` | `assembly-and-delivery` | Probe, trim, concat, loudness, verify, export | Command sequence for stitching passed clips |
 | `delivery-checklist.md` | `assembly-and-delivery` | Export specs and the final gate checklist | Tick it on the exported files, not the session |

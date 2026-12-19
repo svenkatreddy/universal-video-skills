@@ -45,7 +45,7 @@ its skills directory per the Codex docs.
 
 ## Which skills to install
 
-Install all eleven for the full pipeline, or take what you need:
+Install all twelve for the full pipeline, or take what you need:
 
 | I want to... | Install |
 |---|---|
@@ -60,6 +60,7 @@ Install all eleven for the full pipeline, or take what you need:
 | Target a specific generator | `model-adapters` |
 | Review clips before shipping | `video-qa` |
 | Generate video with Veo on the web | `muse-google-veo-web` |
+| Generate, extend, or edit with Muse Video 2 | `muse-video-2` |
 
 Each skill is self-contained: its `SKILL.md` routes to its own references,
 and cross-skill links are relative, so installing a subset never breaks.

@@ -1,45 +1,55 @@
-# Muse (Adapter)
+# Muse Video 2 (Adapter)
 
-_Last verified: 2026-10-08. Muse is Meta's AI assistant; its built-in media
-generation is the target here, not a standalone video model page._
+_Last verified: 2026-12-17. Muse Video 2 launched 2026-12-16. Specs
+and prices are moving; verify before budgeting. Full workflow:
+`../../muse-video-2/SKILL.md`._
 
 ## In one line
 
-Video generation as an agent tool: the assistant generates clips inside a
-working session, so prompting, verification, and iteration happen in one
-loop.
-
-## Prompt quirks
-
-- Short clips (~10 seconds). Plan in segments and stitch, don't
-  wish for long takes.
-- Works well from the shot-brief grammar in prose; keep prompts ASCII-only
-  (non-ASCII filenames and text have caused upstream rejections).
-- Reference images help continuity; pass the same character references
-  every time.
-- It can't hear audio or see motion the way you do, so verify results with
-  extracted frames, not assumptions.
+Meta's video model: 4 to 30 second clips at 720p with native synced
+audio, multi-shot prompts, reference-driven consistency, extension
+chaining, and video-to-video editing, billed per second.
 
 ## Hard limits
 
-- Clip length caps around ~10s. Verify current limits in-session; they
-  change.
-- Face identity across clips is weak: lean hard on the asset registry and
-  verbatim descriptions.
-- Assume no reliable native dialogue sync; plan voiceover in post.
+- Duration 4 to 30 seconds, whole seconds, default 10. Around 10
+  seconds is the multi-shot sweet spot; past 20, shots drop or reorder.
+- 720p only. Six ratios: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9.
+- References per request: 20 images, 5 videos, 5 audio clips. Tags
+  `@Image1`, `@Video1`, `@Audio1` are case-sensitive.
+- Input video: MP4 or MOV, exact output size, exactly 24fps, no
+  rotation metadata, 4 seconds minimum each, 30 seconds total.
+- Price: $0.08 per output second plus $0.08 per input second on edits
+  and extensions. A 30 second edit is $4.80, not $2.40.
+
+## Prompt quirks
+
+- Shot-spec order: reference binding, set, camera size and one move,
+  named light source, time-coded beats, quoted dialogue with speaker
+  named, sound bed.
+- Observable action beats emotion words. "Presses her lips together"
+  works; "tries not to laugh" invents filler sounds.
+- Timed shots for multi-shot: "Shot 2 (5 to 10s): cut to close-up".
+  Cut timing lands within about a second of the prompt, not exact.
+- No negative field. Exclusions go in the prompt: exact headcount,
+  no music, no speech, no extra people.
+- Short named text renders; unnamed text scribbles. Factual graphics
+  belong in reference stills, not in words.
 
 ## Good at / weak at
 
-- Good at: quick iteration inside an agent session, following concrete
-  visual instructions, stylized looks.
-- Weak at: long takes, face lock across segments, readable on-screen text,
-  complex multi-object physics.
+- Good at: multi-shot dialogue scenes, character consistency from
+  reference sheets, editing existing footage, volume on a budget.
+- Weak at: fast-motion melting, counting and hands, dense physics,
+  frame-exact cuts, anything needing native output above 720p.
 
 ## Translating a shot-brief
 
-- Split anything over ~10s into segments first (story-and-shots does this
-  naturally).
-- Keep the beats tight: 2–3 timed chunks per clip max.
-- Paste the negative block inline as an `Avoid:` line.
-- After generation, extract frames at clip boundaries and check the joins
-  before accepting the clip (video-qa).
+- Merge adjacent beats into one 10 to 15 second multi-shot prompt
+  when the scene, cast, and set stay constant. Split at scene changes.
+- Attach the character sheet and voice sample on every generation,
+  including extension hops. The model remembers nothing.
+- Quote dialogue once, name the speaker, state the sound bed.
+- Price input seconds before editing or extending; trim sources first.
+- QA cut timing, last two seconds, hands, text, and voice identity
+  before accepting the clip (`../../video-qa/SKILL.md`).
