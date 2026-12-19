@@ -28,7 +28,7 @@ in, model-ready instructions out.
 
 | Adapter | File | Best for |
 |---------|------|----------|
-| Muse (Meta) | `references/muse.md` | Agent-driven generation inside Muse |
+| Muse Video 2 (Meta) | `references/muse.md` | Multi-shot, references, extension, edits; full skill at `../muse-video-2/SKILL.md` |
 | Gemini / Veo (Google) | `references/gemini-veo.md` | Dialogue-heavy, JSON-structured prompts |
 | Sora (OpenAI) | `references/sora.md` | Long coherent takes, storyboards |
 | Kling | `references/kling.md` | Realistic motion, camera controls |

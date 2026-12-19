@@ -2,12 +2,13 @@
 
 ![A video production studio with a storyboard wall, editing timeline, and scenes from many genres](assets/hero.webp)
 
-A skill pack for AI agents that make video. Eleven skills cover the whole
+A skill pack for AI agents that make video. Twelve skills cover the whole
 job: an all-in-one router that runs a job from brief to delivery, prompt
 writing, camera direction, multi-shot story planning, character
 consistency, dialogue and audio, editing footage that already exists,
 stitching the final cut, checking the result before it ships, and an
-end-to-end Veo web workflow for when Google's Flow is the backend.
+end-to-end Veo web workflow, and a Muse Video 2 workflow for
+multi-shot clips, extension chains, and edits of existing footage.
 
 The one thing it refuses to do: lock you into a single video model. Write
 the prompt once, then translate it for whichever generator you are using
@@ -32,7 +33,7 @@ continuity discipline, the review gates, and the assembly scripts are
 written in plain English, with the model-specific bits isolated in adapter
 sheets that are dated and honest about going stale.
 
-## The eleven skills
+## The twelve skills
 
 | Skill | What it does |
 | --- | --- |
@@ -47,9 +48,10 @@ sheets that are dated and honest about going stale.
 | `model-adapters` | Per-model translation sheets: Muse, Veo, Sora, Kling, Runway, Pika, Luma, Hailuo |
 | `video-qa` | Per-shot checklists, frame evidence, continuity across joins, written verdicts |
 | `muse-google-veo-web` | End-to-end Veo via Google Flow on the web: setup, prompting, browser ops, full-duration QA, stitching |
+| `muse-video-2` | Meta Muse Video 2: multi-shot prompts, references, extension chains, video edits, native dialogue, per-second cost control |
 
 Each skill is a thin `SKILL.md` that routes into deep reference files.
-Install all eleven or just the ones you need. They are self-contained and
+Install all twelve or just the ones you need. They are self-contained and
 cross-link with relative paths.
 
 ## Quick start
