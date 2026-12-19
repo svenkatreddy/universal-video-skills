@@ -1,9 +1,9 @@
 # Example: Assembly Commands (assembly-and-delivery)
 
 The ffmpeg steps for the bottle clip from
-`video-production-walkthrough.md`: four clips, one music bed, one master,
-two exports. Commands assume clips already passed QA and share
-dimensions, frame rate, and codec. When they do not, normalize first;
+`video-production-walkthrough.md`: four clips, one music bed, one ambience
+bed, one master, two exports. Commands assume clips already passed QA and
+share dimensions, frame rate, and codec. When they do not, normalize first;
 the stitching reference in the skill covers the silent-clip and mismatch
 cases.
 
@@ -43,11 +43,19 @@ python3 skills/assembly-and-delivery/scripts/concat.py \
 It refuses silent-plus-audio mixes on purpose. Fix the odd clip, do not
 work around the gate.
 
-## 4. Lay music and set loudness
+## 4. Lay music and ambience, set loudness
+
+The walkthrough's sound plan is a licensed music bed with tap and train
+ambience under it, plus the cap click added in post. Those live in
+`ambience-bed.wav`, mixed under the music here. The clips' own generated
+audio is not mapped: it was muted at the mix stage and rebuilt from real
+effects, so nothing intended is lost by leaving it out.
 
 ```bash
-ffmpeg -i picture.mp4 -i music-bed.wav \
-  -filter_complex "[1:a]loudnorm=I=-14:TP=-1:LRA=11[a]" \
+ffmpeg -i picture.mp4 -i music-bed.wav -i ambience-bed.wav \
+  -filter_complex "[2:a]volume=-12dB[amb]; \
+    [1:a][amb]amix=inputs=2:normalize=0, \
+    loudnorm=I=-14:TP=-1:LRA=11[a]" \
   -map 0:v -map "[a]" -c:v copy -shortest master.mp4
 ```
 

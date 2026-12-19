@@ -24,8 +24,11 @@ so no two characters can be confused at thumbnail size:
 2. A signature garment with a fixed color and material.
 3. One prop, scar, accessory, or marking that is always present.
 
-Invariants go into every prompt verbatim, alongside the reference
-images. If a generated shot loses an invariant, it fails QA even if
+Invariants travel with every shot that uses the character, in the
+form the mode accepts: pasted verbatim into a text-to-video prompt, or
+carried by the reference image in image-to-video and reference modes,
+where the prompt names them only as what must hold during the motion.
+If a generated shot loses an invariant, it fails QA even if
 it is beautiful. Supporting characters get at least one invariant;
 background crowds get a palette and a density, not faces.
 
@@ -47,11 +50,16 @@ is not a casting decision; it is a rights problem.
 
 The project lock is a small record: entity IDs in scope, the shared
 style prompt, the palette, and the reference asset for each entity.
-Every downstream generation receives the relevant slice: identity
-text plus reference images for the entities in that shot. When the
-lock changes, downstream nodes are stale (see the production graph
-reference in `video-production`) and get re-run or explicitly
-accepted. Editing a lock silently mid-episode is how a character
+Every downstream generation that uses a locked entity receives the
+relevant slice, shaped by the selected mode's input contract:
+identity text for text-to-video, which takes no reference images;
+reference images plus motion and preserve notes for image-to-video
+and reference modes that accept them. Never wire a reference image
+into a mode that cannot take one. A pure one-off shot with no
+recurring entity needs no lock at all, which is what keeps the fast
+track fast. When the lock changes, downstream nodes are stale (see
+the production graph reference in `video-production`) and get
+re-run or explicitly accepted. Editing a lock silently mid-episode is how a character
 changes coats between scenes.
 
 Voice is part of casting. One locked voice per speaker, recorded in

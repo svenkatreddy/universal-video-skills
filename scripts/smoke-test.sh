@@ -127,11 +127,16 @@ for skill in skills:
         print(f"{skill}: missing frontmatter")
         sys.exit(1)
     name = None
+    closed = False
     for line in lines[1:]:
         if line.strip() == "---":
+            closed = True
             break
         if line.startswith("name:"):
             name = line.split(":", 1)[1].strip().strip('"').strip("'")
+    if not closed:
+        print(f"{skill}: frontmatter never closes")
+        sys.exit(1)
     if name != skill.parent.name:
         print(f"{skill}: name {name!r} != folder {skill.parent.name!r}")
         sys.exit(1)

@@ -49,7 +49,7 @@ Install all eleven for the full pipeline, or take what you need:
 
 | I want to... | Install |
 |---|---|
-| Run a whole video job end to end | `video-production` (plus the skills it routes to) |
+| Run a whole video job end to end | `video-production` (plus the skills it routes to, and `examples/`, see below) |
 | Write better video prompts | `video-prompt-craft` |
 | Direct camera, light, style | `cinematic-direction` |
 | Plan multi-shot videos | `story-and-shots` |
@@ -61,5 +61,13 @@ Install all eleven for the full pipeline, or take what you need:
 | Review clips before shipping | `video-qa` |
 | Generate video with Veo on the web | `muse-google-veo-web` |
 
-Each skill is self-contained: its `SKILL.md` routes to its own references,
-and cross-skill links are relative, so installing a subset never breaks.
+Each skill's `SKILL.md` routes to its own references, and cross-skill
+links are relative, so keep the skill folders side by side in one
+directory and install the skills a route points to, not just the router.
+The router also links to two worked examples outside its own folder
+(`../../examples/production-intake.json` and
+`../../examples/video-production-walkthrough.md`), so copy the repo's
+`examples/` directory next to the directory that holds the skill
+folders: if the router lands at `~/.claude/skills/video-production/`,
+the examples belong at `~/.claude/examples/`. Skip that step and those
+two links point at files that are not there.

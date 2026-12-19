@@ -12,8 +12,13 @@ and it changes project files only when asked.
    none cleanly. Distill to one primary move per shot; secondary
    motion belongs to the subject or the environment.
 2. **Unanchored subject.** A character described from memory drifts.
-   Rebind the prompt to the entity lock: invariants verbatim plus
-   reference images wired in. Adjectives are not identity.
+   Rebind the prompt to the entity lock, in the form the mode takes:
+   text-to-video pastes the frozen description and invariants
+   verbatim; image-to-video attaches the reference image and
+   describes only the motion, naming the invariants in Preserve as
+   what must hold while things move. Restating static appearance
+   next to its own reference image invites the model to reinvent it
+   (`i2v-prompting.md`). Adjectives are not identity.
 3. **Still-image quality spam.** Words like masterpiece, ultra
    detailed, and 8k describe a photograph, not a moving shot.
    Replace them with motion, physics, and camera velocity: what
@@ -52,20 +57,29 @@ do not quietly edit it away.
   where the eye lands first. A reframe is a new composition that
   reuses material, not a smaller copy of the old one.
 
-## Asset tokens and preset snippets
+## Asset IDs and preset snippets
 
-Reference assets by token in prompts and plans, for example
-`@mara-01`, `@market-wide`, `@bottle-hero`, resolved against the
-asset registry before generation. Tokens make missing references
-findable by search instead of by failed jobs, and they survive
-renames better than pasted file paths.
+Plans and briefs cite assets by their plain registry ID, for example
+`mara-01`, `market-wide`, `bottle-hero`. The ID is bookkeeping for
+humans and tools; it is not prompt text, and no generator resolves
+it for you. Before generation, resolve each ID yourself against the
+registry: paste the frozen description where text carries identity,
+attach the registered reference image where the mode accepts one.
+Sending an unresolved ID, or an `@`-style token no adapter sheet
+documents for that backend, sends the model a name with nothing
+behind it and quietly drops the lock. Cited IDs still make missing
+references findable by search instead of by failed jobs.
 
 Style presets work as named snippets: a preset appends a delimited
 block of prompt text (palette, lens, grain, rhythm) and removing the
 preset removes exactly that block. Bookkeeping matters. A prompt
 that accretes three half-remembered style blocks from three
-experiments is a prompt nobody can debug. One active style preset
-per shot, named in the shot record, removable in one step.
+experiments is a prompt nobody can debug. The preset is the project's
+one style lens, chosen once for the whole project and recorded by
+name in every shot record, removable in one step. Shots do not each
+pick their own; a different preset per shot is a different look per
+shot. Changing the preset mid-project is a project decision, and
+shots already made under the old one get re-checked against it.
 
 ## The diagnosis deliverable
 

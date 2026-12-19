@@ -9,8 +9,12 @@ never going to be enough.
 
 1. **Subtitles only.** Cheapest, fastest, keeps original voices.
    Right for social feeds and markets used to reading.
-2. **Dubbed audio, original picture.** New voice track per language,
-   mixed over the same cut. Mouths will not match; keep dialogue
+2. **Dubbed audio, original picture.** New voice track per language
+   over the same picture. The source dialogue comes out, muted or
+   replaced, never left running under the new voice: mix the dub
+   over a dialogue-free music-and-effects stem. No stem means
+   rebuilding music and effects first, or the original language
+   ghosts through every line. Mouths will not match; keep dialogue
    shots wider or shorter if that bothers the audience.
 3. **Dub plus lip-sync pass.** Dialogue close-ups get a lip-sync
    treatment against the new audio. Most convincing, most expensive,
@@ -19,7 +23,7 @@ never going to be enough.
    language with native lines. Reserved for hero markets.
 
 Price each rung per language before promising any of them. The
-matrix in `examples/localization-matrix.md` is the shape.
+matrix in `../../../examples/localization-matrix.md` is the shape.
 
 ## Casting per language
 

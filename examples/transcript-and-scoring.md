@@ -40,11 +40,30 @@ reasoning visible.
 ## From scores to edit plan
 
 The three keepers become the segments in `edit-plan.json`: hook, proof,
-payoff, 40.1 seconds total against a 60-second ceiling. Boundaries snap
+payoff, 40.9 seconds total against a 60-second ceiling. Boundaries snap
 to sentence ends with a breath of room, never mid-word. Captions are
 written from the checked transcript, split to the 32-character line
 limit, and the plan records rights, consent, and local-only processing
 before any render happens.
+
+Burned-in captions cover every spoken line in each selected span, not
+just the sentence that scored the segment. One caption per sentence,
+timed from the transcript:
+
+| Segment | Source time | Caption |
+|---|---|---|
+| hook | 02:04.2 | The first version failed / in a useful way. |
+| hook | 02:07.9 | It was fast, and it was wrong, / and both of those were / easy to measure. |
+| proof | 06:41.5 | So we ran the same test / three times. |
+| proof | 06:44.0 | Three runs, same answer, / every time. |
+| proof | 06:47.3 | That is when we / started trusting it. |
+| payoff | 15:05.1 | Small tests beat / big rewrites. |
+| payoff | 15:08.4 | A big rewrite / hides ten changes. |
+| payoff | 15:11.2 | A small test hides none. |
+
+A segment whose captions name only its first sentence would ship the
+rest of its dialogue uncaptioned. If a span is too long to caption
+honestly, shorten the span, not the caption list.
 
 What the scoring prevented: opening on the roadmap joke because it got a
 laugh in the room. In the clip, without the room, it is dead air. The

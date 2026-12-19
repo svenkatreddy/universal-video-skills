@@ -29,9 +29,12 @@ what it must not do.** Everything else is commentary.
    (`../model-adapters/SKILL.md`). The grammar is universal; every model has
    quirks.
 
-When a prompt fails, diagnose the root cause and reframe for a new
-aspect ratio without breaking user locks:
-`references/prompt-diagnosis-and-reframe.md`.
+When a prompt fails, diagnose the root cause before rewriting, without
+breaking user locks: `references/prompt-diagnosis-and-reframe.md`.
+Reframing for a new aspect ratio is one branch of that file, for the
+aspect-framing-collision failure and for deliberate ratio changes. A
+camera, subject, quality, or emotion failure gets diagnosed and fixed
+in its own slot, not reframed.
 
 ## Rules that don't bend
 
@@ -41,9 +44,12 @@ aspect ratio without breaking user locks:
   beats "some birds." Models drop or multiply anything you don't pin down.
 - **One variable at a time.** When a result is wrong, change one slot and
   regenerate. Changing three things teaches you nothing.
-- **Reuse character descriptions verbatim.** Paraphrasing a face between shots
-  is how you get two different people. Copy-paste, don't rewrite. (Full
-  discipline: `../character-consistency/SKILL.md`.)
+- **Reuse character descriptions verbatim where text carries identity.**
+  In text-to-video, paraphrasing a face between shots is how you get two
+  different people: copy-paste, don't rewrite. In image-to-video the
+  reference image carries identity, so subtract the description and keep
+  only motion plus what must be preserved (`references/i2v-prompting.md`).
+  Full discipline: `../character-consistency/SKILL.md`.
 - **Time the beats.** A 10-second clip needs its action budgeted in seconds,
   not vibes. If you can't split the action into timed chunks, the prompt isn't
   ready.

@@ -79,7 +79,13 @@ never move to fit a dub.
 
 - [ ] Episode master, 6:06, small semi-transparent watermark throughout
 - [ ] Credits card, 6 seconds, closing the master
-- [ ] Full-duration frame QA verdict for all 14 clips before assembly
+- [ ] Exported master probed as a file: duration, dimensions, frame
+  rate, and audio streams match the delivery spec; two seconds watched
+  on each side of every join; whole master played end to end with sound
+  before delivery
+- [ ] Full-duration frame QA for all 14 clips before assembly, each clip
+  also watched end to end at full speed, with a written ship, fix, or
+  cut verdict per clip
 - [ ] Metadata pack: title, description, tags, thumbnail brief
 - [ ] Subtitle files: English, Spanish, French, 62 cues each
 - [ ] Dub masters: Spanish and French over identical visuals

@@ -31,8 +31,9 @@ From the failure list in the skill, the defects map to fixes:
 ## The hardened brief
 
 8s, 16:9. One lighthouse keeper (68, white beard, navy oilskin coat,
-wool cap) climbs stone spiral stairs inside the tower, lantern in his
-right hand, left hand trailing the iron railing.
+wool cap) climbs stone spiral stairs inside the tower, outer wall on his
+right, iron railing on his left, lantern in his right hand, left hand
+trailing the railing.
 
 Camera: slow dolly up the stairwell center, keeping him frame right,
 35mm, deep focus. No shake.
@@ -48,7 +49,8 @@ Style: cold blue window light against warm lantern glow, wet stone,
 muted grade, fine grain.
 
 Preserve: exactly one keeper; lantern in the right hand for the whole
-clip; stone steps stay separate and curved; railing always on his left.
+clip; stone steps stay separate and curved; keeper stays between the
+outer wall on his right and the railing on his left for the whole climb.
 
 Avoid: extra people, duplicated limbs, lantern changing hands, stairs
 flattening or melting, readable text, camera shake, slow motion.

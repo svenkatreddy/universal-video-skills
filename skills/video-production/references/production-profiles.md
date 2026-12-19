@@ -37,8 +37,12 @@ generated clips plus stills.
   See `../../character-consistency/SKILL.md` and, for levels,
   `../../dialogue-and-audio/references/mix.md`.
 - **Budget formula:** expected credits = unique clips x 1.5 attempts x `C`, plus stills
-  at their per-image cost. Approved ceiling = unique clips x 2 attempts x `C` plus 10
-  percent contingency, rounded up. Hard cap is 3 attempts per beat. Stop rule: at the
+  at their per-image cost, plus voice cost. The ceiling has three hard parts: clips at
+  unique clips x 2 attempts x `C`, stills at planned stills x per-image cost (retries
+  come out of contingency, not a silent second helping), and the quoted voice cost.
+  Approved episode ceiling = those three parts plus 10 percent contingency, rounded
+  up, and it is a total: still and audio spend count against it, not just clips.
+  Hard cap is 3 attempts per beat. Stop rule: at the
   cap, simplify the shot (wider framing, fewer characters, stills only) or cut the beat
   and trim its narration. A fourth attempt needs a re-approved ceiling, in writing,
   before it runs.
@@ -108,11 +112,18 @@ One locked master, several language versions over identical visuals.
 - **Budget formula:** per language, expected = translation cost + voice cost + one
   review pass. Voice attempts cap at 3 takes per cue block; a block that fails on
   pronunciation gets its spelling respelled for the voice tool or gets a human take, in
-  that order. Pack ceiling = per-language expected x languages, plus 15 percent for the
+  that order. If the intake includes regenerated text plates or a lip-sync pass, price
+  them into the same per-language number before approving either: text plates at
+  plates x 2 attempts x `C`, lip-sync at treated clips x 2 attempts x its per-clip
+  cost, each with that attempt count as its hard cap. Pack ceiling = per-language
+  expected (conditional work included) x languages, plus 15 percent for the
   language that always surprises you.
 - **QA gates:** delivery gate per language, plus fluent review of every cue, a
-  pronunciation check on names against a written list, and a full watch of one dub end
-  to end. Per-clip gate covers regenerated text plates only.
+  pronunciation check on names against a written list, and a full watch of every
+  language master end to end; one watched dub says nothing about another language's
+  audio or subtitles. Per-clip gate covers regenerated text plates and, when a
+  lip-sync pass was chosen, every treated clip, each with a written verdict before
+  delivery.
 - **Deliverables:** one master per language, subtitle file per language, shared cue map,
   pronunciation list, metadata pack translated per language.
 - **Load:** `../../dialogue-and-audio/SKILL.md`, `../../assembly-and-delivery/SKILL.md`.
@@ -144,8 +155,9 @@ A person speaks to camera; the job is cutting, not generating.
   `../../dialogue-and-audio/SKILL.md` for captions and mix,
   `../../assembly-and-delivery/SKILL.md`. **Skip:** `../../story-and-shots/SKILL.md`,
   `../../character-consistency/SKILL.md`, and `../../video-prompt-craft/SKILL.md` unless
-  b-roll is generated, in which case load prompt craft and `../../video-qa/SKILL.md` for
-  those clips only.
+  b-roll is generated, in which case load prompt craft, `../../model-adapters/SKILL.md`
+  to translate each b-roll brief for the chosen backend, and `../../video-qa/SKILL.md`
+  for those clips only.
 
 ## 5. Product clip
 

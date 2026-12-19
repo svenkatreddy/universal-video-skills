@@ -7,8 +7,10 @@ partner to that entry.
 
 ## The sheet
 
-Character: Mara, 34. Night market courier, hunts for people who owe her
-answers.
+Character: Mara, 34. The sheet holds only what a camera can see: no
+occupation, no backstory, no mood. Story context lives in the beat sheet,
+not here, so nothing on this page can be mistaken for prompt-ready
+identity text.
 
 Reference images to generate or select first, before any clip:
 
@@ -37,7 +39,8 @@ do not shorten it because the brief is getting long.
 > eyebrow.
 
 Never list, for the negative block: long hair, different jacket color,
-heavy makeup, glasses, hat.
+heavy makeup. The same three as `mara-01.never` in the registry; the two
+lists must never drift apart.
 
 ## Rules this sheet enforces
 
@@ -49,9 +52,13 @@ heavy makeup, glasses, hat.
 - **Attach references on every generation** when the backend supports
   image input. The model does not remember the last clip; you reattach.
 - **Check identity on frames, not feelings.** Pull stills from each clip
-  and compare against the front reference: hair part side, scar, jacket
-  color. The QA verdict names drift when it sees it.
+  and compare against the references this sheet defines, as the shot
+  allows: front for hair part side, scar, and jacket color; profile for
+  jaw and hairline; full body for jacket length, shoe color, and
+  proportions. Front views hide exactly the drift the other two catch.
+  The QA verdict names drift when it sees it.
 - **Change the sheet deliberately.** If Mara gets a new jacket in shot 6,
-  update the sheet and the registry, note the shot where it changes, and
-  keep the old block for earlier shots. Silent edits split the character
-  in two.
+  that is a new asset: write a new sheet and registry entry as `mara-02`,
+  cite `mara-02` from shot 6 on, and leave `mara-01`, its sheet, and its
+  block untouched for the earlier shots that still depend on them.
+  Editing `mara-01` in place splits the character in two.

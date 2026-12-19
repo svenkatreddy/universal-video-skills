@@ -9,19 +9,28 @@ and generation never runs as part of an audit.
 
 ## The five checks
 
-1. **Reference integrity.** Every entity named in a prompt exists in
-   the registry, has its reference assets on disk, and is wired into
-   the nodes that mention it. A character described but not locked is
-   a drift guarantee.
+1. **Reference integrity.** Every recurring or explicitly locked
+   entity exists in the registry, has its reference assets on disk,
+   and is wired into the nodes that mention it, in the form each
+   node's mode accepts. Modes that require references, such as
+   image-to-video and reference-to-video, must have them present. A
+   one-off subject in a pure text-to-video shot needs no registry
+   entry and no reference asset, as long as nothing later depends on
+   it looking the same again. A recurring character described but
+   not locked is a drift guarantee.
 2. **Edge contracts.** Each generation mode has required inputs:
    first-last-frame needs two images on the right ports; lip-sync
    needs video and clean audio upstream; reference-to-video needs a
    model that accepts references; extend needs a clip the model can
    extend. A missing input found here costs nothing. Found by the
    provider, it costs a failed job and a confusing error.
-3. **Aspect and resolution parity.** Everything feeding one editor
-   node agrees on aspect ratio, or the reframe is planned and priced.
-   Mixed aspects discovered at assembly become crops nobody chose.
+3. **Format parity.** Everything feeding one editor node agrees on
+   aspect ratio, resolution, frame rate, pixel format, codec, and
+   audio layout (streams, channels, sample rate), or the conversion
+   is planned and priced. Check planned generation settings before
+   spend and probe imported files for the same list. Assembly
+   rejects mismatches in any of these, and a mixed format discovered
+   there becomes a crop, a resample, or a re-render nobody chose.
 4. **Duration accounting.** Shot durations in the cut sum to the
    target. A/B siblings and alternate takes are excluded from the
    sum but listed, so the audit shows both the cut length and the

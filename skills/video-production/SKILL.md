@@ -32,7 +32,10 @@ Five questions, answered before any spend:
 4. **What is the budget?** A credit or cost ceiling when generation is
    involved, stated as a number, not a feeling.
 5. **What are the rights?** For existing footage, music, and likeness:
-   owned, licensed, permission, or public domain. Unclear means stop.
+   owned, licensed, permission, or public domain. For footage, also
+   record consent from the people in it and where it may be sent for
+   processing, such as a cloud transcriber, before anything is
+   uploaded. Unclear means stop.
 
 Write the answers down where the job can see them. A worked intake is in
 `../../examples/production-intake.json`, and the full walkthrough in
@@ -48,7 +51,7 @@ intake and picking a route: `references/intake-and-routing.md`.
 | Existing footage | `../editing-existing-footage/SKILL.md`, transcript first, edit plan before any render |
 | Clips already generated | `../video-qa/SKILL.md` for a verdict per clip, then `../assembly-and-delivery/SKILL.md` to stitch and export |
 | Veo through Flow on the web | `../muse-google-veo-web/SKILL.md` as the backend step, inside the same gates |
-| Any other generator | `../model-adapters/SKILL.md` to translate each finished brief for that model before generating |
+| Any other generator | `../video-prompt-craft/SKILL.md` for the shot brief if one does not exist yet, then `../model-adapters/SKILL.md` to translate each finished brief for that model before generating |
 
 Every route ends the same way: assembly, then delivery. Routes differ in
 where they start, not in whether the gates apply.
@@ -69,7 +72,8 @@ routed skill. A gate is a written artifact plus a decision, never a vibe.
 3. **Per-clip gate.** Every clip has a written verdict with frame
    evidence before it touches the timeline. Owner:
    `../video-qa/SKILL.md`. Ship, fix one variable, or cut. No fourth
-   option.
+   option. A Veo clip also gets watched end to end, with sound, before
+   it can ship; frame samples alone do not clear it.
 4. **Assembly gate.** The stitched render is verified as a file:
    duration, dimensions, frame rate, audio streams, joins watched. Owner:
    `../assembly-and-delivery/SKILL.md`. A command that exits cleanly has
@@ -92,8 +96,10 @@ Single clip, no recurring character, no dialogue: skip story and
 consistency. Go straight to `../video-prompt-craft/SKILL.md`, translate
 with `../model-adapters/SKILL.md`, check the result with
 `../video-qa/SKILL.md`, export with
-`../assembly-and-delivery/SKILL.md`. Gates 2, 3, and 5 still apply in
-miniature: know the cost, look at the frames, export to spec. Simple
+`../assembly-and-delivery/SKILL.md`. All five gates still apply in
+miniature: the finished one-shot brief is the plan, rights and
+cost are known, look at the frames, verify the exported file itself (probe it, and
+watch any joins), then export to spec. Simple
 jobs do not need production ceremony. They still need someone to look at
 the clip before it ships.
 
@@ -105,8 +111,8 @@ Every reference loaded costs context and attention. Load by job size:
 |---|---|---|
 | Fast track single clip | This file, `../video-prompt-craft/SKILL.md`, one adapter sheet, `../video-qa/SKILL.md` | Story, consistency, serial, localization references |
 | Full production | This file plus each routed SKILL.md as its step starts, one reference at a time | References for steps not yet reached, other models' adapter sheets |
-| Serial episode | This file, `references/production-profiles.md`, story and consistency SKILL.md files, the asset registry | Editing-existing-footage references, unused adapter sheets |
-| Existing footage | This file, `../editing-existing-footage/SKILL.md`, its transcript reference | Prompt craft and adapter sheets unless new clips are needed |
+| Serial episode | This file, `references/production-profiles.md`, the asset registry, and each skill the profile names as its step starts: story, consistency, prompt craft, cinematic direction, dialogue and audio, the chosen adapter, QA, assembly | Editing-existing-footage references, unused adapter sheets, references for steps not yet reached |
+| Existing footage | This file, `../editing-existing-footage/SKILL.md`, its transcript reference, `../assembly-and-delivery/SKILL.md` | Prompt craft and adapter sheets unless new clips are needed |
 
 Rules: never load two adapter sheets for the same shot; never load a
 reference "just in case"; when a step ends, its references are done.
@@ -120,7 +126,8 @@ and budgets: `references/production-profiles.md`.
 - **No backend lock-in.** Veo on the web is one route among many. The
   intake picks the backend per job; the gates stay the same.
 - **No generation without a plan and a budget.** Credits spent before
-  the shot list exists are credits spent twice.
+  the shot list exists are credits spent twice. On the fast track, the
+  finished one-shot brief is that plan; it is smaller, not skipped.
 - **A failed gate sends work back, not forward.** Fix at the step that
   owns the defect. Assembly cannot rescue a clip that failed QA, and
   delivery cannot rescue a render nobody verified.

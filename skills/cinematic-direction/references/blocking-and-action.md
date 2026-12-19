@@ -46,18 +46,26 @@ time jump (new place or hour, bridged by sound or a match cut).
 
 ## Action choreography
 
-- **Protect the axis.** In a fight or chase, one side travels left to
-  right and the other right to left, consistently. Crossing the
-  180-degree line without an orbit or a neutral shot to bridge it
-  makes the audience lose who is winning.
+- **Protect the axis.** Give each subject an established screen
+  direction and hold it across cuts. In a chase, pursuer and pursued
+  travel the same way across the frame, shot after shot, or the
+  geography collapses into opposing traffic. In a fight, opponents
+  hold their sides of the frame the same way. Crossing the
+  180-degree line is a deliberate reversal, bridged by an orbit, a
+  neutral shot, or movement the audience can follow, never an
+  accident of the next generation.
 - **Three beats per exchange.** Anticipation: weight shifts, a foot
   plants, a breath. Impact: the strike, with debris or motion blur
   selling force. Follow-through: recoil, dust settling, eyelines
   locking for the next exchange. A five second shot holds one
   exchange well; chaining extensions holds a combination.
 - **Keyframe pairs for control.** For a precise move, generate the
-  start and end frames first and let a first-last-frame mode connect
-  them. It is far cheaper than re-rolling full video until the move
+  start and end frames first. Where the selected model supports a
+  first-last-frame mode (check its adapter sheet, modes vary by
+  backend), let that mode connect them. Where it does not, animate
+  the start frame with image-to-video and describe the end state in
+  the motion prompt, or cut to the end frame as its own shot. Either
+  way it is far cheaper than re-rolling full video until the move
   accidentally happens.
 - **Sound sells contact.** Every strike, landing, and fabric snap
   gets a timed effect. Muted action reads as dancing.

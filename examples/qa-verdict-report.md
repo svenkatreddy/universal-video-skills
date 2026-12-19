@@ -17,15 +17,17 @@ brief, with frames pulled across the full duration, tails included.
 ## Fix log
 
 - bottle-02 attempt 1 failed on visibility. One variable changed for
-  attempt 2: pocket described as mesh, bottle sitting higher. Camera,
-  light, and wardrobe untouched. Attempt 2 passed.
-- bottle-04 attempts 1 and 2 invented numerals on the counter ring. The
-  brief's avoid block already banned readable numbers; the fix was
-  stronger positive direction, "plain blank ring, smooth surface", plus a
-  shorter beat. Attempt 3 passed.
-- No clip needed a third distinct fix. Had one failed twice with
-  different changes, the shot would go back to planning to be simplified
-  or cut, per the two-strikes rule.
+  attempt 2: the pocket described as mesh, so the bottle reads through
+  it. Camera, light, and wardrobe untouched. Attempt 2 passed.
+- bottle-04 attempt 1 invented numerals on the counter ring. One
+  variable changed for attempt 2: stronger positive direction, "plain
+  blank ring, smooth surface". Attempt 2 invented numerals again. Two
+  failures sent the shot back to planning, where the beat was shortened
+  and the replan approved before attempt 3. That single change, a
+  shorter beat with the attempt 2 wording kept, passed.
+- No clip got a third prompt tweak. A second failure with a mapped fix
+  means the shot gets replanned, simplified, or cut, per the two-strikes
+  rule, as bottle-04 shows.
 
 ## Continuity across joins
 
@@ -38,7 +40,8 @@ brief, with frames pulled across the full duration, tails included.
 
 ## Sign-off
 
-Four clips ship, two attempts cut, spend 7 of 12 budgeted generations.
+Four clips ship, three attempts discarded (bottle-02 attempt 1 and
+bottle-04 attempts 1 and 2), spend 7 of 12 budgeted generations.
 Assembly may proceed. The one open note (post click sound) travels with
 the clips to `assembly-and-delivery` so it is not rediscovered at the
 delivery gate.

@@ -13,21 +13,28 @@ people.
 - Backend: a text-to-video generator, model chosen at the adapter step.
 - Budget: 12 generations max, cheap tier for drafts. Four shots planned,
   so roughly two attempts per shot plus headroom.
-- Rights: nothing to clear. No footage, no music license yet, no
-  likeness. Music will be a licensed track picked before assembly.
+- Rights: no footage, no likeness. Music is not licensed yet, so the
+  rights gate stays open until a licensed track is picked and its terms
+  recorded. No generation before that gate clears.
 
 Route chosen: idea or brief. Story, consistency, prompt craft with
 cinematic direction, adapter, QA, assembly, delivery.
 
 ## Gate 1: plan
 
-Skill: `story-and-shots`. Four beats, one shot each, 8 seconds a shot
-with trims planned in assembly:
+Skill: `story-and-shots`. Four beats, one shot each. Each clip is
+generated at 8 seconds of source, and the planned edit durations are
+7, 8, 8, and 7 seconds, which add up to the 30-second target before
+generation starts. Assembly trims to the plan instead of discovering
+the two extra seconds at the end.
 
-1. Morning: bottle filled at a kitchen tap.
-2. Commute: bottle in a backpack side pocket, train window light.
+1. Morning: bottle filled at a kitchen tap. Edit duration 7 seconds.
+2. Commute: bottle in a backpack side pocket, train window light. Edit
+   duration 8 seconds.
 3. Desk: bottle next to a laptop, condensation, hand takes a drink.
-4. Evening: bottle refilled, day counter on the cap clicks to 2.
+   Edit duration 8 seconds.
+4. Evening: bottle refilled, day counter on the cap clicks to 2. Edit
+   duration 7 seconds.
 
 Shot list rows carry duration, story job, and join notes (cut on motion
 from 1 to 2, match cut on the bottle from 3 to 4). Approved before any
@@ -39,9 +46,11 @@ the shape.
 Skills: `character-consistency` for the asset lock, `model-adapters` for
 cost. The bottle gets a registry entry: matte sage green, steel cap,
 white day-counter ring, no logo text. Frozen description written once,
-pasted verbatim into every brief. Budget check: 4 shots, 12 generations
-ceiling, cheap tier drafts. Both recorded in the intake file
-(`production-intake.json` shows the shape).
+pasted verbatim into every brief. Music: a licensed track selected and
+its license terms recorded in the project file, so the rights gate
+clears before generation, not at assembly. Budget check: 4 shots, 12
+generations ceiling, cheap tier drafts. Both recorded in the intake
+file (`production-intake.json` shows the shape).
 
 ## Generation
 
@@ -51,8 +60,10 @@ look (window light, shallow depth of field, locked horizon), then
 on every file: `bottle-01` through `bottle-04`, attempts suffixed.
 
 Shot 2 needed a second attempt (the pocket swallowed the bottle). Shot 4
-needed three (the counter ring kept turning into readable numbers, which
-the brief forbids). Seven generations in total.
+failed twice (the counter ring kept turning into readable numbers, which
+the brief forbids), so it went back to planning before a third attempt:
+the beat was shortened, the ring held still and blank, and the revised
+plan approved. Attempt 3 passed. Seven generations in total.
 
 ## Gate 3: per-clip QA
 
