@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- New skill `muse-video-2`: Meta's Muse Video 2 end to end, from
+  official specs and first-days real-world testing. Multi-shot
+  shot-spec prompting, reference sheets and voice binding, extension
+  chaining with seam rules, video-to-video editing with keep-lists,
+  per-second cost math including input billing, and a dated failure
+  mode list. Three worked examples added; examples now total 29 files.
+  The Muse adapter sheet was rewritten to current facts, and the
+  router gained a Muse Video 2 route. Twelve skills total.
+
 - Optimization pass: context budget in the router (what to load per
   job size, what to skip), production profiles reference (serial
   narrated episode, single short, multi-language dub pack, talking-head
