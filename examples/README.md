@@ -1,10 +1,12 @@
 # Examples
 
-Worked examples for all twelve skills. Most follow two small fictional
-projects, a night market short and a refillable bottle clip, so the same
-material can be traced from beat sheet to delivery checklist. Read the
-row for the skill you are learning, or read top to bottom for the whole
-pipeline.
+Worked examples for all twelve skills. They are not one pipeline: the
+examples draw on several separate fictional projects, among them a night
+market short, a refillable bottle clip, a seed library explainer, and a
+bakery opening. Some examples share a project and say so; those can be
+traced from one artifact to the next through the cross-references in each
+file. The rest stand alone. Read the row for the skill you are learning,
+then follow that example's own links if it names a related one.
 
 | Example | Skill | What it shows | How to use it |
 |---|---|---|---|
@@ -37,8 +39,11 @@ pipeline.
 | `assembly-commands.md` | `assembly-and-delivery` | Probe, trim, concat, loudness, verify, export | Command sequence for stitching passed clips |
 | `delivery-checklist.md` | `assembly-and-delivery` | Export specs and the final gate checklist | Tick it on the exported files, not the session |
 
-Two habits run through all of them. IDs travel: the shot named in the
-beat sheet keeps its name in the brief, the clip file, and the verdict.
-And every number is checkable: seconds add up, budgets have ceilings,
-loudness is measured on the file. Examples that cannot be checked teach
-nothing.
+Two habits run through all of them. IDs travel within a project: the
+bottle clip's shots keep their names (`bottle-01` to `bottle-04`) from the
+walkthrough through the QA verdict to the assembly commands, and the night
+market's asset ID (`mara-01`) is the same in the reference sheet, the
+registry, and the shot brief. IDs do not carry across projects; the night
+market material never becomes the bottle clips. And every number is
+checkable: seconds add up, budgets have ceilings, loudness is measured on
+the file. Examples that cannot be checked teach nothing.

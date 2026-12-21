@@ -22,6 +22,9 @@ Beats:
 
 Audio: rain, gutter water, one boot splash. No dialogue.
 
+Style: photoreal, overcast rain light, wet pavement reflections, muted
+grey and red palette, quiet melancholy mood.
+
 Preserve: one boat, one boot, boat stays upright and dry on top.
 Avoid: readable writing on the paper, extra feet, boat sinking, cartoon
 style.
@@ -29,11 +32,13 @@ style.
 ## Translation notes per model
 
 **Veo (via Flow on the web).** Five-part formula: cinematography first,
-then subject, action, context, style. Lighting stated plainly ("overcast
-rain light, wet pavement reflections"). Avoid list phrased as positive
-direction where possible: "paper surface blank, ink lines only". Native
-audio off; rain and splash go in during post. Eight seconds is the
-natural clip length, so the brief fits as written.
+then subject, action, context, style. The locked subject description and
+the Preserve and Avoid blocks carry over verbatim, not paraphrased. A
+positive hint can sit alongside the Avoid block ("paper surface blank,
+ink lines only"), but it does not replace it. Native audio off; rain and
+splash go in during post. One clip gets one clear action in Flow, so this
+brief becomes three 8-second clips, one per beat, trimmed to 3, 3, and 2
+seconds in the edit rather than asked of a single clip.
 
 **Kling.** Leads with subject and motion, camera move stated as its own
 short clause. Negative prompt field used for the avoid block instead of
@@ -48,13 +53,17 @@ boat alone, then boot landing as its own clip, cut on the splash.
 ## What stayed identical
 
 - Subject, counts, and preserve block: one boat, one boot, upright.
-- Timed beats and the story job of the shot.
-- The avoid list, moved between fields but never dropped.
+- The style line and the story job of the shot. The timed beats stay the
+  same on screen, even where a model needs them as separate clips.
+- The avoid list, moved between fields but never dropped or paraphrased
+  away.
 
 ## What changed
 
 - Sentence order and where the camera instruction lives.
-- How negatives are expressed: field, clause, or positive phrasing.
+- Clip count: one clip where the model can hold the beats, separate
+  clips trimmed in the edit where it cannot.
+- How negatives are expressed: field, clause, or an added positive hint.
 - Audio handling: generated, muted, or built in post.
 - Retry expectations: each model has a different beat it will struggle
   with, and the budget should know which.

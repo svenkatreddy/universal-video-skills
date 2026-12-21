@@ -27,14 +27,14 @@ tight:
 
 | # | Beat | Shot | Camera | Duration | Notes |
 |---|------|------|--------|----------|-------|
-| 1 | 1 | Market establishing | Wide, slow crane down | 8s | Rain, neon, blue hour |
-| 2 | 1 | Mara walking | Medium track, waist height | 8s | Asset: mara-01 |
-| 3 | 2 | Red umbrella reveal | Push in on umbrella | 6s | Color pop: red vs teal |
-| 4 | 3 | Follow through crowd | Handheld-ish track | 8s | Screen dir: L→R |
-| 5 | 3 | Empty corner | Locked wide | 5s | Beat of absence |
-| 6 | 4 | Umbrella in alley | Low angle close-up | 6s | Rain hammering it |
-| 7 | 5 | Mara laughs | Medium close-up, push in | 8s | Performance shot |
-| 8 | 6 | Two bowls, steam | Overhead, slow drift | 8s | Ending warmth |
+| 1 | 1 | Market establishing | Wide, slow crane down | 5s | Rain, neon, blue hour |
+| 2 | 1 | Mara walking | Medium track, waist height | 5s | Asset: mara-01 |
+| 3 | 2 | Red umbrella reveal | Push in on umbrella | 5s | Color pop: red vs teal |
+| 4 | 3 | Follow through crowd | Handheld-ish track | 7s | Screen dir: L→R |
+| 5 | 3 | Empty corner | Locked wide | 4s | Beat of absence |
+| 6 | 4 | Umbrella in alley | Low angle close-up | 5s | Rain hammering it |
+| 7 | 5 | Mara laughs | Medium close-up, push in | 7s | Performance shot |
+| 8 | 6 | Two bowls, steam | Overhead, slow drift | 7s | Ending warmth |
 
 Notes column carries the load: asset IDs, screen direction, color decisions,
 the join into the next shot. The person (or agent) writing prompts works from

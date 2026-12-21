@@ -45,9 +45,13 @@ tokens, not adjectives like "cinematic" or "moody".
 
 ## Choosing, in practice
 
-- Pick the setup from the story job of the shot, then reuse its tokens
-  verbatim across every shot in the sequence. Consistency of light is
-  half of what viewers call "the same film".
+- Pick the setup from the story job of the shot, then reuse its light,
+  color, and style tokens verbatim across every shot in the sequence.
+  Consistency of light is half of what viewers call "the same film".
+- Choose the camera move per shot, and be able to say why. The move in a
+  setup's token list is that shot's choice, not a sequence preset: a
+  push-in, a track, or a locked-off frame inherited by later shots reads
+  as unmotivated movement, however good it was the first time.
 - Change one element at a time between setups when testing. Camera,
   light, and grade all at once teaches nothing about which one worked.
 - Write the light source into the scene ("oven glow", "shopfront glass")

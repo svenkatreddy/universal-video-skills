@@ -10,7 +10,8 @@ not exploration.
 |---|---|---|
 | Voice | Narrator recording, dry, close mic | Carries every word; nothing competes with it |
 | Music | Licensed acoustic guitar loop | Warmth and pace; sits under, never leads |
-| Ambience | Room tone, drawer slides, paper envelopes | Place. Kept low and continuous |
+| Room tone | Neutral room ambience, one continuous bed | Place. Kept low and continuous under the whole cut |
+| Foley | Drawer slides, paper envelopes, timed to picture | Confirms what the picture shows; separate track so hits can be balanced on their own |
 
 ## Levels
 
@@ -18,8 +19,11 @@ not exploration.
   final loudness pass.
 - Music ducked 10 to 12 dB under speech, easing back up in the pauses
   and the final 4 seconds.
-- Ambience 18 dB under the voice. If a listener can name the room tone,
+- Room tone 18 dB under the voice. If a listener can name the room tone,
   it is too loud.
+- Foley is not bound by the room-tone level. Each hit is set against the
+  picture by ear: the drawer slide should register as an event, then get
+  out of the way of the line. Peaks stay under the voice.
 - Final master: -14 LUFS integrated, true peak ceiling -1 dB. That suits
   the common social and web platforms; broadcast targets differ, so check
   the delivery spec before reusing these numbers.
@@ -34,6 +38,9 @@ not exploration.
   reverb makes narration sound like a station announcement.
 - Fade music out over the last 2 seconds. Hard cuts on music read as
   mistakes even when they are choices.
+- Put a short fade on the master itself, head and tail, even 10 frames
+  each. The music fade does not cover voice or room tone, and a hard
+  start or a clipped tail is the first thing a listener hears.
 
 ## Checks before delivery
 

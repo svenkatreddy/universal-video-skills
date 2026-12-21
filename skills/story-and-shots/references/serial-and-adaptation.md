@@ -115,6 +115,11 @@ material.
   `../../character-consistency/references/casting-and-entity-locks.md`:
   geometry fidelity first, three standard angles, slow moves only.
 
-Every recipe ends the same way: runtime audit, preflight check, cost
-estimate, confirmation, then generation. The format changes; the
-discipline does not.
+Every recipe runs the same way. Before generation: runtime audit,
+preflight check, cost estimate, confirmation. After generation, the
+clips still owe the rest of the pipeline: a written per-clip QA
+verdict (`../../video-qa/SKILL.md`), then assembly verified as a
+file and delivery checked against each platform spec
+(`../../assembly-and-delivery/SKILL.md`). Generation is the middle
+of the job, not the end of it. The format changes; the discipline
+does not.

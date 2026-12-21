@@ -5,6 +5,7 @@
         "node": ">=18"
     },
     "files": [
+        "assets/",
         "skills/",
         "examples/",
         "docs/",

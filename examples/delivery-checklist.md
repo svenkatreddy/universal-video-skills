@@ -24,8 +24,10 @@ Picture:
 - [ ] Duration matches the plan within half a second
 - [ ] Dimensions and frame rate match the target row above
 - [ ] First and last frames are intentional, not half a transition
-- [ ] Every join watched at full size, sound on
-- [ ] No watermark, draft overlay, or generator logo left in frame
+- [ ] Every join watched at full size, sound on, two seconds on each
+      side of the cut, where tail drift shows
+- [ ] No unapproved watermark, draft overlay, or generator logo left in
+      frame; an intentional brand watermark stays only if it was planned
 
 Sound:
 

@@ -33,19 +33,27 @@ aspect parity, duration accounting, media health.
 
 ## Cheapest check first
 
-Run QA in cost order and stop at the first failure. Do not spend a
-full review on a clip a cheap check already killed.
+Run QA in cost order. A hard failure at step 1 or 2 stops the clip
+there; do not spend a full review on a clip a cheap check already
+killed. Embedding triage is the exception: its score measures
+similarity, not story, motion, or audio, so a triage failure goes to
+a human before anything is cut.
 
 1. File facts: duration, dimensions, frame rate, audio streams. Free.
 2. Contact sheet across the full duration, tails included. Seconds.
 3. Embedding triage against the reference, where volume justifies it.
-4. Human watch at full speed with sound, only for clips that passed
-   1 to 3, plus a sample of triage passes.
+4. Human review: every triage failure, a sample of triage passes, and
+   a full-speed watch with sound for clips that passed 1 to 3. The
+   written verdict comes from this step, never from the score alone.
 
-A failed beat goes back alone. Regenerate only the failed beat, never
-the batch around it, and cache the verdict and prompt in the
+A beat-local failure goes back alone: regenerate only that beat, not
+the batch around it. A fix that touches a shared input, such as a
+reference image, an entity lock, or timing other shots depend on,
+makes the neighboring and downstream nodes that used it stale.
+Re-review those, regenerate the ones the change actually breaks, and
+say which in the verdict. Cache verdicts and prompts in the
 production graph so a passed clip is never re-reviewed or re-rolled
-by accident.
+by accident, and a stale one is never mistaken for passed.
 
 ## Rules that don't bend
 

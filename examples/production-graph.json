@@ -78,13 +78,25 @@
                 {
                     "actual_cost": 0.01,
                     "estimated_cost": 0.01,
+                    "input_fingerprint": "sha256:9f2c41aa",
                     "model": "draft-image",
+                    "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "seed": 4177
+                    },
                     "verdict": "fix"
                 },
                 {
                     "actual_cost": 0.04,
                     "estimated_cost": 0.04,
+                    "input_fingerprint": "sha256:9f2c41aa",
                     "model": "hero-image",
+                    "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "seed": 4177
+                    },
                     "verdict": "ship"
                 }
             ],
@@ -98,17 +110,23 @@
                 {
                     "actual_cost": 0.45,
                     "estimated_cost": 0.45,
+                    "input_fingerprint": "sha256:9f2c41aa",
                     "model": "standard-video",
                     "note": "apron color drifted",
                     "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "duration_seconds": 8
+                    },
                     "verdict": "fix"
                 }
             ],
             "type": "video"
         },
         {
+            "estimated_cost": 0.45,
             "id": "shot-07-video-alt",
-            "note": "A/B sibling, excluded from cut duration and totals",
+            "note": "A/B sibling, not yet run: excluded from cut duration and cut cost, counts in total spend once generated",
             "state": "ready",
             "type": "video"
         },

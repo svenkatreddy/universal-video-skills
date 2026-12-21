@@ -22,6 +22,7 @@ PORTS = {
     "effect", "clip", "script", "prompt",
 }
 STATES = {"missing", "ready", "in_flight", "stale", "verified"}
+TAKE_VERDICTS = {"ship", "fix", "cut"}
 
 
 def is_number(value):
@@ -36,7 +37,9 @@ def check_graph(graph, errors):
     if not isinstance(graph, dict):
         errors.append("graph must be a JSON object")
         return
-    if graph.get("version") != 1 or isinstance(graph.get("version"), bool):
+    version = graph.get("version")
+    if not isinstance(version, int) or isinstance(version, bool) \
+            or version != 1:
         errors.append("version must be the integer 1")
     revision = graph.get("revision")
     if not isinstance(revision, int) or isinstance(revision, bool) \
@@ -59,10 +62,11 @@ def check_graph(graph, errors):
         if node_id in ids:
             errors.append(f"duplicate node id: {node_id}")
         ids.add(node_id)
-        if node.get("type") not in NODE_TYPES:
-            errors.append(f"{node_id}: unknown node type {node.get('type')!r}")
+        node_type = node.get("type")
+        if not isinstance(node_type, str) or node_type not in NODE_TYPES:
+            errors.append(f"{node_id}: unknown node type {node_type!r}")
         state = node.get("state", "ready")
-        if state not in STATES:
+        if not isinstance(state, str) or state not in STATES:
             errors.append(f"{node_id}: unknown state {state!r}")
         takes = node.get("takes", [])
         if not isinstance(takes, list):
@@ -72,9 +76,22 @@ def check_graph(graph, errors):
             if not isinstance(take, dict):
                 errors.append(f"{node_id}: every take must be an object")
                 continue
+            for field in ("model", "provider", "input_fingerprint"):
+                value = take.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{node_id}: take {field} must be "
+                                  "a non-empty string")
+            settings = take.get("settings")
+            if not isinstance(settings, dict) or not settings:
+                errors.append(f"{node_id}: take needs its settings")
+            verdict = take.get("verdict")
+            if not isinstance(verdict, str) \
+                    or verdict not in TAKE_VERDICTS:
+                errors.append(f"{node_id}: take verdict must be ship, "
+                              "fix, or cut")
             for field in ("estimated_cost", "actual_cost"):
                 value = take.get(field)
-                if value is not None and (not is_number(value) or value < 0):
+                if not is_number(value) or value < 0:
                     errors.append(f"{node_id}: take {field} must be >= 0")
         active = node.get("active_take")
         if takes:
@@ -94,12 +111,14 @@ def check_graph(graph, errors):
             errors.append("every edge must be an object")
             continue
         source, target = edge.get("from"), edge.get("to")
-        if source not in ids or target not in ids:
+        if not isinstance(source, str) or not isinstance(target, str) \
+                or source not in ids or target not in ids:
             errors.append(f"edge {source!r} -> {target!r} hits a missing node")
             continue
-        if edge.get("port") not in PORTS:
+        port = edge.get("port")
+        if not isinstance(port, str) or port not in PORTS:
             errors.append(f"edge {source} -> {target}: unknown port "
-                          f"{edge.get('port')!r}")
+                          f"{port!r}")
         adjacency[source].append(target)
 
     # A production graph must be acyclic: a shot cannot feed itself,
@@ -130,16 +149,23 @@ def check_graph(graph, errors):
     else:
         node_ids = scope.get("node_ids")
         run_all = scope.get("all")
+        if "node_ids" in scope and (not isinstance(node_ids, list)
+                                     or not node_ids):
+            errors.append("run_scope node_ids must be a non-empty list")
+            node_ids = []
+        if "all" in scope and not isinstance(run_all, bool):
+            errors.append("run_scope all must be true or false")
+            run_all = None
         has_ids = isinstance(node_ids, list) and len(node_ids) > 0
         if has_ids and run_all:
             errors.append("run_scope is ambiguous: node_ids and all both set")
         elif not has_ids and run_all is not True:
             errors.append("run_scope is empty: name node_ids or set all true")
-        if isinstance(node_ids, list):
-            if len(set(map(str, node_ids))) != len(node_ids):
+        if has_ids:
+            if len(set(map(repr, node_ids))) != len(node_ids):
                 errors.append("run_scope node_ids must be unique")
             for node_id in node_ids:
-                if node_id not in ids:
+                if not isinstance(node_id, str) or node_id not in ids:
                     errors.append(f"run_scope names missing node {node_id!r}")
 
     ceiling = graph.get("budget_ceiling")

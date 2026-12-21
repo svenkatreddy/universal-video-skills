@@ -45,9 +45,13 @@ starts get sequenced, not forced into one row:
   and treat generated shots as inserts. Each insert still goes through
   brief, adapter, and QA like any other clip.
 - **Clips generated, some failing**: the route is QA first, and the
-  verdicts split the work. Passing clips go to assembly. Failing clips go
-  back to `../../video-prompt-craft/SKILL.md` with one variable changed,
-  or get cut and the shot list absorbs the loss.
+  verdicts split the work. Passing clips go to assembly. Failing clips
+  go to whoever owns the defect: brief failures back to
+  `../../video-prompt-craft/SKILL.md` with one variable changed,
+  identity drift to `../../character-consistency/SKILL.md`, model
+  limits to `../../model-adapters/SKILL.md` for a simpler shot or a
+  different backend. A clip none of those can save gets cut, and the
+  shot list absorbs the loss.
 - **Footage plus a short-form version**: one intake, two targets. The
   long cut and the vertical cut each get their own plan gate. A short is
   its own edit with its own hook, not a crop of the long one.

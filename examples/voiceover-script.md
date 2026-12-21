@@ -22,9 +22,11 @@ works read fast is a script that gets re-recorded.
 | 34-41s | "The drawer is open on Saturdays. Come find your row." | Brighter, invitation |
 | 41-45s | Music resolves, no voice. | Let the last image breathe |
 
-Word count: about 75 words for 41 seconds of speech. That is roughly 110
-words a minute, slower than conversation, right for narration over
-pictures.
+Word count: 54 spoken words across the 41-second voice window. That is
+roughly 79 words a minute counting the pauses between lines, much
+slower than conversation, right for narration over pictures. Count the
+words before timing the lines; a pacing target built on a wrong count
+will rush the read.
 
 ## Writing rules this script follows
 

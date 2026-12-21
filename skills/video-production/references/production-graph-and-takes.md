@@ -24,8 +24,8 @@ Use a small node vocabulary and do not invent new types mid-project:
 | `stage3d` | A blocking set or camera plan, if you previz in 3D | `cinematic-direction` |
 
 Edges carry a port name, because what flows matters: `first_frame`,
-`end_frame`, `reference`, `voiceover`, `music`, `effect`, `clip`. A
-video node wired with two references is a different job from one wired
+`end_frame`, `reference`, `voiceover`, `music`, `effect`, `clip`,
+`script`, `prompt`. A video node wired with two references is a different job from one wired
 with a first and an end frame, and the graph should say which. The
 preflight audit in `../../video-qa/references/preflight-audit.md` checks
 these contracts before any spend.
@@ -64,16 +64,21 @@ Paid generation is where agents waste money, so the rules are strict:
 ## Takes and A/B branches
 
 A node keeps its take history. A re-run appends a take; it never
-overwrites the previous one. Each take records the model, provider,
-settings, an input fingerprint (a hash of prompt plus reference files),
-the estimated and actual cost, and the QA verdict. One take is marked
-active; switching the active take is how you roll back.
+overwrites the previous one. Each take records `model`, `provider`,
+`settings`, `input_fingerprint` (a hash of prompt plus reference
+files), `estimated_cost`, `actual_cost`, and the QA `verdict`: ship,
+fix, or cut. The validator rejects a take missing any of these,
+because a take without provenance cannot be audited or safely re-run.
+One take is marked active; switching the active take is how you roll
+back.
 
 For a pivotal shot, branch on purpose: two video nodes wired from the
 same keyframe, different models or settings, compared side by side.
-The loser stays in history as evidence, excluded from duration and cost
-totals for the cut. A/B everything and the budget doubles; A/B the
-shots the audience will remember.
+The loser stays in history as evidence, excluded from the cut's
+duration and cut cost. It still counts in total production spend
+against the budget ceiling, because it was still paid generation.
+A/B everything and the budget doubles; A/B the shots the audience
+will remember.
 
 ## Revisions and concurrent editors
 
@@ -110,7 +115,8 @@ template, check its license and credit terms, and check the rights on
 every asset baked into it. A template with unclear provenance is a
 liability with good pacing.
 
-`examples/production-graph.json` shows the shape, and
-`scripts/validate_production_graph.py` checks it: unique IDs, known
-node types, edges that land on real nodes, no cycles, an explicit run
-scope, and an active take that exists.
+`../../../examples/production-graph.json` shows the shape, and
+`../scripts/validate_production_graph.py` checks it: unique IDs,
+known node types and ports, complete take records, edges that land
+on real nodes, no cycles, an explicit run scope, and an active take
+that exists.

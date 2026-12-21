@@ -19,21 +19,21 @@
       "start": 124.2,
       "end": 131.8,
       "purpose": "state the problem",
-      "caption": "The first version failed\nin a useful way."
+      "caption": "The first version failed\nin a useful way.\n\nIt was fast, and it was wrong,\nand both of those were\neasy to measure."
     },
     {
       "id": "proof",
-      "start": 402.0,
+      "start": 401.2,
       "end": 418.5,
       "purpose": "show the test result",
-      "caption": "Three runs gave\nthe same answer."
+      "caption": "So we ran the same test\nthree times.\n\nThree runs, same answer,\nevery time.\n\nThat is when we\nstarted trusting it."
     },
     {
       "id": "payoff",
       "start": 905.0,
       "end": 921.0,
       "purpose": "land the lesson",
-      "caption": "Small tests beat\nbig rewrites."
+      "caption": "Small tests beat\nbig rewrites.\n\nA big rewrite\nhides ten changes.\n\nA small test hides none."
     }
   ],
   "captions": {
