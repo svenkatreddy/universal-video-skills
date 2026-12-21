@@ -22,7 +22,7 @@
     "target": {
       "aspect_ratio": "9:16",
       "export_spec": {
-        "audio": "AAC 160 kbps, -14 LUFS",
+        "audio": "AAC 160 kbps, -14 LUFS, true peak -1 dB",
         "codec": "H.264, about 12 Mbps",
         "frame_rate_fps": 30,
         "height": 1920,

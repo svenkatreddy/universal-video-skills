@@ -32,17 +32,25 @@ def probe(path):
 def stream_info(path):
     data = probe(path)
     v = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
-    a = next((s for s in data["streams"] if s["codec_type"] == "audio"), None)
     if not v:
         sys.exit(f"{path}: no video stream found")
     dur = float(data["format"].get("duration", 0) or 0)
+    # Every audio stream counts, in order. A second track the other
+    # clips lack is a mismatch, not something to quietly drop.
+    audio_streams = [s for s in data["streams"] if s["codec_type"] == "audio"]
     audio = "none"
-    if a:
-        audio = (f'{a["codec_name"]} {a.get("sample_rate", "?")}Hz '
-                 f'{a.get("channels", "?")}ch')
+    if audio_streams:
+        audio = "; ".join(
+            f'{a["codec_name"]} {a.get("sample_rate", "?")}Hz '
+            f'{a.get("channels", "?")}ch'
+            for a in audio_streams
+        )
     return {
         "codec": v["codec_name"],
         "size": f'{v["width"]}x{v["height"]}',
+        # Anamorphic clips can share a size and still display wider.
+        "aspect": (f'{v.get("sample_aspect_ratio", "?")} sample, '
+                   f'{v.get("display_aspect_ratio", "?")} display'),
         "fps": v.get("r_frame_rate", "?"),
         "pix_fmt": v.get("pix_fmt", "?"),
         "audio": audio,
@@ -73,7 +81,7 @@ def main():
     ref = infos[0]
     ok = True
     for path, info in zip(args.clips, infos):
-        mism = [k for k in ("codec", "size", "fps", "pix_fmt", "audio")
+        mism = [k for k in ("codec", "size", "aspect", "fps", "pix_fmt", "audio")
                 if info[k] != ref[k]]
         flag = "OK " if not mism else "MISMATCH"
         if mism:

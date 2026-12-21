@@ -5,9 +5,9 @@ memory. Prices are planning shapes; verify before promising.
 
 | Language | Rung | Voice casting | Subtitles | Lip-sync | Status |
 |---|---|---|---|---|---|
-| English (master) | original | mara warm alto, theo dry tenor | sidecar plus burned-in social cut | native close-ups checked | shipped |
-| Spanish | dub plus lip-sync | mara warm alto, theo dry tenor, cast distinct | timed to Spanish audio | 3 close-ups treated | in QA |
-| Japanese | dub only | mara soft alto, theo low tenor | timed to Japanese audio | wider dialogue cuts used | recording |
+| English (master) | original | mara warm alto, theo dry tenor, door voice low and unhurried | sidecar plus burned-in social cut | native close-ups checked | shipped |
+| Spanish | dub plus lip-sync | mara warm alto, theo dry tenor, door voice low and unhurried, cast distinct | timed to Spanish audio | 3 close-ups treated | in QA |
+| Japanese | dub only | mara soft alto, theo low tenor, door voice low and unhurried | timed to Japanese audio | wider dialogue cuts used | recording |
 | Hindi | subtitles only | original voices kept | timed to master audio | not applicable | shipped |
 
 ## Checks per version

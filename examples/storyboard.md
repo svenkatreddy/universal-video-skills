@@ -16,20 +16,20 @@ rain and neon do the work.)
 
 **Panel 2 (beat 2, first shot):** Wide from the market entrance. Mara
 enters frame and the rows of stalls open up ahead of her. 3s.
-Text-to-video, asset mara-01. This is the geography half of the
+Reference-to-video, asset mara-01. This is the geography half of the
 crossing.
 
 **Panel 3 (beat 2, second shot):** Medium tracking shot, waist height,
 L→R. Mara crosses the market, scanning faces, hunting for someone. 5s
-in the edit, trimmed from the 8s generation. Text-to-video, asset
+in the edit, trimmed from the 8s generation. Reference-to-video, asset
 mara-01. See `shot-brief.md` for the full brief.
 
 **Panel 4 (beat 3):** Push in on the red umbrella. She spots it: he's
 here. 6s. Image-to-video (lock the umbrella's exact red first).
 
 **Panel 5 (beat 4):** Handheld-feel tracking, L→R. She pushes through
-the crowd toward it. 8s. Text-to-video. Screen direction must continue
-L→R.
+the crowd toward it. 8s. Reference-to-video, asset mara-01.
+Screen direction must continue L→R.
 
 **Panel 6 (beat 5):** Locked-off wide. The empty corner. He's gone.
 5s. Text-to-video. (Quiet panel: the beat of absence.)

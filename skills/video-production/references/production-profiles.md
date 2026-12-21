@@ -115,9 +115,9 @@ One locked master, several language versions over identical visuals.
   that order. If the intake includes regenerated text plates or a lip-sync pass, price
   them into the same per-language number before approving either: text plates at
   plates x 2 attempts x `C`, lip-sync at treated clips x 2 attempts x its per-clip
-  cost, each with that attempt count as its hard cap. Pack ceiling = per-language
-  expected (conditional work included) x languages, plus 15 percent for the
-  language that always surprises you.
+  cost, each with that attempt count as its hard cap. Pack ceiling = the sum of
+  each language's expected cost (conditional work included, priced per language,
+  since rungs differ), plus 15 percent for the language that always surprises you.
 - **QA gates:** delivery gate per language, plus fluent review of every cue, a
   pronunciation check on names against a written list, and a full watch of every
   language master end to end; one watched dub says nothing about another language's
@@ -127,8 +127,10 @@ One locked master, several language versions over identical visuals.
 - **Deliverables:** one master per language, subtitle file per language, shared cue map,
   pronunciation list, metadata pack translated per language.
 - **Load:** `../../dialogue-and-audio/SKILL.md`, `../../assembly-and-delivery/SKILL.md`.
-  **Skip:** generation skills entirely, unless text plates or a lip-sync pass were in
-  the intake. Dubbing is an audio job; do not let it drift into re-generation.
+  If text plates or a lip-sync pass were in the intake, also load
+  `../../model-adapters/SKILL.md` for backend translation and preflight, and
+  `../../video-qa/SKILL.md` for the per-asset verdicts. **Skip:** the rest of the
+  generation skills. Dubbing is an audio job; do not let it drift into re-generation.
 
 ## 4. Talking-head edit
 

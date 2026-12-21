@@ -124,8 +124,9 @@
             "type": "video"
         },
         {
+            "estimated_cost": 0.45,
             "id": "shot-07-video-alt",
-            "note": "A/B sibling, excluded from cut duration and cut cost, counted in total spend",
+            "note": "A/B sibling, not yet run: excluded from cut duration and cut cost, counts in total spend once generated",
             "state": "ready",
             "type": "video"
         },

@@ -17,8 +17,8 @@ were checked against that provider, before anyone approves the total.
 | Character turnaround and location plates | pinned provider, hero image model | 4 images | 0.04 | 16:9 plates | 0.16 |
 | Keyframes, draft pass, 9 shots | pinned provider, draft image model | 9 images | 0.03 | 16:9 | 0.27 |
 | Keyframes, hero pass, 2 shots | pinned provider, hero image model | 2 images | 0.04 | 16:9 | 0.08 |
-| Video, 7 standard shots | pinned provider, standard video model | 7 shots | 0.45 | 16:9, 8s clips | 3.15 |
-| Video, hook and cliffhanger | pinned provider, hero video model | 2 shots | 0.90 | 16:9, 8s clips | 1.80 |
+| Video, 7 standard shots | pinned provider, standard video model | 7 shots | 0.45 | 16:9, 8s clips (shot 06 held 1s in edit) | 3.15 |
+| Video, hook and cliffhanger | pinned provider, hero video model | 2 shots | 0.90 | 16:9, 8s clips (shot 09 held 1s in edit) | 1.80 |
 | A/B sibling for hook | pinned provider, standard video model | 1 shot | 0.45 | 16:9, 8s clip | 0.45 |
 | Voices, 14 lines | pinned provider, speech model | 14 lines | 0.02 | locked voice | 0.28 |
 | Music bed and effects | pinned provider, audio model | 1 track | 0.30 | 60 second bed | 0.30 |
@@ -34,8 +34,8 @@ re-confirmation.
 Attempt caps and the stop rule, also written before generation: at most
 3 attempts per video shot. The ceiling leaves 4.61 of retry headroom over
 the 7.39 estimate. Full caps on every shot would cost far more than that
-(2 extra attempts on 7 standard shots at 0.45 plus 2 extra on 2 hero
-shots at 0.90 is 9.90 of retries alone), so the ceiling binds first:
+(2 extra attempts on 7 standard shots and the A/B sibling at 0.45, plus
+2 extra on 2 hero shots at 0.90, is 10.80 of retries alone), so the ceiling binds first:
 generation stops at 12.00 even if a shot still has attempts left, and a
 shot that hits its cap is simplified, switched, or cut. Going past either
 limit needs a re-approved ceiling in writing, not a quiet extra roll.
