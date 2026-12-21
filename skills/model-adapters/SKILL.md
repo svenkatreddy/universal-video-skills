@@ -37,6 +37,9 @@ in, model-ready instructions out.
 | Luma (Dream Machine) | `references/luma.md` | Natural camera motion |
 | Hailuo / MiniMax | `references/hailuo.md` | Character acting, Chinese-language content |
 
+Choosing which model runs which stage, capability matrices, estimates,
+and the cost ledger: `references/model-routing-and-cost.md`.
+
 ## Adding an adapter
 
 Copy `references/adapter-template.md`. One page max. Facts over adjectives,

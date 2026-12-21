@@ -11,21 +11,29 @@ is your job, and it gets planned before anyone touches a prompt.
 
 ## The workflow
 
-1. **Beat it out.** Break the story into beats: one line each, each a change
+1. **Size the job first.** One product shot, one establishing clip, no
+   continuity to protect? Take the fast track and skip the rest of this
+   list (`references/quality-gates.md` has the short path). Process
+   should scale down, not just up.
+2. **Beat it out.** Break the story into beats: one line each, each a change
    in the story (`references/beats-and-shot-lists.md`). If you can't list the
    beats, you don't have a story yet.
-2. **Shot-list every beat.** One beat is usually one to three shots. Each shot
+3. **Shot-list every beat.** One beat is usually one to three shots. Each shot
    gets a shot-brief (`../video-prompt-craft/`). No shot exists without a
    brief; no brief exists without a beat.
-3. **Board it (for anything complex).** Sketch the sequence visually
+4. **Board it (for anything complex).** Sketch the sequence visually
    (`references/storyboard.md`). Storyboards catch screen-direction flips and
    pacing problems that text hides.
-4. **Gate it.** Run the quality gates (`references/quality-gates.md`): style
-   proof first, asset lock before generation, beat cards that each carry one
-   clear visual change. Max two revision rounds per gate, then move on.
-5. **Fast-track the simple stuff.** One product shot, one establishing clip?
-   Skip the ceremony (`quality-gates.md` has the short path). Process should
-   scale down, not just up.
+5. **Serial and format work, when it applies.** Serial episodes,
+   adaptations, and format-specific jobs (short drama, motion comic,
+   music video, commerce, game trailer) do their hooks, escalation,
+   cliffhangers, and runtime audit here, before any gate signs off or
+   any style proof generates: `references/serial-and-adaptation.md`.
+   A standalone multi-shot video skips this step entirely.
+6. **Gate it.** Run the quality gates (`references/quality-gates.md`): style
+   proof, asset lock before generation, beat cards that each carry one
+   clear visual change, shot-list sign-off. Max two revision rounds per
+   gate, then move on.
 
 ## Rules that don't bend
 

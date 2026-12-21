@@ -1,0 +1,48 @@
+{
+  "gates": {
+    "assembly": "pending",
+    "delivery": "pending",
+    "per_clip_qa": "pending",
+    "plan": "approved: 4 beats, 4 shots, join notes written",
+    "rights_and_budget": "cleared: music license selected and recorded before generation, 12 generation ceiling"
+  },
+  "intake": {
+    "backend": "text-to-video generator, model picked at adapter step",
+    "budget": {
+      "max_generations": 12,
+      "retry_allowance": "about two attempts per shot",
+      "tier": "cheap for drafts, standard for finals"
+    },
+    "exists_already": "one-line brief, no script, no footage",
+    "rights": {
+      "footage": "none used",
+      "likeness": "none",
+      "music": "licensed track selected, license terms recorded in the project file before generation"
+    },
+    "target": {
+      "aspect_ratio": "9:16",
+      "export_spec": {
+        "audio": "AAC 160 kbps, -14 LUFS, true peak -1 dB",
+        "codec": "H.264, about 12 Mbps",
+        "frame_rate_fps": 30,
+        "height": 1920,
+        "width": 1080
+      },
+      "length_seconds": 30,
+      "platform": "vertical social, export spec recorded here so the delivery gate checks against numbers, not a label"
+    }
+  },
+  "job": "refillable bottle day clip",
+  "notes": "Cap counter must stay blank in generation. Numerals get added in post if needed.",
+  "route": [
+    "story-and-shots",
+    "character-consistency",
+    "video-prompt-craft",
+    "cinematic-direction",
+    "model-adapters",
+    "video-qa",
+    "dialogue-and-audio",
+    "assembly-and-delivery"
+  ],
+  "skipped_on_purpose": []
+}

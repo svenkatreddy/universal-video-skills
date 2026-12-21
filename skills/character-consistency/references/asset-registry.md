@@ -55,3 +55,8 @@ to start and saves hours of "wait, which jacket did we use in shot 2."
 - **Review the registry at Gate 3.** (See `../../story-and-shots/`.) No
   generation starts until every recurring asset has an ID, a frozen
   description, and (where possible) a reference image.
+- **The registry outlives the episode.** For serial work, keep one
+  registry for the series, not one per episode. Locked characters,
+  costumes, and locations carry over unchanged; a new episode adds
+  assets, it does not re-decide old ones. Re-deciding is where drift
+  and wasted regeneration come from.

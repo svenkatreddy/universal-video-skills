@@ -29,6 +29,9 @@ then light, then the overall style.
    this lives. This skill supplies the words; prompt-craft supplies the
    sentence.
 
+Blocking a scene as continuous performance, action choreography, and
+3D white-box previz live in `references/blocking-and-action.md`.
+
 ## Rules that don't bend
 
 - **Name the lens, don't describe it.** "35mm, f/2, Kodak Vision3 500T" beats

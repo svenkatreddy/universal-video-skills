@@ -1,0 +1,160 @@
+{
+    "budget_ceiling": 12.0,
+    "edges": [
+        {
+            "from": "script-ep1",
+            "port": "script",
+            "to": "shot-07-keyframe"
+        },
+        {
+            "from": "mara-turnaround",
+            "port": "reference",
+            "to": "shot-07-keyframe"
+        },
+        {
+            "from": "market-wide",
+            "port": "reference",
+            "to": "shot-07-keyframe"
+        },
+        {
+            "from": "shot-07-keyframe",
+            "port": "first_frame",
+            "to": "shot-07-video"
+        },
+        {
+            "from": "mara-turnaround",
+            "port": "reference",
+            "to": "shot-07-video"
+        },
+        {
+            "from": "shot-07-keyframe",
+            "port": "first_frame",
+            "to": "shot-07-video-alt"
+        },
+        {
+            "from": "script-ep1",
+            "port": "script",
+            "to": "shot-07-voice"
+        },
+        {
+            "from": "shot-07-video",
+            "port": "clip",
+            "to": "editor-ep1"
+        },
+        {
+            "from": "shot-07-voice",
+            "port": "voiceover",
+            "to": "editor-ep1"
+        },
+        {
+            "from": "music-bed",
+            "port": "music",
+            "to": "editor-ep1"
+        }
+    ],
+    "nodes": [
+        {
+            "id": "script-ep1",
+            "state": "verified",
+            "type": "script"
+        },
+        {
+            "entity": "mara-01",
+            "id": "mara-turnaround",
+            "state": "verified",
+            "type": "image"
+        },
+        {
+            "entity": "night-market",
+            "id": "market-wide",
+            "state": "verified",
+            "type": "image"
+        },
+        {
+            "active_take": 1,
+            "id": "shot-07-keyframe",
+            "state": "verified",
+            "takes": [
+                {
+                    "actual_cost": 0.01,
+                    "estimated_cost": 0.01,
+                    "input_fingerprint": "sha256:9f2c41aa",
+                    "model": "draft-image",
+                    "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "seed": 4177
+                    },
+                    "verdict": "fix"
+                },
+                {
+                    "actual_cost": 0.04,
+                    "estimated_cost": 0.04,
+                    "input_fingerprint": "sha256:9f2c41aa",
+                    "model": "hero-image",
+                    "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "seed": 4177
+                    },
+                    "verdict": "ship"
+                }
+            ],
+            "type": "image"
+        },
+        {
+            "active_take": 0,
+            "id": "shot-07-video",
+            "state": "ready",
+            "takes": [
+                {
+                    "actual_cost": 0.45,
+                    "estimated_cost": 0.45,
+                    "input_fingerprint": "sha256:9f2c41aa",
+                    "model": "standard-video",
+                    "note": "apron color drifted",
+                    "provider": "provider-a",
+                    "settings": {
+                        "aspect_ratio": "16:9",
+                        "duration_seconds": 8
+                    },
+                    "verdict": "fix"
+                }
+            ],
+            "type": "video"
+        },
+        {
+            "estimated_cost": 0.45,
+            "id": "shot-07-video-alt",
+            "note": "A/B sibling, not yet run: excluded from cut duration and cut cost, counts in total spend once generated",
+            "state": "ready",
+            "type": "video"
+        },
+        {
+            "entity": "mara-01",
+            "id": "shot-07-voice",
+            "state": "ready",
+            "type": "audio"
+        },
+        {
+            "id": "music-bed",
+            "state": "verified",
+            "type": "audio"
+        },
+        {
+            "id": "editor-ep1",
+            "note": "stale until shot 07 take is accepted",
+            "state": "stale",
+            "type": "editor"
+        }
+    ],
+    "project": "night-market-short",
+    "revision": 14,
+    "run_scope": {
+        "node_ids": [
+            "shot-07-video",
+            "shot-07-voice"
+        ]
+    },
+    "version": 1
+}

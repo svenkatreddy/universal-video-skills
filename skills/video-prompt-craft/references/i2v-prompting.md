@@ -27,7 +27,7 @@ audio, preserve, avoid. Shorter prompts, fewer reinventions.
 
 ## A worked example
 
-Same Mara shot as T2V (`../../examples/shot-brief.md`), rewritten for I2V:
+Same Mara shot as T2V (`../../../examples/shot-brief.md`), rewritten for I2V:
 
 > From this still moment, motion begins: Mara weaves between the stalls
 > (0–3s), slows at the dumpling cart as steam washes over her face (3–6s),
