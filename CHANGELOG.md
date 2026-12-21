@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-21)
 
 - New skill `muse-video-2`: Meta's Muse Video 2 end to end, from
   official specs and first-days real-world testing. Multi-shot
