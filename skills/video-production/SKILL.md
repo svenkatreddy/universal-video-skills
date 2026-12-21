@@ -51,6 +51,7 @@ intake and picking a route: `references/intake-and-routing.md`.
 | Existing footage | `../editing-existing-footage/SKILL.md`, transcript first, edit plan before any render |
 | Clips already generated | `../video-qa/SKILL.md` for a verdict per clip, then `../assembly-and-delivery/SKILL.md` to stitch and export |
 | Veo through Flow on the web | `../muse-google-veo-web/SKILL.md` as the backend step, inside the same gates |
+| Muse Video 2 | `../muse-video-2/SKILL.md` as the backend step: multi-shot clips, references, extension, edits, per-second cost |
 | Any other generator | `../video-prompt-craft/SKILL.md` for the shot brief if one does not exist yet, then `../model-adapters/SKILL.md` to translate each finished brief for that model before generating |
 
 Every route ends the same way: assembly, then delivery. Routes differ in
@@ -68,7 +69,8 @@ routed skill. A gate is a written artifact plus a decision, never a vibe.
    budget ceiling stated, before ingest or generation. Owners:
    `../editing-existing-footage/SKILL.md` for footage and consent,
    `../model-adapters/SKILL.md` or
-   `../muse-google-veo-web/SKILL.md` for generation cost.
+   `../muse-google-veo-web/SKILL.md` or `../muse-video-2/SKILL.md`
+   for generation cost.
 3. **Per-clip gate.** Every clip has a written verdict with frame
    evidence before it touches the timeline. Owner:
    `../video-qa/SKILL.md`. Ship, fix one variable, or cut. No fourth
