@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.1 (2026-12-22)
+
+- Consent gate in `muse-video-2`: editing or extending existing
+  footage uploads it to Meta or a partner, so the skill now requires
+  the `source.consent` and `source.processing` record before anything
+  is sent, matching the pack standard in `editing-existing-footage`.
+  Standalone use had no such instruction on the editing path.
+- Concat helper audio identity: `concat.py` now compares language and
+  disposition per audio track, so same-format tracks swapped between
+  clips are rejected instead of landing in the wrong stream, and it
+  maps every stream through so extra audio tracks are no longer
+  dropped silently. The per-clip report prints aspect ratio too.
+- Doc and example corrections from review: ceiling math in the
+  Muse Video 2 examples now states which limit binds first, the
+  ceiling rule reads 2.2 times everywhere, partner rates are scoped
+  to the surfaces that bill per second, references-on-extension
+  carries the partner-surface caveat, upscale advice is gone in favor
+  of native 720p with crop or pad, retention and limit claims carry
+  re-verification markers, the multishot keeper is told not to speak,
+  and reference binding carries the registry ID and frozen
+  description.
+
 ## 0.2.0 (2026-12-21)
 
 - New skill `muse-video-2`: Meta's Muse Video 2 end to end, from

@@ -30,8 +30,9 @@ What works:
 
 Cost: input and output both bill. A 60 second piece built as six
 10 second hops bills roughly 110 seconds of video once input segments
-are counted, about $8.80 before retakes at $0.08 per second. Price the
-chain, not the clip.
+are counted, about $8.80 before retakes at $0.08 per second (rate
+verified 2026-12-17; see `cost-and-surfaces.md` and verify before
+quoting). Price the chain, not the clip.
 
 QA the seams specifically: last frame of one segment against first
 frame of the next, color and costume continuity, audio level and room
@@ -39,6 +40,15 @@ tone across the join. A seam you cannot see at full speed is a seam
 that passes.
 
 ## Editing: change the clip you have
+
+Consent gate first. Editing uploads existing footage to Meta or a
+partner surface, and so does sending it as an extension reference.
+Before any of it leaves your machine, record the basis for using the
+footage and consent from the people in it (`source.consent`), and name
+the destination it may be sent to for processing
+(`source.processing`), the same record `editing-existing-footage`
+step 1 requires and its edit-plan validator enforces. If either is
+unclear, stop and clear it. Convenience is not permission.
 
 Editing is the strongest mode in early testing. Send reference video
 plus a stated change: look, objects, people, camera, motion, sound, or

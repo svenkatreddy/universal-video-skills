@@ -1,7 +1,8 @@
 # Cost and Surfaces
 
-Prices verified 2026-12-17 across Meta's API pricing and partner
-platforms. They will move. Verify before quoting a job.
+Prices, retention, and availability verified 2026-12-17 across Meta's
+API pricing and partner platforms. They will move. Verify before
+quoting a job or relying on a retention claim.
 
 ## The rate
 
@@ -20,8 +21,9 @@ Worked numbers:
 | 60s piece, six 10s hops | about 110 total | about $8.80 |
 
 Retakes multiply everything. Budget with the pack rule: expected cost
-at 1.5 times the clean-run cost, ceiling at 2 times plus 10 percent,
-hard attempt cap per clip, stop and simplify at the cap.
+at 1.5 times the clean-run cost, ceiling at 2.2 times the clean-run
+cost (2x, plus 10 percent on top), hard attempt cap per clip. Stop at
+whichever limit binds first, then simplify.
 
 ## Where the money leaks
 

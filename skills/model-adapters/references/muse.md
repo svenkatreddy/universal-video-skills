@@ -19,8 +19,11 @@ chaining, and video-to-video editing, billed per second.
   `@Image1`, `@Video1`, `@Audio1` are case-sensitive.
 - Input video: MP4 or MOV, exact output size, exactly 24fps, no
   rotation metadata, 4 seconds minimum each, 30 seconds total.
-- Price: $0.08 per output second plus $0.08 per input second on edits
-  and extensions. A 30 second edit is $4.80, not $2.40.
+- Price: on the Meta Model API and metered partner surfaces, $0.08
+  per output second plus $0.08 per input second on edits and
+  extensions. A 30 second edit is $4.80, not $2.40. The Muse app and
+  Muse Code are plan-based quotas, not per-second; check each
+  partner's actual charge before budgeting.
 
 ## Prompt quirks
 
@@ -48,7 +51,9 @@ chaining, and video-to-video editing, billed per second.
 - Merge adjacent beats into one 10 to 15 second multi-shot prompt
   when the scene, cast, and set stay constant. Split at scene changes.
 - Attach the character sheet and voice sample on every generation,
-  including extension hops. The model remembers nothing.
+  including extension hops. The model remembers nothing. Verify the
+  surface accepts references on extension first; some partner
+  surfaces cannot, and the API can.
 - Quote dialogue once, name the speaker, state the sound bed.
 - Price input seconds before editing or extending; trim sources first.
 - QA cut timing, last two seconds, hands, text, and voice identity

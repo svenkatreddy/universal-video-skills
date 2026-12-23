@@ -40,11 +40,19 @@ def stream_info(path):
     audio_streams = [s for s in data["streams"] if s["codec_type"] == "audio"]
     audio = "none"
     if audio_streams:
-        audio = "; ".join(
-            f'{a["codec_name"]} {a.get("sample_rate", "?")}Hz '
-            f'{a.get("channels", "?")}ch'
-            for a in audio_streams
-        )
+        # Language and disposition are part of the identity. Two tracks
+        # with the same format but swapped languages must not compare
+        # equal, or the wrong language lands in each stream at the cut.
+        def describe(a):
+            tags = a.get("tags") or {}
+            lang = tags.get("language", "und")
+            flags = sorted(k for k, v in (a.get("disposition") or {}).items()
+                           if v)
+            return (f'{a["codec_name"]} {a.get("sample_rate", "?")}Hz '
+                    f'{a.get("channels", "?")}ch lang={lang}'
+                    + (f' [{",".join(flags)}]' if flags else ""))
+
+        audio = "; ".join(describe(a) for a in audio_streams)
     return {
         "codec": v["codec_name"],
         "size": f'{v["width"]}x{v["height"]}',
@@ -87,7 +95,8 @@ def main():
         if mism:
             ok = False
         print(f"  [{flag}] {path}: {info['size']} {info['codec']} "
-              f"{info['fps']} {info['pix_fmt']} audio={info['audio']} "
+              f"{info['fps']} {info['pix_fmt']} aspect={info['aspect']} "
+              f"audio={info['audio']} "
               f"{info['duration']:.2f}s"
               + (f"  <-- differs in {', '.join(mism)}" if mism else ""))
     if not ok:
@@ -101,8 +110,10 @@ def main():
 
     print("Concatenating...")
     r = subprocess.run(
+        # -map 0 keeps every stream. Without it ffmpeg picks one audio
+        # track and quietly drops the rest.
         ["ffmpeg", "-y", "-fflags", "+genpts", "-f", "concat", "-safe", "0",
-         "-i", listfile, "-c", "copy", args.output],
+         "-i", listfile, "-map", "0", "-c", "copy", args.output],
         capture_output=True, text=True,
     )
     os.unlink(listfile)

@@ -21,9 +21,13 @@ same sheet goes into every generation for that character, including
 extension hops and edits. Testers who skipped re-sending references on
 extensions got drift; the model has no memory of the previous clip.
 
-Bind each reference to one job in words: "@Image1 is Mara. @Image2 is
-the stall interior. @Image3 is the parcel label, keep it readable."
-Unbound references get used as loose inspiration.
+Bind each reference to one job in words, carrying the registry ID and
+the frozen description verbatim, the same lock character-consistency
+requires: "@Image1 is mara-01, a courier in a teal jacket with a red
+backpack. @Image2 is the stall interior. @Image3 is the parcel label,
+keep it readable." A bare name lets the description drift between
+prompts; the ID means the registry entry. Unbound references get used
+as loose inspiration.
 
 ## Reference video
 
