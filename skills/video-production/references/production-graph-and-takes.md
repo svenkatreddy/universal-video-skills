@@ -120,3 +120,25 @@ liability with good pacing.
 known node types and ports, complete take records, edges that land
 on real nodes, no cycles, an explicit run scope, and an active take
 that exists.
+
+## Workflow lockfiles
+
+A node-graph workflow file alone does not reproduce a shot. The same
+graph on a newer engine, a swapped model file, or a different seed
+renders a different take, and nobody can say which change did it.
+The unit of reproducibility is the workflow plus a lockfile:
+
+- the workflow file itself, in the format the engine executes, with
+  its hash
+- engine version, language runtime, and every extension or custom
+  node pack with its version or commit
+- every model file by name and hash, with its weights license and
+  the date you checked it
+- the fixed seed and the sampler settings that affect the result
+- input files by role, including consent records for cloned voices
+
+Keep the lockfile beside the graph. A take records which lockfile
+revision produced it. Changing any pinned item creates a new
+revision and marks downstream takes stale, same as changing a
+character sheet. `../../../examples/workflow-lockfile.json` shows
+the shape.

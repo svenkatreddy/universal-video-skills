@@ -33,3 +33,16 @@ supports, effects that sell the world. Everything else is taste.
 Export and archive dialogue, music, and effects as separate stems alongside
 the master. The client will ask for a music-and-effects version, a clean
 dialogue track, or a recut. You'll be glad you kept them.
+
+## Generated music needs a license check
+
+A generated underscore is only as usable as the terms behind the
+model that made it. Code license and weights license differ, and
+music models are a common place for non-commercial weights: fine for
+a private test, barred from a monetized video or a client job.
+Before a generated track enters the mix, record in the project
+notes: the model and version, the weights terms, whether commercial
+and sponsored use are allowed, and any attribution the terms need.
+Treat it like a stock license, because that is what it is. If the
+terms do not cover the delivery, replace the track before the mix,
+not after the upload.

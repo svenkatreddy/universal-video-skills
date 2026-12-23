@@ -92,3 +92,31 @@ Test transferred motion on a neutral subject first. Occlusion, fast
 turns, loose clothing, hands crossing the body, and several people in
 frame are where motion copying usually breaks. Judge identity, timing,
 and camera movement separately so one good part does not hide a bad one.
+
+## Choosing a code renderer
+
+Code-rendered video is a family, not a tool. Pick by job shape first,
+then check the license, then check how an agent drives it.
+
+| Renderer family | Fits | License trap | Failure mode |
+|---|---|---|---|
+| Component frameworks (web UI rendered frame by frame) | Data-driven explainers, templated series, charts with real layout | Some are source-available, not open: free for small teams, paid seats beyond that, and an agent can count as a seat | Slow local renders; headless browser quirks |
+| HTML and CSS compositions | Titles, kinetic type, layout-led scenes | Local render may be open while the studio and cloud render are credits | Young runtimes churn; pin versions hard |
+| Math animation engines | Equations, graphs, transforms, science explainers | Usually permissive; system dependencies are the cost | Wrong tool for narrative; slow at high frame rates |
+| Browser 3D libraries | Product turns, environments, particles, interactive scenes | Permissive, but releases rename and remove APIs | No timeline or video export built in; capture is your job |
+| Python frame compositing | Per-frame logic nothing else can express | Permissive; maintenance can be thin | Slow, memory hungry, and old tutorials teach a dead API |
+
+Rules that apply to every row:
+
+1. **License check before the series, not after.** A renderer that is
+   free for a solo creator and paid for a company, or free locally
+   and metered in the cloud, changes the budget the day the team
+   grows. Write the answer in the project record.
+2. **Prefer the renderer's own version truth.** Current docs, a
+   machine-readable docs index, or pinned examples beat model memory,
+   which mixes releases.
+3. **Agent surface is a feature.** Official skills, a typed API, or a
+   headless render command means the agent can iterate. A GUI-only
+   renderer means a human babysits every export.
+4. **Stills first, always.** Whichever family you pick, approve
+   frames before rendering minutes.

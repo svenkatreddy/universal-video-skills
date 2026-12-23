@@ -65,3 +65,37 @@ Each selected row becomes a segment with a stable id, source start, source
 end, purpose, and caption text. The plan is the contract for the render.
 If the render needs a different cut, change the plan first and render
 again. That keeps the next version explainable.
+
+## Diarization and word alignment
+
+The Speaker column does not fill itself. Two extra passes do it:
+
+1. **Forced alignment** puts a timestamp on every word by matching
+   the transcript back against the audio. This is what makes cuts
+   land between words and captions highlight in time. Alignment
+   models are per language; a language the aligner barely supports
+   gets line timestamps and honest notes, not fake precision.
+2. **Diarization** labels who spoke when, as SPEAKER_00, SPEAKER_01,
+   and so on. Map those labels to names yourself after listening to
+   one clear exchange per speaker, and record the mapping. Never
+   publish the raw labels as if they were identities.
+
+Diarization models often sit behind a gated download: accept the
+license terms, use a read token, and carry the attribution the terms
+require into the project record. That step is part of the pipeline,
+not paperwork after it.
+
+Know the limits before trusting the output:
+
+- Overlapping speech is where diarization guesses. Flag crosstalk
+  rows and decide those cuts by ear.
+- Numbers frequently get no word timing, or wrong timing. Check
+  every number that survives into a caption.
+- Short interjections ("right", "mm") get assigned to the wrong
+  speaker or dropped. They rarely matter; when one does, listen.
+- Two similar voices, or one speaker on a phone line, merge into one
+  label. The transcript looks clean and is wrong.
+
+`../../../examples/diarized-transcript.md` shows a finished record
+with the mapping, the corrections, and the model versions kept beside
+the rows.

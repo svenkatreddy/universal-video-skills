@@ -28,7 +28,9 @@ be disappointed; depend on native audio and you will be, eventually.
    delivery platform (`references/mix.md`).
 
 Language versions, dubbing rungs, and lip-sync discipline:
-`references/localization-and-lipsync.md`.
+`references/localization-and-lipsync.md`. Local text-to-speech and
+voice cloning, with consent records and weights licensing:
+`references/local-tts-and-voice-cloning.md`.
 
 ## Rules that don't bend
 
