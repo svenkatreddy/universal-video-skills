@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0 (2026-12-24)
+
+Includes the 0.2.1 fixes listed below, which were never published
+separately.
+
+- Local TTS and voice cloning reference in `dialogue-and-audio`:
+  consent record per cloned voice, reference clip discipline,
+  emotion-tag direction, watermark disclosure, a weights-license
+  table (permissive vs revenue-capped vs non-commercial), and
+  hardware honesty. Worked example consent and casting record.
+- Diarization and word alignment in transcript-first editing:
+  speaker mapping, gated-model and attribution step, overlap and
+  number-timing limits. Worked example two-speaker transcript.
+- Code-rendered video choice matrix in style presets and code
+  motion: renderer families by job shape, license trap, agent
+  surface, and failure mode, with a license check before building
+  a series on one.
+- Workflow lockfile discipline in production graph and takes, and
+  node-pack plus MCP arbitrary-code rules in tool and skill safety.
+  Worked example lockfile.
+- Lossless trimming in stitching: stream copy first, keyframe
+  rounding caveat, verify the export, and a build-license note.
+- Generated music licensing check in the mix reference: underscore
+  is only as usable as its weights terms.
+
 ## 0.2.1 (2026-12-22)
 
 - Consent gate in `muse-video-2`: editing or extending existing

@@ -107,3 +107,38 @@ After assembly, watch 2 seconds on each side of every cut and ask:
 4. Does the pace breathe? (Not every cut at the same rhythm.)
 
 Fix the clip or the cut. Never ship a join you flinched at.
+
+## Lossless trimming
+
+When a clip only needs its head or tail removed, try stream copy
+before re-encoding. Copying the compressed streams is seconds-fast
+and quality-identical:
+
+```bash
+ffmpeg -ss 12.40 -i long.mp4 -t 38.20 -c copy trimmed.mp4
+```
+
+The catch is keyframes. A copied stream can only start at a keyframe,
+so the actual start rounds back to the previous one. With sparse
+keyframes the trim can begin seconds early, and audio can drift
+against picture. That is fine for pulling a rough segment for review
+and wrong for a frame-accurate cut.
+
+Decide by the job:
+
+- **Stream copy** for review extracts, rough selects, and removing
+  long dead heads where a second of extra footage is harmless.
+- **Re-encode** when the cut point is editorial: dialogue starts,
+  beat hits, anything a viewer would notice.
+- **Hybrid** when most of a long file is kept: copy the middle,
+  re-encode only around the cut points, and verify the joins.
+
+Whatever you chose, verify the export: probe the duration, watch the
+first and last two seconds, and check audio sync at the end, not
+just the start. A lossless trim that starts on the wrong keyframe is
+still the wrong trim.
+
+One licensing note for the whole file: the media engine's license
+belongs to the build you run, not the project name. Core libraries,
+codec choices, and prebuilt binaries carry different terms. Check
+the build before redistributing it or shipping it inside a product.

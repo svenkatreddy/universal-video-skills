@@ -38,6 +38,9 @@ then follow that example's own links if it names a related one.
 | `qa-verdict-report.md` | `video-qa` | Ship, fix, and cut verdicts with frame evidence | The written record every clip should get |
 | `assembly-commands.md` | `assembly-and-delivery` | Probe, trim, concat, loudness, verify, export | Command sequence for stitching passed clips |
 | `delivery-checklist.md` | `assembly-and-delivery` | Export specs and the final gate checklist | Tick it on the exported files, not the session |
+| `voice-consent-record.md` | `dialogue-and-audio` | Consent, casting, and license record for one cloned voice | File it before generating a single cloned line |
+| `diarized-transcript.md` | `editing-existing-footage` | Two-speaker transcript with mapping, corrections, limits | Fill the Speaker column honestly |
+| `workflow-lockfile.json` | `video-production` | Pinned engine, extensions, model hashes, seed | Make a node-graph take reproducible |
 
 Two habits run through all of them. IDs travel within a project: the
 bottle clip's shots keep their names (`bottle-01` to `bottle-04`) from the

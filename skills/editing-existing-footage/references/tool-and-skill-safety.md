@@ -47,3 +47,36 @@ Counts, style lists, supported platforms, and benchmark claims drift.
 Verify the claim against the files you pinned. If the documentation and
 the code disagree, trust the code and lower your confidence in the rest
 of the documentation.
+
+## Node packs and MCP control
+
+Two tool shapes deserve their own rules, because both run code you
+did not write inside a process you trust.
+
+**Custom node packs and plugins** for node-graph generation tools are
+arbitrary code that runs at startup, often installed from a registry
+with one click. Treat every pack like an install script: pin the
+version, read what it imports, prefer packs with a real maintainer
+and a clean history, and never install a pack to render one shot on
+a machine holding client work. Malicious packs and hijacked exposed
+instances are documented history in this category, not theory.
+
+**MCP servers that drive a desktop app** (a 3D suite, an editor, a
+browser) may include a run-code tool by design. That is the
+feature and the risk:
+
+1. Turn on any safe mode or confirmation gate the server offers.
+   Defaults are often off.
+2. Bind to localhost only, and require authentication or OS-level
+   socket access controls on top of that. Loopback alone stops
+   nothing local: any process or browser context on the machine can
+   reach the port, and an unauthenticated run-code endpoint is code
+   execution for whoever does. Never expose it to a network to make
+   a demo easier, and if the server offers neither authentication
+   nor access controls, do not use it on client work.
+3. Save the project before the agent runs anything, and work on a
+   copy. An agent with a code tool can delete a scene as easily as
+   build one.
+4. Turn telemetry off unless you have read what it sends. Local-first
+   tools that phone home by default are telling you something.
+5. Skip curl-pipe-shell installers. Download, read, then run.

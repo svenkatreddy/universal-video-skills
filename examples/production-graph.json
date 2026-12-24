@@ -79,6 +79,7 @@
                     "actual_cost": 0.01,
                     "estimated_cost": 0.01,
                     "input_fingerprint": "sha256:9f2c41aa",
+                    "lockfile_revision": null,
                     "model": "draft-image",
                     "provider": "provider-a",
                     "settings": {
@@ -91,6 +92,7 @@
                     "actual_cost": 0.04,
                     "estimated_cost": 0.04,
                     "input_fingerprint": "sha256:9f2c41aa",
+                    "lockfile_revision": null,
                     "model": "hero-image",
                     "provider": "provider-a",
                     "settings": {
@@ -111,6 +113,7 @@
                     "actual_cost": 0.45,
                     "estimated_cost": 0.45,
                     "input_fingerprint": "sha256:9f2c41aa",
+                    "lockfile_revision": null,
                     "model": "standard-video",
                     "note": "apron color drifted",
                     "provider": "provider-a",
