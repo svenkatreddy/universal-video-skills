@@ -44,10 +44,11 @@ that passes.
 Consent gate first. Editing uploads existing footage to Meta or a
 partner surface, and so does sending it as an extension reference.
 Before any of it leaves your machine, record the basis for using the
-footage and consent from the people in it (`source.consent`), and name
+footage (`source.rights`: owned, licensed, permission, or
+public-domain), consent from the people in it (`source.consent`), and
 the destination it may be sent to for processing
 (`source.processing`), the same record `editing-existing-footage`
-step 1 requires and its edit-plan validator enforces. If either is
+step 1 requires and its edit-plan validator enforces. If any of it is
 unclear, stop and clear it. Convenience is not permission.
 
 Editing is the strongest mode in early testing. Send reference video

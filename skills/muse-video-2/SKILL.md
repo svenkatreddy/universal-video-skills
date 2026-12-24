@@ -91,8 +91,9 @@ Weak fits:
   state it explicitly or the model fills the silence itself. Music
   restarts on extension unless you forbid it again.
 - **Consent before upload.** Editing or extending existing footage
-  sends it to Meta or a partner. Record `source.consent` (basis plus
-  consent from the people in it) and `source.processing` (the named
+  sends it to Meta or a partner. Record `source.rights` (owned,
+  licensed, permission, or public-domain), `source.consent` (consent
+  from the people in it), and `source.processing` (the named
   destination) before sending, per `editing-existing-footage` step 1.
   Unclear means stop.
 - **Price input seconds.** Edits and extensions bill the footage you

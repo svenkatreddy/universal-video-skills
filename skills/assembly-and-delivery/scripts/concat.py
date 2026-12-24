@@ -110,10 +110,13 @@ def main():
 
     print("Concatenating...")
     r = subprocess.run(
-        # -map 0 keeps every stream. Without it ffmpeg picks one audio
-        # track and quietly drops the rest.
+        # Map video and audio explicitly. Without a map ffmpeg picks
+        # one audio track and quietly drops the rest; -map 0 would also
+        # carry subtitle, data, and attached-picture streams the
+        # preflight never validated. The ? keeps silent clips working.
         ["ffmpeg", "-y", "-fflags", "+genpts", "-f", "concat", "-safe", "0",
-         "-i", listfile, "-map", "0", "-c", "copy", args.output],
+         "-i", listfile, "-map", "0:v", "-map", "0:a?",
+         "-c", "copy", args.output],
         capture_output=True, text=True,
     )
     os.unlink(listfile)

@@ -13,12 +13,26 @@ is derived. Never upscale, never export from an export.
 
 ## Social crops
 
-**9:16 (Shorts/Reels/TikTok).** Center-crop the 16:9 master:
+**9:16 (Shorts/Reels/TikTok).** Center-crop the 16:9 master, sized to
+the master's height so nothing is upscaled. For a 1920x1080 master:
 
 ```bash
 ffmpeg -i master.mp4 -vf "crop=608:1080:656:0" -c:v libx264 \
        -b:v 8M -c:a aac short-916.mp4
 ```
+
+For a native 720p master (1280x720, what some generators deliver),
+the same crop at that height:
+
+```bash
+ffmpeg -i master.mp4 -vf "crop=404:720:438:0" -c:v libx264 \
+       -b:v 8M -c:a aac short-916.mp4
+```
+
+Crop width is height times 9/16, rounded down to an even number, and
+the x offset centers it. A 1080-tall crop filter on a 720p master
+fails outright; match the preset to the source instead of scaling the
+source up to the preset.
 
 But check every shot after cropping. The interesting thing is often not in
 the center. For shots where it isn't, reframe per shot (crop offsets differ)

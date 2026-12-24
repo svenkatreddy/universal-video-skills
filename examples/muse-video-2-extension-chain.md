@@ -28,8 +28,10 @@ Clean run: 110 billed seconds at $0.08 is $8.80.
 Expected with retakes at 1.5 times: $13.20.
 Ceiling at 2.2 times the clean run: $19.36.
 Attempt cap: 3 per hop. Three attempts on every hop would bill
-$26.40, past the ceiling, so the ceiling binds first: stop at $19.36
-even with attempts left, then simplify the beat or cut it.
+$26.40, past the ceiling, so the ceiling binds first. Attempts bill
+in whole hops, so treat $19.36 as a hard upper bound: stop before an
+attempt that would push the total past it, even with attempts left,
+then simplify the beat or cut it.
 
 Compare before committing: six separate 10 second generations with
 references and hard cuts in the edit bill 60 output seconds, $4.80

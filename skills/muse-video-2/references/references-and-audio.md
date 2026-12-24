@@ -22,12 +22,18 @@ extension hops and edits. Testers who skipped re-sending references on
 extensions got drift; the model has no memory of the previous clip.
 
 Bind each reference to one job in words, carrying the registry ID and
-the frozen description verbatim, the same lock character-consistency
-requires: "@Image1 is mara-01, a courier in a teal jacket with a red
-backpack. @Image2 is the stall interior. @Image3 is the parcel label,
-keep it readable." A bare name lets the description drift between
-prompts; the ID means the registry entry. Unbound references get used
-as loose inspiration.
+the frozen description pasted verbatim from the registry entry, never
+paraphrased, the same lock character-consistency requires. For the
+example registry's mara-01 that reads: "@Image1 is mara-01. MARA, 34,
+sharp jawline, straight nose, dark brown eyes, no glasses. Copper-red
+bob, straight, jaw-length, side part on the left. 5'7", lean. Olive
+bomber jacket, black t-shirt, dark jeans, worn white sneakers. Small
+silver hoop earrings. Faint scar through the left eyebrow. @Image2 is
+the stall interior. @Image3 is the parcel label, keep it readable."
+A bare name, or a description rewritten from memory, lets the
+character drift between prompts; the ID means the registry entry, and
+the pasted text is the entry. Unbound references get used as loose
+inspiration.
 
 ## Reference video
 
