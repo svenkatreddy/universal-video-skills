@@ -32,8 +32,10 @@ Good fits:
 
 Weak fits:
 
-- Anything that must ship above 720p natively. Output is 720p only;
-  upscale in post and say so in the delivery notes.
+- Anything that must ship above 720p natively. Output is 720p only.
+  Deliver at native 720p and crop or pad to the platform shape; never
+  upscale. If above-720p delivery is contractual, pick a different
+  backend.
 - Frame-exact cut timing. Early testers measured cuts landing up to a
   second early or late against the prompt. If a cut must land on a beat,
   generate shots separately and cut in the edit.
@@ -45,9 +47,11 @@ Weak fits:
 ## The workflow
 
 1. **Pick the surface and price the job** (`references/cost-and-surfaces.md`).
-   API and partner platforms bill $0.08 per output second, and edits and
-   extensions also bill $0.08 per input second. A 30 second clip from
-   scratch is $2.40. Editing a 30 second clip is $4.80. Write the
+   The Meta Model API bills $0.08 per output second, and edits and
+   extensions also bill $0.08 per input second. Partner platforms
+   mostly listed the same rate at launch, but advertised prices did
+   not always match billing, so check each partner's actual charge.
+   A 30 second clip from scratch is $2.40. Editing a 30 second clip is $4.80. Write the
    ceiling down before generating.
 2. **Lock references before prompts** (`references/references-and-audio.md`).
    Build a character sheet (front, side, back, expression close-ups),
@@ -71,8 +75,9 @@ Weak fits:
    identity, and the last two seconds, where dropped shots hide.
    Regenerate only the failed clip.
 7. **Assemble and deliver** with `../assembly-and-delivery/SKILL.md`.
-   Upscale if the platform needs it, re-lay audio if an edit redid the
-   voice, and subtitle against the final cut.
+   Deliver at native 720p, crop or pad to the platform shape, and
+   never upscale. Re-lay audio if an edit redid the voice, and
+   subtitle against the final cut.
 
 ## Rules that don't bend
 
@@ -85,6 +90,12 @@ Weak fits:
 - **Say what must not happen.** No speech, no music, no extra people:
   state it explicitly or the model fills the silence itself. Music
   restarts on extension unless you forbid it again.
+- **Consent before upload.** Editing or extending existing footage
+  sends it to Meta or a partner. Record `source.rights` (owned,
+  licensed, permission, or public-domain), `source.consent` (consent
+  from the people in it), and `source.processing` (the named
+  destination) before sending, per `editing-existing-footage` step 1.
+  Unclear means stop.
 - **Price input seconds.** Edits and extensions bill the footage you
   send in, not just what comes out. Trim input clips to the segment you
   actually need before sending.

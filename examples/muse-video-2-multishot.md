@@ -23,7 +23,7 @@ Shot 3 (10 to 15s): cut to close-up on Mara. She presses her lips
 together, then smiles with her eyes on the parcel. Mara says: "Last
 delivery of the night." The keeper's hands take the parcel out of
 frame. End on Mara's settled smile.
-No text in frame. The parcel stays closed.
+No text in frame. The parcel stays closed. The keeper does not speak.
 ```
 
 Why it is shaped this way:
@@ -35,5 +35,7 @@ Why it is shaped this way:
 - Dialogue quoted once, speaker named, voice carried by `@Audio1`
 - Sound bed and exclusions stated, not assumed
 
-Cost: 15 output seconds at $0.08 is $1.20 per attempt. Budget three
-attempts, $3.60 ceiling, then simplify or split.
+Cost: 15 output seconds at $0.08 is $1.20 per attempt. Expected at
+1.5 times the clean run: $1.80. Ceiling at 2.2 times: $2.64. Attempt
+cap: 3, whose worst case is $3.60, so the ceiling binds first: stop
+at $2.64 even with an attempt left, then simplify or split.

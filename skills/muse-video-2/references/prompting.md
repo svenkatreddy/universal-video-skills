@@ -1,8 +1,10 @@
 # Prompting Muse Video 2
 
 Verified against Meta's prompting guide and first-days tester reports,
-2026-12-17. The model plans before it renders, so a prompt written like
-a shot spec beats a prompt written like a wish.
+2026-12-17. Limits below (prompt length, default duration, ratios)
+were verified 2026-12-17; re-check before relying on them. The model
+plans before it renders, so a prompt written like a shot spec beats a
+prompt written like a wish.
 
 ## The shot-spec order
 
