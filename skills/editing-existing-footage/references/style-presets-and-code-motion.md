@@ -100,7 +100,7 @@ then check the license, then check how an agent drives it.
 
 | Renderer family | Fits | License trap | Failure mode |
 |---|---|---|---|
-| Component frameworks (web UI rendered frame by frame) | Data-driven explainers, templated series, charts with real layout | Some are source-available, not open: free for small teams, paid seats beyond that, and an agent can count as a seat | Slow local renders; headless browser quirks |
+| Component frameworks (web UI rendered frame by frame) | Data-driven explainers, templated series, charts with real layout | Some are source-available, not open: free for small teams, paid seats beyond that; check who needs a seat, since the agent itself may not while each person driving it does | Slow local renders; headless browser quirks |
 | HTML and CSS compositions | Titles, kinetic type, layout-led scenes | Local render may be open while the studio and cloud render are credits | Young runtimes churn; pin versions hard |
 | Math animation engines | Equations, graphs, transforms, science explainers | Usually permissive; system dependencies are the cost | Wrong tool for narrative; slow at high frame rates |
 | Browser 3D libraries | Product turns, environments, particles, interactive scenes | Permissive, but releases rename and remove APIs | No timeline or video export built in; capture is your job |

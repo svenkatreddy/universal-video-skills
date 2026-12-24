@@ -20,7 +20,10 @@ first exchange, and corrected two terms by hand.
   last line, the context is the host's first question, and nothing in
   between is needed for a 45 second short.
 - Word timestamps placed the cut between "away" and the breath after
-  it, instead of guessing from the line end.
+  it, instead of guessing from the line end. The timed words behind
+  that call: "turning" 00:40.61 to 00:40.98, "people" 00:41.02 to
+  00:41.31, "away" 00:41.35 to 00:41.72, breath at 00:41.90. The cut
+  sits at 00:41.80, checked by ear after the numbers suggested it.
 - The overlap at 00:17.90 was flagged in the note column and checked
   by ear. Diarization guesses during crosstalk; the ear decides.
 - Numbers (four hundred, ninety) were verified against the audio.
@@ -28,8 +31,16 @@ first exchange, and corrected two terms by hand.
 
 ## Record kept with the transcript
 
-- Recognizer model and version, language setting, alignment model.
-- Diarization model, its license, and the attribution line it needs.
+- Recognizer: local ASR model v2.4, English setting. Alignment:
+  forced aligner v1.9, English. Both versions pinned in the project
+  lockfile.
+- Diarization model v3.1, license CC BY 4.0, attribution line filed
+  with the episode credits.
+- Gated terms for the diarization model accepted 2026-12-18 by the
+  project editor. Read token comes from the project secret store
+  under the name DIARIZER_READ_TOKEN; the value itself is never
+  written in this record, so a re-run uses the same accepted terms
+  instead of bypassing them.
 - Speaker mapping: SPEAKER_00 is Host, SPEAKER_01 is Guest, verified
   at 00:04 and again at 00:34.
 - Corrections made by hand, so a re-run does not silently undo them.

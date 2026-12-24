@@ -18,30 +18,34 @@
     {
       "consent_record": "examples/voice-consent-record.md",
       "file": "voices/narrator-ref.wav",
-      "role": "voice_reference"
+      "role": "voice_reference",
+      "sha256": "d064c86b342c6fce692286325df9595647add9c04a752efe00a634315704a372"
     }
   ],
   "lockfile_version": 1,
   "models": [
     {
+      "code_license": "permissive, commercial use allowed",
       "file": "tts-clone-permissive.safetensors",
       "license_checked": "2026-12-20",
       "role": "voice",
-      "sha256": "1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
+      "sha256": "d5b3eb8b744f9f6f68531dc90e712efa851f85b24ab43ab2f05aa07f6a3cc171",
       "weights_license": "permissive, commercial use allowed"
     },
     {
+      "code_license": "permissive, commercial use allowed",
       "file": "still-model-v3.safetensors",
       "license_checked": "2026-12-20",
       "role": "image",
-      "sha256": "2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2",
+      "sha256": "1e1bb46b81037f08a59d6a642115c3a57451ebf8ea16ffddbe0f538bc54c8577",
       "weights_license": "permissive, commercial use allowed"
     }
   ],
-  "notes": "Re-running this lockfile on the pinned versions reproduces the approved takes. Any version, model, or seed change is a new lockfile revision, and downstream takes are marked stale.",
+  "notes": "Re-running this lockfile on the pinned versions reproduces the approved takes. Any version, model, input, or seed change is a new lockfile revision, and downstream takes are marked stale. Hashes here are example placeholders; record the real SHA-256 of each file.",
   "project": "seed-library-explainer",
+  "revision": "2026-12-20-r1",
   "runtime": {
-    "driver": "recorded in the machine note",
+    "driver": "vendor GPU driver 550.54.14",
     "engine": "node-graph generation backend",
     "engine_version": "0.49.3",
     "gpu": "24GB workstation card",
@@ -50,6 +54,6 @@
   "workflow": {
     "file": "workflows/narrator-voice.json",
     "format": "api",
-    "sha256": "9f2c1a4b7e5d8036f1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7a8b9"
+    "sha256": "421a81293fdef51aeb3b02adbe478a554fb11ffccf519f407afd05d3bee80f4e"
   }
 }

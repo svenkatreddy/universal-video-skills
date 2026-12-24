@@ -70,11 +70,14 @@ again. That keeps the next version explainable.
 
 The Speaker column does not fill itself. Two extra passes do it:
 
-1. **Forced alignment** puts a timestamp on every word by matching
-   the transcript back against the audio. This is what makes cuts
-   land between words and captions highlight in time. Alignment
-   models are per language; a language the aligner barely supports
-   gets line timestamps and honest notes, not fake precision.
+1. **Forced alignment** matches the transcript back against the
+   audio and attempts a timestamp for each supported word. Where it
+   succeeds, cuts can land between words and captions can highlight
+   in time; where it does not, the line timestamps are all you have.
+   Alignment models are per language; a language the aligner barely
+   supports gets line timestamps and honest notes, not fake
+   precision. Treat every word time as evidence to check, not a
+   guarantee, numbers especially (see the limits below).
 2. **Diarization** labels who spoke when, as SPEAKER_00, SPEAKER_01,
    and so on. Map those labels to names yourself after listening to
    one clear exchange per speaker, and record the mapping. Never
@@ -96,6 +99,6 @@ Know the limits before trusting the output:
 - Two similar voices, or one speaker on a phone line, merge into one
   label. The transcript looks clean and is wrong.
 
-`../../../examples/diarized-transcript.md` shows a finished record
-with the mapping, the corrections, and the model versions kept beside
-the rows.
+`../../../examples/diarized-transcript.md` shows the record shape
+with example values filled in: the mapping, the corrections, and the
+model versions kept beside the rows.

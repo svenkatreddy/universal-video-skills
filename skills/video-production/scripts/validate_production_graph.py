@@ -89,6 +89,20 @@ def check_graph(graph, errors):
                     or verdict not in TAKE_VERDICTS:
                 errors.append(f"{node_id}: take verdict must be ship, "
                               "fix, or cut")
+            # A take from a lockfiled local workflow names the lockfile
+            # revision that produced it. Hosted takes carry null, on
+            # purpose, so a missing field cannot hide an untraced pin.
+            if "lockfile_revision" not in take:
+                errors.append(f"{node_id}: take needs lockfile_revision "
+                              "(the lockfile revision, or null for a "
+                              "hosted take)")
+            else:
+                revision_id = take["lockfile_revision"]
+                if revision_id is not None and (
+                        not isinstance(revision_id, str)
+                        or not revision_id.strip()):
+                    errors.append(f"{node_id}: take lockfile_revision "
+                                  "must be a non-empty string or null")
             for field in ("estimated_cost", "actual_cost"):
                 value = take.get(field)
                 if not is_number(value) or value < 0:

@@ -21,8 +21,11 @@ consent record and keep it with the project:
 No record, no clone. A reference clip found online, a podcast guest, a
 client's old voiceover: none of these is permission. If the person
 cannot be asked, cast a stock or synthetic voice instead. When consent
-is withdrawn, delete the reference and the derived voice files, and
-note the date in the record. `../../../examples/voice-consent-record.md`
+is withdrawn, stop generating new lines at once, delete the reference
+and the derived voice files, and follow the record's takedown or
+retention terms for material already published; deleting local files
+does not pull a published clone back. Note the notice and deletion
+dates in the record. `../../../examples/voice-consent-record.md`
 shows the shape.
 
 ## Reference clip discipline
@@ -45,12 +48,16 @@ Cloning quality is set by the reference, not the prompt.
 
 ## Directing the performance
 
-Modern local models take direction inside the text. The patterns that
-work across families:
+Modern local models take direction inside the text, but the syntax
+is per model family, not a shared contract. A tag one model reads as
+laughter, another ignores or speaks aloud. Use only controls
+documented for the model you pinned, and test each one on the actual
+voice before it reaches a script:
 
 - **Emotion and prosody tags.** Inline tags for laughter, sighs,
-  emphasis, or pace, placed where the beat happens. One tag per beat;
-  stacking tags makes the model guess.
+  emphasis, or pace, placed where the beat happens, in the exact
+  syntax the selected model documents. One tag per beat; stacking
+  tags makes the model guess.
 - **Punctuation is timing.** Commas breathe, periods land, ellipses
   trail. Write the line the way it should sound, then read it aloud.
 - **Multi-speaker scenes.** Some models render a whole exchange from
@@ -65,9 +72,11 @@ produced the approved take belong in the project, next to the audio.
 
 ## The license check that matters
 
-Code license and weights license are different documents, and the
-weights decide what you may publish. Before building a series on a
-local voice, read the weights terms and file the answer:
+Code license and weights license are different documents, and
+either can decide what you may publish. Before building a series on
+a local voice, read the weights terms, the code license, and any
+runtime or dependency terms that travel with them, and file the
+answer for each. The weights table is where most series get caught:
 
 | Weights terms | What it means in practice |
 |---|---|
@@ -77,10 +86,12 @@ local voice, read the weights terms and file the answer:
 | Research only | Do not publish with it at all. |
 
 Also check: hosted-service bans (some terms forbid offering the clone
-as a service even when your own use is fine), attribution duties, and
-whether the terms changed between model versions. They do change.
-Pin the exact model version you approved, and re-read the terms before
-upgrading mid-series. A voice that was legal in episode one and is not
+as a service even when your own use is fine), attribution duties,
+restrictions on the output itself, and whether the terms changed
+between model versions; they do change. A voice is publishable only
+when every one of those checks passes for the exact version you
+pinned. Pin the exact model version you approved, and re-read the
+terms before upgrading mid-series. A voice that was legal in episode one and is not
 in episode nine is a recast you did not plan.
 
 ## Watermarks and disclosure
@@ -89,9 +100,10 @@ Some local models bake an inaudible watermark into every output. That
 is a provenance feature, not a defect, but it is part of your delivery:
 note it in the project record, and do not promise a client or platform
 an unmarked master you cannot produce. Whether or not a watermark
-exists, disclose synthetic voices where the platform or the audience
-expects it. A cloned narrator presented as a live recording is a trust
-problem waiting for its moment.
+exists, disclose synthetic voices wherever the law, your contracts,
+the platform rules, or the audience expects it, and check all four
+before calling disclosure done. A cloned narrator presented as a live
+recording is a trust problem waiting for its moment.
 
 ## Hardware honesty
 

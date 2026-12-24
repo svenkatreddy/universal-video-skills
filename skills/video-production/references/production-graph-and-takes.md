@@ -66,8 +66,11 @@ Paid generation is where agents waste money, so the rules are strict:
 A node keeps its take history. A re-run appends a take; it never
 overwrites the previous one. Each take records `model`, `provider`,
 `settings`, `input_fingerprint` (a hash of prompt plus reference
-files), `estimated_cost`, `actual_cost`, and the QA `verdict`: ship,
-fix, or cut. The validator rejects a take missing any of these,
+files), `lockfile_revision`, `estimated_cost`, `actual_cost`, and
+the QA `verdict`: ship, fix, or cut. `lockfile_revision` names the
+workflow lockfile revision that produced the take, or is null for a
+hosted take with no lockfile; null is a statement, a missing field
+is a hole. The validator rejects a take missing any of these,
 because a take without provenance cannot be audited or safely re-run.
 One take is marked active; switching the active take is how you roll
 back.
@@ -135,10 +138,14 @@ The unit of reproducibility is the workflow plus a lockfile:
 - every model file by name and hash, with its weights license and
   the date you checked it
 - the fixed seed and the sampler settings that affect the result
-- input files by role, including consent records for cloned voices
+- input files by role and hash, including consent records for
+  cloned voices, so replacing a file in place cannot hide
+- a revision identifier for the lockfile itself, such as
+  `2026-12-20-r1`
 
-Keep the lockfile beside the graph. A take records which lockfile
-revision produced it. Changing any pinned item creates a new
-revision and marks downstream takes stale, same as changing a
-character sheet. `../../../examples/workflow-lockfile.json` shows
+Keep the lockfile beside the graph. Every take it produces records
+that revision identifier in `lockfile_revision`. Changing any pinned
+item creates a new revision and marks downstream takes stale, same
+as changing a character sheet. That trace is the point: when a pin
+changes, you can name exactly which takes the old pins produced. `../../../examples/workflow-lockfile.json` shows
 the shape.

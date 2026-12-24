@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-24)
+
+Includes the 0.2.1 fixes listed below, which were never published
+separately.
 
 - Local TTS and voice cloning reference in `dialogue-and-audio`:
   consent record per cloned voice, reference clip discipline,

@@ -41,8 +41,10 @@ model that made it. Code license and weights license differ, and
 music models are a common place for non-commercial weights: fine for
 a private test, barred from a monetized video or a client job.
 Before a generated track enters the mix, record in the project
-notes: the model and version, the weights terms, whether commercial
-and sponsored use are allowed, and any attribution the terms need.
+notes: the model and version, the code license, the weights terms,
+whether commercial and sponsored use are allowed under each, and any
+attribution either one needs. Check both documents; either can bar
+the use on its own.
 Treat it like a stock license, because that is what it is. If the
 terms do not cover the delivery, replace the track before the mix,
 not after the upload.
