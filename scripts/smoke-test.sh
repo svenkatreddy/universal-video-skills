@@ -181,6 +181,31 @@ echo "$out" | grep -q "unknown node type" || fail "graph type check"
 echo "$out" | grep -q "cycle" || fail "graph cycle check"
 echo "$out" | grep -q "ambiguous" || fail "graph scope check"
 echo "$out" | grep -q "active_take" || fail "graph take check"
+# lockfile_revision became required at graph version 2. A version 1
+# graph without it is an old graph, not a broken one, and must keep
+# validating; the same graph at version 2 must not.
+python3 - "$ROOT" "$TMP" <<'PYEOF'
+import json
+import pathlib
+import sys
+
+root, tmp = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+graph = json.loads((root / "examples/production-graph.json")
+                   .read_text(encoding="utf-8"))
+for node in graph["nodes"]:
+    for take in node.get("takes", []):
+        take.pop("lockfile_revision", None)
+graph["version"] = 1
+(tmp / "old-graph.json").write_text(json.dumps(graph), encoding="utf-8")
+graph["version"] = 2
+(tmp / "new-graph.json").write_text(json.dumps(graph), encoding="utf-8")
+PYEOF
+python3 "$GRAPH" "$TMP/old-graph.json" \
+  | grep -q "^Valid production graph:" \
+  || fail "version 1 graph without lockfile_revision"
+out=$(python3 "$GRAPH" "$TMP/new-graph.json" 2>&1 || true)
+echo "$out" | grep -q "take needs lockfile_revision" \
+  || fail "version 2 graph must require lockfile_revision"
 pass "production graph validation"
 
 echo ""

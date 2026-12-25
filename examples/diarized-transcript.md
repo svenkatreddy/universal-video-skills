@@ -31,11 +31,20 @@ first exchange, and corrected two terms by hand.
 
 ## Record kept with the transcript
 
-- Recognizer: local ASR model v2.4, English setting. Alignment:
-  forced aligner v1.9, English. Both versions pinned in the project
-  lockfile.
-- Diarization model v3.1, license CC BY 4.0, attribution line filed
-  with the episode credits.
+- Recognizer: local ASR model v2.4, English setting, file
+  `asr-en-v2.4.safetensors`, SHA-256
+  `fa9ba595cd0c8ce6a87a9fdb120a630b0d517a617063ac136f78e69d49f92587`.
+  Alignment: forced aligner v1.9, English, file
+  `aligner-en-v1.9.safetensors`, SHA-256
+  `b8fe54e62e3638ce92c51a5718d3136934e84719811e9d93dd789629cc8d09dd`.
+- Diarization model v3.1, file `diarizer-v3.1.safetensors`, SHA-256
+  `0dffeaa06529dad0d0b98b155ac5f498369f0b2c90855c474695dfd123168ccc`,
+  license CC BY 4.0, attribution line filed with the episode credits.
+- All three artifacts are pinned in the project transcript lockfile,
+  revision `2026-12-18-r1`. A version label alone can move under you;
+  the file names and hashes above are what a re-run must match, and
+  swapping any of them is a new lockfile revision. Hashes here are
+  example placeholders; record the real SHA-256 of each file.
 - Gated terms for the diarization model accepted 2026-12-18 by the
   project editor. Read token comes from the project secret store
   under the name DIARIZER_READ_TOKEN; the value itself is never
