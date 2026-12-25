@@ -39,8 +39,8 @@ def check_graph(graph, errors):
         return
     version = graph.get("version")
     if not isinstance(version, int) or isinstance(version, bool) \
-            or version != 1:
-        errors.append("version must be the integer 1")
+            or version not in (1, 2):
+        errors.append("version must be the integer 1 or 2")
     revision = graph.get("revision")
     if not isinstance(revision, int) or isinstance(revision, bool) \
             or revision < 0:
@@ -92,10 +92,15 @@ def check_graph(graph, errors):
             # A take from a lockfiled local workflow names the lockfile
             # revision that produced it. Hosted takes carry null, on
             # purpose, so a missing field cannot hide an untraced pin.
+            # Version 1 graphs predate the field, so a missing one
+            # there only means not recorded, and still validates.
+            # Version 2 is where the field became required, so new
+            # graphs declare 2 and old ones keep working as they are.
             if "lockfile_revision" not in take:
-                errors.append(f"{node_id}: take needs lockfile_revision "
-                              "(the lockfile revision, or null for a "
-                              "hosted take)")
+                if version == 2:
+                    errors.append(f"{node_id}: take needs "
+                                  "lockfile_revision (the lockfile "
+                                  "revision, or null for a hosted take)")
             else:
                 revision_id = take["lockfile_revision"]
                 if revision_id is not None and (

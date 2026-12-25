@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 (2026-12-25)
+
+- Production graph validator accepts version 1 graphs without
+  `lockfile_revision` again; the field stays required for
+  version 2 graphs. The example graph now declares version 2.
+- Example records name identifiable licenses and artifact
+  hashes instead of conclusions: the workflow lockfile example
+  records a license per model, and the diarized transcript
+  example pins recognizer, aligner, and diarizer files by
+  SHA-256 with a lockfile revision.
+
 ## 0.3.0 (2026-12-24)
 
 Includes the 0.2.1 fixes listed below, which were never published

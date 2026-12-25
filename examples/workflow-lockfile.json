@@ -25,23 +25,23 @@
   "lockfile_version": 1,
   "models": [
     {
-      "code_license": "permissive, commercial use allowed",
+      "code_license": "Apache-2.0",
       "file": "tts-clone-permissive.safetensors",
       "license_checked": "2026-12-20",
       "role": "voice",
       "sha256": "d5b3eb8b744f9f6f68531dc90e712efa851f85b24ab43ab2f05aa07f6a3cc171",
-      "weights_license": "permissive, commercial use allowed"
+      "weights_license": "Apache-2.0"
     },
     {
-      "code_license": "permissive, commercial use allowed",
+      "code_license": "MIT",
       "file": "still-model-v3.safetensors",
       "license_checked": "2026-12-20",
       "role": "image",
       "sha256": "1e1bb46b81037f08a59d6a642115c3a57451ebf8ea16ffddbe0f538bc54c8577",
-      "weights_license": "permissive, commercial use allowed"
+      "weights_license": "MIT"
     }
   ],
-  "notes": "Re-running this lockfile on the pinned versions reproduces the approved takes. Any version, model, input, or seed change is a new lockfile revision, and downstream takes are marked stale. Hashes here are example placeholders; record the real SHA-256 of each file.",
+  "notes": "Re-running this lockfile on the pinned versions reproduces the approved takes. Any version, model, input, or seed change is a new lockfile revision, and downstream takes are marked stale. Hashes and license identifiers here are example placeholders. Record the real SHA-256 of each file, and name each license exactly, by SPDX identifier where one exists. A conclusion like permissive is not a license anyone can re-check later.",
   "project": "seed-library-explainer",
   "revision": "2026-12-20-r1",
   "runtime": {
