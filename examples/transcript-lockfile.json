@@ -1,0 +1,29 @@
+{
+  "created": "2026-12-18",
+  "lockfile_version": 1,
+  "models": [
+    {
+      "file": "asr-en-v2.4.safetensors",
+      "role": "recognizer",
+      "sha256": "fa9ba595cd0c8ce6a87a9fdb120a630b0d517a617063ac136f78e69d49f92587",
+      "version": "v2.4, English setting"
+    },
+    {
+      "file": "aligner-en-v1.9.safetensors",
+      "role": "forced aligner",
+      "sha256": "b8fe54e62e3638ce92c51a5718d3136934e84719811e9d93dd789629cc8d09dd",
+      "version": "v1.9, English"
+    },
+    {
+      "file": "diarizer-v3.1.safetensors",
+      "license": "CC BY 4.0",
+      "role": "diarization",
+      "sha256": "0dffeaa06529dad0d0b98b155ac5f498369f0b2c90855c474695dfd123168ccc",
+      "version": "v3.1"
+    }
+  ],
+  "notes": "Pins for the diarized transcript example. Hashes here are example placeholders; record the real SHA-256 of each file. Swapping any artifact is a new lockfile revision.",
+  "project": "seed-library-explainer",
+  "revision": "2026-12-18-r1",
+  "transcript_record": "examples/diarized-transcript.md"
+}

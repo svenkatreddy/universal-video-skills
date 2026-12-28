@@ -30,8 +30,8 @@ line is generated. Fictional project: a seed library explainer series.
 |---|---|
 | Model family | Local TTS with zero-shot cloning |
 | Version pinned | Exact version and file hash in the workflow lockfile, revision 2026-12-20-r1 |
-| Code license checked | 2026-12-20, permissive, commercial use allowed |
-| Weights terms checked | 2026-12-20, for the pinned version, commercial use allowed |
+| Code license checked | 2026-12-20, Apache-2.0 (SPDX), same identifier as the workflow lockfile |
+| Weights terms checked | 2026-12-20, Apache-2.0 (SPDX) for the pinned version, matching the lockfile weights_license |
 | Hosted-service restriction | Offering the clone as a service is barred; own-channel use only, which matches this record |
 | Attribution | None required by code or weights terms for this version |
 | Runtime and dependency terms | Checked 2026-12-20, nothing bars commercial publication |

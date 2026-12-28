@@ -70,8 +70,13 @@ files), `lockfile_revision`, `estimated_cost`, `actual_cost`, and
 the QA `verdict`: ship, fix, or cut. `lockfile_revision` names the
 workflow lockfile revision that produced the take, or is null for a
 hosted take with no lockfile; null is a statement, a missing field
-is a hole. The validator rejects a take missing any of these,
-because a take without provenance cannot be audited or safely re-run.
+is a hole. That requirement arrived with graph version 2, so the
+validator rejects a version 2 take missing any of these, because a
+take without provenance cannot be audited or safely re-run. Version
+1 graphs were written before `lockfile_revision` existed and still
+validate without it; there, missing means not recorded, not hosted.
+When you next edit one, fill the field in (the revision, or null)
+and bump the graph to version 2.
 One take is marked active; switching the active take is how you roll
 back.
 
@@ -135,8 +140,9 @@ The unit of reproducibility is the workflow plus a lockfile:
   its hash
 - engine version, language runtime, and every extension or custom
   node pack with its version or commit
-- every model file by name and hash, with its weights license and
-  the date you checked it
+- every model file by name and hash, with its code and weights
+  licenses named exactly (the SPDX identifier where one exists,
+  not a summary like permissive) and the date you checked them
 - the fixed seed and the sampler settings that affect the result
 - input files by role and hash, including consent records for
   cloned voices, so replacing a file in place cannot hide
