@@ -22,6 +22,11 @@ actually use it.
 
 ## Hard limits
 
+- Supported modes: list the ones this model actually offers
+  (text-to-video, image-to-video, first-last-frame,
+  reference-to-video, extend, lip-sync), or say plainly that they are
+  not recorded here and must be verified in current model docs
+  before planning around one.
 - Max duration, resolutions, aspect ratios. (Verify; these move.)
 - Anything it flat-out can't do (text, dialogue, etc.).
 

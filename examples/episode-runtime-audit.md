@@ -12,17 +12,19 @@ The same night market project as the other examples.
 - Entities: mara-01 (lead, warm alto voice) and market-location-01
   (location), both already in `asset-registry.json`; theo-01 (rival
   vendor, dry tenor), door-voice-01 (unseen speaker behind the door, low
-  unhurried voice, identity withheld until next episode), and brass-key
-  (prop), all new this episode. The door voice is locked before generation
-  and cast in every dub; being unseen makes the voice the whole character.
+  unhurried voice, identity withheld until next episode), stranger-01
+  (the stranger Mara gives the key to, seen in shots 07 and 08), and
+  brass-key (prop), all new this episode. The door voice is locked
+  before generation and cast in every dub; being unseen makes the voice
+  the whole character.
 - Preserved verbatim, hook line: "This key was buried with my mother."
   Cliffhanger line, spoken from inside the door: "You took long enough,
   Mara." Neither line gets paraphrased in a prompt or a dub.
-- Registry status: theo-01, door-voice-01, and brass-key have no registry
-  entry or reference image yet. All three get frozen descriptions and
-  reference assets (a locked voice for door-voice-01) before generation;
-  until then reference preflight fails and no
-  shot that cites them is ready, whatever the runtime math says.
+- Registry status: theo-01, door-voice-01, stranger-01, and brass-key
+  have no registry entry or reference image yet. All four get frozen
+  descriptions and reference assets (a locked voice for door-voice-01)
+  before generation; until then reference preflight fails and no shot
+  that cites them is ready, whatever the runtime math says.
 
 ## Rhythm audit
 
@@ -54,9 +56,9 @@ above, beat by beat.
 | 04 | Chase | 6 | tracking, waist height | mara-01, market-location-01 | none | shutters, crates, breath | Mara mid-stride between closing stalls, market-night style | tracking alongside her, stalls sliding past | standard |
 | 05 | Chase | 6 | tracking, reverse angle | mara-01, theo-01, market-location-01 | none | footsteps on wet stone | Theo cutting through a side alley toward Mara, market-night style | tracking with Theo, Mara crossing ahead of him | standard |
 | 06 | Wrong door | 9 | medium, slow dolly in | mara-01, brass-key | none | key scraping, alarm waking | Mara at a plain door, brass key raised, market-night style | dolly in as the key refuses, alarm light starting; 8s generation plus 1s held frame in the edit | standard |
-| 07 | Character turn | 6 | medium two-shot | mara-01, theo-01, brass-key | "Go. I'll hold them here." (5 words, fits) | alarm under, market hush | Mara between Theo and a stranger, brass key lowered, market-night style | Mara steps across Theo's path as she speaks | standard |
-| 08 | Character turn | 5 | close-up, locked off | mara-01, brass-key | none | key changing hands, footsteps leaving | Mara's hand giving up the brass key, market-night style | hand opens, key taken, her fingers stay open a beat | standard |
-| 09 | Cliffhanger | 9 | medium, locked off | mara-01, market-location-01 | "You took long enough, Mara." (5 words, fits), from inside the door | door latch, silence after | Mara facing the closed door in the dark alley, market-night style | door opens from inside on the line, cut before anyone is seen; 8s generation plus 1s held frame in the edit | hero |
+| 07 | Character turn | 6 | medium three-shot | mara-01, theo-01, stranger-01, brass-key | "Go. I'll hold them here." (5 words, fits) | alarm under, market hush | Mara between Theo and the stranger (stranger-01), brass key lowered, market-night style | Mara steps across Theo's path as she speaks | standard |
+| 08 | Character turn | 5 | close-up, locked off | mara-01, stranger-01, brass-key | none | key changing hands, footsteps leaving | Mara's hand giving up the brass key, market-night style | hand opens, key taken, her fingers stay open a beat | standard |
+| 09 | Cliffhanger | 9 | medium, locked off | mara-01, door-voice-01, market-location-01 | "You took long enough, Mara." (5 words, fits), from inside the door | door latch, silence after | Mara facing the closed door in the dark alley, market-night style | door opens from inside on the line, cut before anyone is seen; 8s generation plus 1s held frame in the edit | hero |
 
 Dialogue check: at 2.2 to 2.8 words per second, every line fits its
 shot with room for a reaction beat. Shots with no dialogue are marked
@@ -69,7 +71,7 @@ Runtime sums to target: 60 seconds across nine shots, matching the
 rhythm audit beat by beat. Every shot names its references, prompts,
 and tier. Two shots are hero tier (01 hook, 09 cliffhanger), the other
 seven standard, which is the split the routing ledger prices. The
-episode is not proven ready to generate yet: theo-01, door-voice-01, and brass-key
-still need registry entries and reference assets, and the estimate in
-the routing ledger still needs confirmation. Generation waits for
-both.
+episode is not proven ready to generate yet: theo-01, door-voice-01,
+stranger-01, and brass-key still need registry entries and reference
+assets, and the estimate in the routing ledger still needs
+confirmation. Generation waits for both.

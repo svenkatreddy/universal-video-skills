@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (2026-12-25)
+## 0.3.1 (2026-12-28)
 
 - Production graph validator accepts version 1 graphs without
   `lockfile_revision` again; the field stays required for
@@ -10,6 +10,11 @@
   records a license per model, and the diarized transcript
   example pins recognizer, aligner, and diarizer files by
   SHA-256 with a lockfile revision.
+- Router review fixes: validator accepts empty settings,
+  unreconciled actual cost, and version 1 takes without
+  provenance fields; quality gate and adapter sheets state
+  their coverage honestly; doc and example consistency fixes
+  across the pack.
 
 ## 0.3.0 (2026-12-24)
 

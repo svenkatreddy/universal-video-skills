@@ -61,9 +61,12 @@ on every file: `bottle-01` through `bottle-04`, attempts suffixed.
 
 Shot 2 needed a second attempt (the pocket swallowed the bottle). Shot 4
 failed twice (the counter ring kept turning into readable numbers, which
-the brief forbids), so it went back to planning before a third attempt:
-the beat was shortened, the ring held still and blank, and the revised
-plan approved. Attempt 3 passed. Seven generations in total.
+the brief forbids), so it went back to planning before a third attempt.
+Two changes came out of that replan: the action was simplified and
+shortened within the same 7-second edit duration, and the ring was held
+still and blank. The revised plan was approved, so Gate 4 still trims
+shot 4 to 7 seconds and the total stays 30.0 seconds. Attempt 3 passed.
+Seven generations in total.
 
 ## Gate 3: per-clip QA
 
@@ -99,5 +102,6 @@ generated numerals came out wrong twice; the click sound is post audio.
 It asked five questions once, picked the route, and held five gates. It
 wrote no prompts and judged no clips. Every craft decision above belongs
 to the skill named next to it. That separation is the point: when shot 4
-failed, the failure went back to prompt craft with one variable changed,
-not to assembly to be hidden with a crop.
+failed twice, it went back to planning with two changes, a shorter action
+inside the same 7 seconds and a ring held still and blank, not to
+assembly to be hidden with a crop.

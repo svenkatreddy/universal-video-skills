@@ -128,9 +128,12 @@ One locked master, several language versions over identical visuals.
   pronunciation list, metadata pack translated per language.
 - **Load:** `../../dialogue-and-audio/SKILL.md`, `../../assembly-and-delivery/SKILL.md`.
   If text plates or a lip-sync pass were in the intake, also load
-  `../../model-adapters/SKILL.md` for backend translation and preflight, and
-  `../../video-qa/SKILL.md` for the per-asset verdicts. **Skip:** the rest of the
-  generation skills. Dubbing is an audio job; do not let it drift into re-generation.
+  `../../video-prompt-craft/SKILL.md` to write the briefs for the regenerated
+  plates and treated clips, `../../model-adapters/SKILL.md` for backend
+  translation and preflight, and `../../video-qa/SKILL.md` for the per-asset
+  verdicts. **Skip:** the rest of the generation skills, and prompt craft too
+  when nothing is regenerated. Dubbing is an audio job; do not let it drift
+  into re-generation.
 
 ## 4. Talking-head edit
 
@@ -147,7 +150,8 @@ A person speaks to camera; the job is cutting, not generating.
   used, is b-roll clips x 2 attempts x `C` as a hard sub-ceiling. Cap 3 attempts per
   b-roll clip; past that, use a still, a graphic, or stay on the speaker.
 - **QA gates:** plan gate is the approved edit plan; rights and consent gate is
-  mandatory and first. Per-clip gate covers generated b-roll only. Assembly and delivery
+  mandatory and first. Per-clip gate covers generated b-roll, and the edited render
+  gets its written verdict before it ships. Assembly and delivery
   as usual, with caption accuracy checked against the final cut, not the transcript
   draft.
 - **Deliverables:** master per platform aspect, caption file, transcript of the final

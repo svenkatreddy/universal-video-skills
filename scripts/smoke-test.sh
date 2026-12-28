@@ -208,6 +208,107 @@ if out=$(python3 "$GRAPH" "$TMP/new-graph.json" 2>&1); then
 fi
 echo "$out" | grep -q "take needs lockfile_revision" \
   || fail "version 2 graph must require lockfile_revision"
+# Take provenance and scope rules, one small graph per case. The
+# helpers check the exit status as well as the message, so a
+# validator that starts accepting a bad graph fails here instead
+# of slipping through on output alone.
+expect_graph_error() {
+  if out=$(python3 "$GRAPH" "$1" 2>&1); then
+    fail "$3 (validator accepted it)"
+  fi
+  echo "$out" | grep -q "$2" || fail "$3 (no '$2' in: $out)"
+}
+expect_graph_ok() {
+  out=$(python3 "$GRAPH" "$1" 2>&1) \
+    || fail "$2 (validator rejected it: $out)"
+  echo "$out" | grep -q "^Valid production graph:" || fail "$2"
+}
+python3 - "$TMP" <<'PYEOF'
+import json
+import pathlib
+import sys
+
+tmp = pathlib.Path(sys.argv[1])
+take = {
+    "model": "model-x",
+    "provider": "provider-y",
+    "input_fingerprint": "sha256:abc123",
+    "settings": {"seed": 7},
+    "verdict": "ship",
+    "lockfile_revision": None,
+    "estimated_cost": 0.10,
+    "actual_cost": 0.10,
+}
+
+
+def graph(version=2, take_value=None, scope=None, node_extra=None):
+    node = {"id": "a", "type": "video", "state": "ready",
+            "takes": [take if take_value is None else take_value],
+            "active_take": 0}
+    if node_extra:
+        node.update(node_extra)
+    return {"version": version, "revision": 1,
+            "run_scope": scope or {"node_ids": ["a"]},
+            "nodes": [node], "edges": []}
+
+
+def changed(**changes):
+    value = dict(take)
+    value.update(changes)
+    return value
+
+
+def without(field):
+    value = dict(take)
+    del value[field]
+    return value
+
+
+cases = {
+    # Must be rejected.
+    "missing-verdict.json": graph(take_value=without("verdict")),
+    "bad-model.json": graph(take_value=changed(model=123)),
+    "bad-all.json": graph(scope={"node_ids": ["a"], "all": "yes"}),
+    "bad-node-estimate.json": graph(
+        node_extra={"estimated_cost": "cheap"}),
+    "empty-scope.json": graph(scope={"node_ids": []}),
+    "v2-bare-take.json": graph(take_value={}),
+    "v1-bad-model.json": graph(version=1, take_value={"model": 123}),
+    "missing-actual.json": graph(take_value=without("actual_cost")),
+    # Must validate. Empty settings means provider defaults, a null
+    # actual_cost means not reconciled yet, and an empty node_ids
+    # next to all true is the all scope written out in full.
+    "empty-settings.json": graph(take_value=changed(settings={})),
+    "null-actual.json": graph(take_value=changed(actual_cost=None)),
+    "all-scope.json": graph(scope={"node_ids": [], "all": True}),
+    "v1-bare-take.json": graph(version=1, take_value={}),
+    "node-estimate.json": graph(node_extra={"estimated_cost": 0.45}),
+}
+for name, value in cases.items():
+    (tmp / name).write_text(json.dumps(value), encoding="utf-8")
+PYEOF
+expect_graph_error "$TMP/missing-verdict.json" "take verdict" \
+  "version 2 take without verdict"
+expect_graph_error "$TMP/bad-model.json" "take model" \
+  "take with non-string model"
+expect_graph_error "$TMP/bad-all.json" \
+  "run_scope all must be true or false" "non-boolean all"
+expect_graph_error "$TMP/bad-node-estimate.json" \
+  "node estimated_cost" "node with non-numeric estimated_cost"
+expect_graph_error "$TMP/empty-scope.json" "run_scope" \
+  "empty node_ids without all"
+expect_graph_error "$TMP/v2-bare-take.json" "take verdict" \
+  "version 2 take missing provenance"
+expect_graph_error "$TMP/v1-bad-model.json" "take model" \
+  "version 1 take with broken model still checked"
+expect_graph_error "$TMP/missing-actual.json" "take needs actual_cost" \
+  "version 2 take missing actual_cost"
+expect_graph_ok "$TMP/empty-settings.json" "empty settings object"
+expect_graph_ok "$TMP/null-actual.json" "null actual_cost"
+expect_graph_ok "$TMP/all-scope.json" "empty node_ids with all true"
+expect_graph_ok "$TMP/v1-bare-take.json" \
+  "version 1 take missing provenance"
+expect_graph_ok "$TMP/node-estimate.json" "node estimated_cost"
 pass "production graph validation"
 
 echo ""

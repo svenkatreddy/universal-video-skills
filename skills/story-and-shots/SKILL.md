@@ -13,23 +13,27 @@ is your job, and it gets planned before anyone touches a prompt.
 
 1. **Size the job first.** One product shot, one establishing clip, no
    continuity to protect? Take the fast track and skip the rest of this
-   list (`references/quality-gates.md` has the short path). Process
-   should scale down, not just up.
+   list (`references/quality-gates.md` has the short path). A product
+   shot still registers the product asset before generation; the fast
+   track skips planning, not the asset lock. Process should scale
+   down, not just up.
 2. **Beat it out.** Break the story into beats: one line each, each a change
    in the story (`references/beats-and-shot-lists.md`). If you can't list the
    beats, you don't have a story yet.
-3. **Shot-list every beat.** One beat is usually one to three shots. Each shot
-   gets a shot-brief (`../video-prompt-craft/`). No shot exists without a
-   brief; no brief exists without a beat.
-4. **Board it (for anything complex).** Sketch the sequence visually
-   (`references/storyboard.md`). Storyboards catch screen-direction flips and
-   pacing problems that text hides.
-5. **Serial and format work, when it applies.** Serial episodes,
+3. **Serial and format work, when it applies.** Serial episodes,
    adaptations, and format-specific jobs (short drama, motion comic,
    music video, commerce, game trailer) do their hooks, escalation,
-   cliffhangers, and runtime audit here, before any gate signs off or
-   any style proof generates: `references/serial-and-adaptation.md`.
-   A standalone multi-shot video skips this step entirely.
+   cliffhangers, and runtime audit here, while the beats can still
+   change and before any shot list or board locks them in:
+   `references/serial-and-adaptation.md`. A standalone video skips
+   only the serial and adaptation parts. A standalone format job
+   still does its format recipe and runtime audit in this step.
+4. **Shot-list every beat.** One beat is usually one to three shots. Each shot
+   gets a shot-brief (`../video-prompt-craft/`). No shot exists without a
+   brief; no brief exists without a beat.
+5. **Board it (for anything complex).** Sketch the sequence visually
+   (`references/storyboard.md`). Storyboards catch screen-direction flips and
+   pacing problems that text hides.
 6. **Gate it.** Run the quality gates (`references/quality-gates.md`): style
    proof, asset lock before generation, beat cards that each carry one
    clear visual change, shot-list sign-off. Max two revision rounds per

@@ -61,9 +61,12 @@ time jump (new place or hour, bridged by sound or a match cut).
   exchange well; chaining extensions holds a combination.
 - **Keyframe pairs for control.** For a precise move, generate the
   start and end frames first. Where the selected model supports a
-  first-last-frame mode (check its adapter sheet, modes vary by
-  backend), let that mode connect them. Where it does not, animate
-  the start frame with image-to-video and describe the end state in
+  first-last-frame mode, let that mode connect them. Check the
+  model's adapter sheet for its supported modes first, and verify
+  against current model docs before planning around a mode; modes
+  vary by backend, and a sheet that does not record one has not
+  promised it. Where the model does not support it, animate the
+  start frame with image-to-video and describe the end state in
   the motion prompt, or cut to the end frame as its own shot. Either
   way it is far cheaper than re-rolling full video until the move
   accidentally happens.

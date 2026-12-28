@@ -30,10 +30,14 @@ budgeting a real session, because allowances and prices change.
 
 Budget: 14 cheap-tier attempts ceiling for 6 draft clips, plus a
 reserved Quality-tier generation for each clip that passes draft QA, up
-to 6 finals. Both figures are priced at the current per-clip costs and
-written down before starting; downloading the best file a cheap draft
-offers is not a Quality final. If two clips burn their attempts early,
-the plan shrinks (drop bakery-04, the display can be one still) instead
+to 6 finals. For this example only, assume 20 credits per cheap-tier
+(Fast) attempt and 100 credits per Quality final. Those are example
+assumptions, not current prices. At those assumed rates the combined
+ceiling is 14 x 20 plus 6 x 100, which is 880 credits, written down
+before starting. Replace both assumed rates with the current per-clip
+costs and recompute the ceiling before a real session. Downloading the
+best file a cheap draft offers is not a Quality final. If two clips
+burn their attempts early, the plan shrinks (drop bakery-04, the display can be one still) instead
 of the budget quietly growing.
 
 ## Session order

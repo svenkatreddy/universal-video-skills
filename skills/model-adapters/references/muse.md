@@ -25,6 +25,11 @@ chaining, and video-to-video editing, billed per second.
   Muse Code are plan-based quotas, not per-second; check each
   partner's actual charge before budgeting.
 
+- Supported modes: multi-shot prompts, reference-driven generation,
+  extension, and video-to-video editing are recorded above.
+  First-last-frame is not recorded here. Check current model docs
+  and verify before planning a shot around it.
+
 ## Prompt quirks
 
 - Shot-spec order: reference binding, set, camera size and one move,

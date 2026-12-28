@@ -22,6 +22,10 @@ short-form.
 - Short durations, so verify caps. This is a clip tool, not a scene tool.
 - Detail stability under complex motion is limited; simplify.
 
+- Supported modes: not recorded here. Check current model docs and
+  verify before planning a shot around any mode, first-last-frame
+  included.
+
 ## Good at / weak at
 
 - Good at: quick social clips, transformations, stylized motion.

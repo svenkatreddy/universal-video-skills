@@ -59,8 +59,8 @@ into a mode that cannot take one. A pure one-off shot with no
 recurring entity needs no lock at all, which is what keeps the fast
 track fast. When the lock changes, downstream nodes are stale (see
 the production graph reference in `video-production`) and get
-re-run or explicitly accepted. Editing a lock silently mid-episode is how a character
-changes coats between scenes.
+re-run or explicitly accepted. Editing a lock silently
+mid-episode is how a character changes coats between scenes.
 
 Voice is part of casting. One locked voice per speaker, recorded in
 the same entity record, with pronunciation notes for names and

@@ -23,6 +23,10 @@ Chinese-language content and stylized shorts.
 - Audio/dialogue features vary by version; plan voiceover in post as the
   default.
 
+- Supported modes: not recorded here. Check current model docs and
+  verify before planning a shot around any mode, first-last-frame
+  included.
+
 ## Good at / weak at
 
 - Good at: expressive character moments, stylized shorts, motion quality.

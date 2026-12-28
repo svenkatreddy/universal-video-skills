@@ -50,8 +50,10 @@ starts get sequenced, not forced into one row:
   `../../video-prompt-craft/SKILL.md` with one variable changed,
   identity drift to `../../character-consistency/SKILL.md`, model
   limits to `../../model-adapters/SKILL.md` for a simpler shot or a
-  different backend. A clip none of those can save gets cut, and the
-  shot list absorbs the loss.
+  different backend, and audio or dialogue defects (bad lines, wrong
+  voice, broken lip-sync, a mix problem) to
+  `../../dialogue-and-audio/SKILL.md`. A clip none of those can save
+  gets cut, and the shot list absorbs the loss.
 - **Footage plus a short-form version**: one intake, two targets. The
   long cut and the vertical cut each get their own plan gate. A short is
   its own edit with its own hook, not a crop of the long one.

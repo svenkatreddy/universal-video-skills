@@ -16,8 +16,11 @@ and it changes project files only when asked.
    text-to-video pastes the frozen description and invariants
    verbatim; image-to-video attaches the reference image and
    describes only the motion, naming the invariants in Preserve as
-   what must hold while things move. Restating static appearance
-   next to its own reference image invites the model to reinvent it
+   what must hold while things move. Subtract the obvious, not the
+   ambiguous: identity details the image barely shows, or hides
+   behind something else, go in Preserve too, so the model is told
+   what to hold. Restating static appearance next to its own
+   reference image invites the model to reinvent it
    (`i2v-prompting.md`). Adjectives are not identity.
 3. **Still-image quality spam.** Words like masterpiece, ultra
    detailed, and 8k describe a photograph, not a moving shot.

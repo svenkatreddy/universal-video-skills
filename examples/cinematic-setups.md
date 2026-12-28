@@ -48,10 +48,16 @@ tokens, not adjectives like "cinematic" or "moody".
 - Pick the setup from the story job of the shot, then reuse its light,
   color, and style tokens verbatim across every shot in the sequence.
   Consistency of light is half of what viewers call "the same film".
+- Lens and depth tokens belong to the setup too. "24mm, deep focus",
+  "50mm, shallow depth of field", and "35mm" above are chosen when the
+  setup is chosen and reused on shots that use that setup. They are not
+  carried across to a different setup; switching setups means choosing
+  lens and depth again with the new setup.
 - Choose the camera move per shot, and be able to say why. The move in a
-  setup's token list is that shot's choice, not a sequence preset: a
-  push-in, a track, or a locked-off frame inherited by later shots reads
-  as unmotivated movement, however good it was the first time.
+  setup's token list is that shot's choice, not a sequence preset. A
+  push-in or a track inherited by later shots reads as unmotivated
+  movement, and a locked-off frame inherited the same way reads as a
+  choice nobody made for that shot, however good it was the first time.
 - Change one element at a time between setups when testing. Camera,
   light, and grade all at once teaches nothing about which one worked.
 - Write the light source into the scene ("oven glow", "shopfront glass")
