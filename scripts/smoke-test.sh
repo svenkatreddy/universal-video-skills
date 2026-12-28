@@ -203,7 +203,9 @@ PYEOF
 python3 "$GRAPH" "$TMP/old-graph.json" \
   | grep -q "^Valid production graph:" \
   || fail "version 1 graph without lockfile_revision"
-out=$(python3 "$GRAPH" "$TMP/new-graph.json" 2>&1 || true)
+if out=$(python3 "$GRAPH" "$TMP/new-graph.json" 2>&1); then
+  fail "version 2 graph must require lockfile_revision"
+fi
 echo "$out" | grep -q "take needs lockfile_revision" \
   || fail "version 2 graph must require lockfile_revision"
 pass "production graph validation"

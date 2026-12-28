@@ -40,7 +40,8 @@ first exchange, and corrected two terms by hand.
 - Diarization model v3.1, file `diarizer-v3.1.safetensors`, SHA-256
   `0dffeaa06529dad0d0b98b155ac5f498369f0b2c90855c474695dfd123168ccc`,
   license CC BY 4.0, attribution line filed with the episode credits.
-- All three artifacts are pinned in the project transcript lockfile,
+- All three artifacts are pinned in the project transcript lockfile
+  ([transcript-lockfile.json](transcript-lockfile.json)),
   revision `2026-12-18-r1`. A version label alone can move under you;
   the file names and hashes above are what a re-run must match, and
   swapping any of them is a new lockfile revision. Hashes here are
