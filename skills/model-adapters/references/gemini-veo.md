@@ -25,6 +25,10 @@ instruction-following, native dialogue, and structured prompts.
 - On-screen text remains unreliable; keep signage out of focus or composite
   in post.
 
+- Supported modes: not recorded here. Check current model docs and
+  verify before planning a shot around any mode, first-last-frame
+  included.
+
 ## Good at / weak at
 
 - Good at: dialogue scenes, following complex multi-element instructions,

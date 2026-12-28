@@ -6,7 +6,8 @@ market short, a refillable bottle clip, a seed library explainer, and a
 bakery opening. Some examples share a project and say so; those can be
 traced from one artifact to the next through the cross-references in each
 file. The rest stand alone. Read the row for the skill you are learning,
-then follow that example's own links if it names a related one.
+then open the related files that example names in backticks, if it names
+any.
 
 | Example | Skill | What it shows | How to use it |
 |---|---|---|---|
@@ -24,7 +25,7 @@ then follow that example's own links if it names a related one.
 | `shot-brief.md` | `video-prompt-craft` | One finished 8-second brief, every slot filled | The standard a brief should meet before adapting |
 | `json-prompt.json` | `video-prompt-craft` | The same brief as JSON | For pipelines and diffable revisions |
 | `negative-prompt-hardening.md` | `video-prompt-craft` | A failed brief, defects named, hardened rewrite | Worked example of fixing prompts from evidence |
-| `cinematic-setups.md` | `cinematic-direction` | Three camera and lighting setups, one subject | Pick a look by story job, reuse its tokens verbatim |
+| `cinematic-setups.md` | `cinematic-direction` | Three camera and lighting setups, one subject | Pick a look by story job; reuse light, color, and style tokens, and lens and depth within the same setup; choose the camera move per shot |
 | `voiceover-script.md` | `dialogue-and-audio` | Timed narration script with casting note | Write for the ear, budget the seconds |
 | `subtitles.srt` | `dialogue-and-audio` | Subtitle file timed to the final cut | Format reference: numbering, timing, line breaks |
 | `audio-mix-notes.md` | `dialogue-and-audio` | Track plan, levels, loudness target | Decide the mix before the session |

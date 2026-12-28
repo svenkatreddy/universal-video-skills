@@ -82,10 +82,12 @@ Price the worst case, not the hope. Before a run, set a hard attempt
 cap per shot (three is a sane default) and build the ceiling shot by
 shot: for each shot, its cap times its own fully priced per-attempt
 cost, meaning its model, duration, and price-bearing settings, plus
-the paid passes downstream of it (upscale, lip-sync, extend) at
-their own caps. Sum those lines. A single shots-times-cap-times-unit
-price only works when every shot costs the same, which routed jobs
-rarely do, and it quietly underprices the expensive ones. When a
+the paid passes around it at their own caps: upscaling hero stills
+before animation, which is upstream of the shot, and the downstream
+passes (lip-sync, extend). Sum those lines. A single
+shots-times-cap-times-unit price only works when every shot costs
+the same, which routed jobs rarely do, and it quietly underprices
+the expensive ones. When a
 shot hits its cap, stop rolling it: simplify the shot, switch mode
 or tier, use a still, or cut the beat. A fourth identical roll is not persistence, it is an
 unpriced decision. Queue the whole batch in one session in shot

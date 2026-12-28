@@ -5,10 +5,10 @@ memory. Prices are planning shapes; verify before promising.
 
 | Language | Rung | Voice casting | Subtitles | Lip-sync | Status |
 |---|---|---|---|---|---|
-| English (master) | original | mara warm alto, theo dry tenor, door voice low and unhurried | sidecar plus burned-in social cut | native close-ups checked | shipped |
+| English (master) | original | mara warm alto, theo dry tenor, door voice low and unhurried (door-voice-01, not locked yet) | sidecar plus burned-in social cut | native close-ups checked | blocked: door voice not locked yet, master not ready to generate |
 | Spanish | dub plus lip-sync | mara warm alto, theo dry tenor, door voice low and unhurried, cast distinct | timed to Spanish audio | 3 close-ups treated | in QA |
 | Japanese | dub only | mara soft alto, theo low tenor, door voice low and unhurried | timed to Japanese audio | wider dialogue cuts used | recording |
-| Hindi | subtitles only | original voices kept | timed to master audio | not applicable | shipped |
+| Hindi | subtitles only | original voices kept | timed to master audio | not applicable | blocked: waiting on the master |
 
 ## Checks per version
 

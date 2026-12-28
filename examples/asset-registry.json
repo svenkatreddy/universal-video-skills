@@ -6,11 +6,13 @@
             "never": [
                 "long hair",
                 "different jacket color",
-                "heavy makeup"
+                "heavy makeup",
+                "hat"
             ],
             "reference_images": [
                 "assets/mara-front.png",
-                "assets/mara-profile.png"
+                "assets/mara-profile.png",
+                "assets/mara-full-body.png"
             ],
             "type": "character",
             "voice": "tts-voice-mara-01"

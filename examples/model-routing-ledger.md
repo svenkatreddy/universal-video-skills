@@ -49,14 +49,16 @@ limit needs a re-approved ceiling in writing, not a quiet extra roll.
 | Hero video | 1.80 | 1.80 | first takes kept |
 | A/B sibling | 0.45 | 0.45 | loser kept as evidence |
 | Everything else | 1.64 | 1.58 | voices came in under |
-| Total | 7.39 | 8.27 | retry rate 2 of 9 video shots |
+| Total | 7.39 | 8.27 | retry rate 2 of 9 primary video shots; the A/B sibling is counted separately, not in that 9 |
 
 ## Reading the ledger
 
 The episode cost 8.27 against a 12.00 ceiling. The honest unit cost
 includes the re-rolls and the A/B loser. Removing only the standard
 video retry overage would claim 7.37, and that figure still includes the
-0.45 A/B loser kept as evidence; quoting kept takes alone would claim
-6.92. Either number would teach the next budget to be wrong. If a savings
-claim is made, it names the baseline model, the date prices were
+0.45 A/B loser kept as evidence. Kept takes alone would claim 6.88:
+8.27 total, minus 0.90 of standard video re-rolls, minus the 0.45 A/B
+loser, minus the 0.04 extra keyframe draft round. Either number would
+teach the next budget to be wrong. If a savings claim is made, it names
+the baseline model, the date prices were
 checked, and this retry rate.

@@ -4,7 +4,7 @@
     "delivery": "pending",
     "per_clip_qa": "pending",
     "plan": "approved: 4 beats, 4 shots, join notes written",
-    "rights_and_budget": "cleared: music license selected and recorded before generation, 12 generation ceiling"
+    "rights_and_budget": "cleared: music license recorded at intake.rights.music_license_record before generation, 12 generation ceiling"
   },
   "intake": {
     "backend": "text-to-video generator, model picked at adapter step",
@@ -17,23 +17,24 @@
     "rights": {
       "footage": "none used",
       "likeness": "none",
-      "music": "licensed track selected, license terms recorded in the project file before generation"
+      "music": "licensed track selected, license terms recorded in the project file before generation",
+      "music_license_record": "project-file/licenses/music-track-license.json"
     },
     "target": {
       "aspect_ratio": "9:16",
       "export_spec": {
         "audio": "AAC 160 kbps, -14 LUFS, true peak -1 dB",
-        "codec": "H.264, about 12 Mbps",
+        "codec": "H.264, CRF 18, 12 Mbps target, 11 to 13 Mbps acceptable",
         "frame_rate_fps": 30,
         "height": 1920,
         "width": 1080
       },
       "length_seconds": 30,
-      "platform": "vertical social, export spec recorded here so the delivery gate checks against numbers, not a label"
+      "platform": "vertical social"
     }
   },
   "job": "refillable bottle day clip",
-  "notes": "Cap counter must stay blank in generation. Numerals get added in post if needed.",
+  "notes": "Cap counter must stay blank in generation. Numerals get added in post if needed. The export spec is recorded here so the delivery gate checks against numbers, not a platform label.",
   "route": [
     "story-and-shots",
     "character-consistency",

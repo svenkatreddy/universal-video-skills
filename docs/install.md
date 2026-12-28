@@ -65,10 +65,12 @@ Install all twelve for the full pipeline, or take what you need:
 Each skill's `SKILL.md` routes to its own references, and cross-skill
 links are relative, so keep the skill folders side by side in one
 directory and install the skills a route points to, not just the router.
-The router also links to two worked examples outside its own folder
-(`../../examples/production-intake.json` and
-`../../examples/video-production-walkthrough.md`), so copy the repo's
+The router and other skills also link to worked examples outside
+their own folders, in the repo's `examples/` directory: the router's
+intake and walkthrough, the production graph and lockfile shapes, a
+shot-brief, a localization matrix, and more. So copy the whole
 `examples/` directory next to the directory that holds the skill
 folders: if the router lands at `~/.claude/skills/video-production/`,
-the examples belong at `~/.claude/examples/`. Skip that step and those
-two links point at files that are not there.
+the examples belong at `~/.claude/examples/`. Copying the whole
+directory covers every such link. Skip that step and those links
+point at files that are not there.

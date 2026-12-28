@@ -14,8 +14,8 @@ work goes when a gate fails.
 | `../../character-consistency/SKILL.md` | Prompt writing | Asset registry entries with frozen descriptions and reference images |
 | `../../video-prompt-craft/SKILL.md` | Adapter or backend | One shot-brief per shot, timed beats, preserve and avoid blocks |
 | `../../model-adapters/SKILL.md` | Generation | Per-model prompt text plus the settings used: duration, aspect, tier |
-| Generation | `../../video-qa/SKILL.md` | Generated clip files named by shot ID, with the brief each clip answers to. Raw source footage skips this row; the editing workflow hands its validated render to assembly |
-| `../../editing-existing-footage/SKILL.md` | Assembly | Validated edit plan plus the rendered cut and its verification notes |
+| Generation | `../../video-qa/SKILL.md` | Generated clip files named by shot ID, with the brief each clip answers to. Raw source footage skips this row only while it is source material, not a shipped clip |
+| `../../editing-existing-footage/SKILL.md` | Assembly | Validated edit plan plus the rendered cut and its written verdict, verification notes included. The edited render gets a verdict before it ships, same as a generated clip |
 | `../../video-qa/SKILL.md` | Assembly | Written verdict per clip: ship, fix with one variable named, or cut |
 | `../../dialogue-and-audio/SKILL.md` | Assembly | Voice tracks, subtitle file timed to the cut, mix notes with loudness target |
 | `../../assembly-and-delivery/SKILL.md` | Delivery | Verified master file: probed duration, dimensions, frame rate, audio |

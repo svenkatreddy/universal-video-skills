@@ -68,6 +68,14 @@ def check_graph(graph, errors):
         state = node.get("state", "ready")
         if not isinstance(state, str) or state not in STATES:
             errors.append(f"{node_id}: unknown state {state!r}")
+        # A node that has not run yet can carry the estimate the run
+        # was priced on. It is optional, but when it is there it has
+        # to be a real number, not a label the budget math ignores.
+        if "estimated_cost" in node:
+            estimate = node["estimated_cost"]
+            if not is_number(estimate) or estimate < 0:
+                errors.append(f"{node_id}: node estimated_cost "
+                              "must be >= 0")
         takes = node.get("takes", [])
         if not isinstance(takes, list):
             errors.append(f"{node_id}: takes must be a list")
@@ -76,28 +84,43 @@ def check_graph(graph, errors):
             if not isinstance(take, dict):
                 errors.append(f"{node_id}: every take must be an object")
                 continue
+            # Version 2 takes carry full provenance, so every field
+            # below is required there. Version 1 graphs predate some
+            # of these fields, so a historical take may leave any of
+            # them out. Missing there means not recorded. A field
+            # that is present still has to be well-formed either way,
+            # so an old graph cannot smuggle in a broken value.
+            provenance_required = version != 1
             for field in ("model", "provider", "input_fingerprint"):
+                if field not in take and not provenance_required:
+                    continue
                 value = take.get(field)
                 if not isinstance(value, str) or not value.strip():
                     errors.append(f"{node_id}: take {field} must be "
                                   "a non-empty string")
-            settings = take.get("settings")
-            if not isinstance(settings, dict) or not settings:
-                errors.append(f"{node_id}: take needs its settings")
-            verdict = take.get("verdict")
-            if not isinstance(verdict, str) \
-                    or verdict not in TAKE_VERDICTS:
-                errors.append(f"{node_id}: take verdict must be ship, "
-                              "fix, or cut")
+            # An empty settings object is fine: it says the provider
+            # defaults were used, which is a real answer. What is
+            # not fine in version 2 is leaving the field out, or
+            # putting something that is not an object there.
+            if "settings" in take or provenance_required:
+                settings = take.get("settings")
+                if not isinstance(settings, dict):
+                    errors.append(f"{node_id}: take settings must be "
+                                  "an object")
+            if "verdict" in take or provenance_required:
+                verdict = take.get("verdict")
+                if not isinstance(verdict, str) \
+                        or verdict not in TAKE_VERDICTS:
+                    errors.append(f"{node_id}: take verdict must be "
+                                  "ship, fix, or cut")
             # A take from a lockfiled local workflow names the lockfile
             # revision that produced it. Hosted takes carry null, on
             # purpose, so a missing field cannot hide an untraced pin.
-            # Version 1 graphs predate the field, so a missing one
-            # there only means not recorded, and still validates.
-            # Version 2 is where the field became required, so new
-            # graphs declare 2 and old ones keep working as they are.
+            # Like the other provenance fields, it is only required
+            # from version 2 on. New graphs declare 2 and old ones
+            # keep working as they are.
             if "lockfile_revision" not in take:
-                if version == 2:
+                if provenance_required:
                     errors.append(f"{node_id}: take needs "
                                   "lockfile_revision (the lockfile "
                                   "revision, or null for a hosted take)")
@@ -108,10 +131,25 @@ def check_graph(graph, errors):
                         or not revision_id.strip()):
                     errors.append(f"{node_id}: take lockfile_revision "
                                   "must be a non-empty string or null")
-            for field in ("estimated_cost", "actual_cost"):
-                value = take.get(field)
-                if not is_number(value) or value < 0:
-                    errors.append(f"{node_id}: take {field} must be >= 0")
+            if "estimated_cost" in take or provenance_required:
+                estimate = take.get("estimated_cost")
+                if not is_number(estimate) or estimate < 0:
+                    errors.append(f"{node_id}: take estimated_cost "
+                                  "must be >= 0")
+            # actual_cost is null until the bill is reconciled, so a
+            # take still in flight, or one that failed before any
+            # charge landed, records null instead of a made-up zero.
+            # The field itself is still required in version 2.
+            if "actual_cost" in take:
+                actual = take["actual_cost"]
+                if actual is not None and (
+                        not is_number(actual) or actual < 0):
+                    errors.append(f"{node_id}: take actual_cost must "
+                                  "be >= 0 or null")
+            elif provenance_required:
+                errors.append(f"{node_id}: take needs actual_cost "
+                              "(a number >= 0, or null if not "
+                              "reconciled yet)")
         active = node.get("active_take")
         if takes:
             if not isinstance(active, int) or isinstance(active, bool) \
@@ -168,13 +206,19 @@ def check_graph(graph, errors):
     else:
         node_ids = scope.get("node_ids")
         run_all = scope.get("all")
-        if "node_ids" in scope and (not isinstance(node_ids, list)
-                                     or not node_ids):
-            errors.append("run_scope node_ids must be a non-empty list")
-            node_ids = []
         if "all" in scope and not isinstance(run_all, bool):
             errors.append("run_scope all must be true or false")
             run_all = None
+        # An empty node_ids list next to all true is not an empty
+        # scope, it is the all scope written out in full. Empty on
+        # its own, or next to all false, still names nothing.
+        if "node_ids" in scope:
+            if not isinstance(node_ids, list):
+                errors.append("run_scope node_ids must be a list")
+                node_ids = []
+            elif not node_ids and run_all is not True:
+                errors.append("run_scope node_ids must be a "
+                              "non-empty list unless all is true")
         has_ids = isinstance(node_ids, list) and len(node_ids) > 0
         if has_ids and run_all:
             errors.append("run_scope is ambiguous: node_ids and all both set")

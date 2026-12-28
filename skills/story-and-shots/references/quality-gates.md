@@ -50,10 +50,13 @@ pipeline.
 For simple jobs (a product shot, an establishing clip, a test), skip to
 this:
 
-1. One shot-brief, fully written (prompt-craft).
-2. Style lens line pasted in.
-3. Negative block pasted in.
-4. Generate, check against the brief, done.
+1. If the shot shows a product, register the product asset first
+   (`../../character-consistency/`), reference images and all. One
+   shot is no excuse for an unregistered product.
+2. One shot-brief, fully written (prompt-craft).
+3. Style lens line pasted in.
+4. Negative block pasted in.
+5. Generate, check against the brief, done.
 
 The fast track is not sloppiness; it's the same discipline with the
 paperwork removed. Use it whenever the job is one shot and no continuity.

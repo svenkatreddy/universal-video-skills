@@ -6,6 +6,11 @@ Mina, an apprentice gardener, must restart a clockwork garden before the spring
 festival, helped by a brass beetle that keeps stealing the winding key. General
 audience, 16:9, narration added in post, generated clip audio discarded.
 
+Delivery spec for the master: 1920x1080 at 30 fps, H.264 CRF 18, stereo
+AAC at 192 kbps, loudness -14 LUFS integrated with true peak -1 dB,
+6:06 long including the credits card. The checklist below probes the
+exported file against these numbers.
+
 ## Runtime math
 
 Script is 840 words. At the planned 140 words per minute that is exactly 6 minutes, 360
@@ -85,7 +90,10 @@ never move to fit a dub.
   before delivery
 - [ ] Full-duration frame QA for all 14 clips before assembly, each clip
   also watched end to end at full speed, with a written ship, fix, or
-  cut verdict per clip
+  cut verdict per clip. This per-clip watch is picture-only on purpose:
+  generated clip audio is discarded and narration is added in post, so
+  there is no clip sound to check. Sound is checked on the master above,
+  played end to end with sound, and on each dub master.
 - [ ] Metadata pack: title, description, tags, thumbnail brief
 - [ ] Subtitle files: English, Spanish, French, 62 cues each
 - [ ] Dub masters: Spanish and French over identical visuals

@@ -9,8 +9,9 @@ partner to that entry.
 
 Character: Mara, 34. The sheet holds only what a camera can see: no
 occupation, no backstory, no mood. Story context lives in the beat sheet,
-not here, so nothing on this page can be mistaken for prompt-ready
-identity text.
+not here. The notes on this page are not prompt-ready identity text. The
+one exception is the verbatim block below, which is written to be pasted
+into briefs exactly as it stands.
 
 Reference images to generate or select first, before any clip:
 
@@ -39,8 +40,8 @@ do not shorten it because the brief is getting long.
 > eyebrow.
 
 Never list, for the negative block: long hair, different jacket color,
-heavy makeup. The same three as `mara-01.never` in the registry; the two
-lists must never drift apart.
+heavy makeup, hat. The same four as `mara-01.never` in the registry; the
+two lists must never drift apart.
 
 ## Rules this sheet enforces
 

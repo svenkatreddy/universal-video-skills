@@ -71,11 +71,14 @@ routed skill. A gate is a written artifact plus a decision, never a vibe.
    `../model-adapters/SKILL.md` or
    `../muse-google-veo-web/SKILL.md` or `../muse-video-2/SKILL.md`
    for generation cost.
-3. **Per-clip gate.** Every clip has a written verdict with frame
-   evidence before it touches the timeline. Owner:
+3. **Per-clip gate.** Every clip that ships has a written verdict
+   with frame evidence before it touches the timeline. Owner:
    `../video-qa/SKILL.md`. Ship, fix one variable, or cut. No fourth
-   option. A Veo clip also gets watched end to end, with sound, before
-   it can ship; frame samples alone do not clear it.
+   option. Every such clip also gets watched end to end at full
+   speed, with sound, before it can ship, whatever backend made it;
+   frame samples alone do not clear it. Raw source footage needs no
+   verdict while it is only source material. The edited render made
+   from it does, before that render ships.
 4. **Assembly gate.** The stitched render is verified as a file:
    duration, dimensions, frame rate, audio streams, joins watched. Owner:
    `../assembly-and-delivery/SKILL.md`. A command that exits cleanly has

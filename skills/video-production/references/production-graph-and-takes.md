@@ -46,6 +46,10 @@ Paid generation is where agents waste money, so the rules are strict:
 1. **Scope is explicit.** A run names the exact node IDs it will execute,
    or it says all, in so many words. An empty scope, a duplicate ID, or
    a scope inferred from what happens to be selected is rejected.
+   Writing the all scope as `{"node_ids": [], "all": true}` is fine,
+   because the empty list names nothing extra. Naming nodes and setting
+   `all: true` together is ambiguous and rejected, and an empty
+   `node_ids` without `all: true` names nothing and is rejected too.
 2. **Estimate before running.** Every run prints, per node, the model,
    the settings that affect price, and the estimated cost, plus a total.
    A human confirms before the first paid node runs. Plan-only work
@@ -70,12 +74,27 @@ files), `lockfile_revision`, `estimated_cost`, `actual_cost`, and
 the QA `verdict`: ship, fix, or cut. `lockfile_revision` names the
 workflow lockfile revision that produced the take, or is null for a
 hosted take with no lockfile; null is a statement, a missing field
-is a hole. That requirement arrived with graph version 2, so the
-validator rejects a version 2 take missing any of these, because a
+is a hole. Two values that look empty are statements too. A
+`settings` of `{}` means the provider defaults were used and
+nothing was overridden. An `actual_cost` of null means the charge
+is not reconciled yet, which covers a take still in flight and one
+that failed before any charge landed; it becomes a number once the
+bill is known, and it is never a made-up zero. `estimated_cost` is
+always a number, since the estimate exists before the run starts.
+A node that has not run yet may also carry its own `estimated_cost`,
+the figure the run was priced on. That field is optional, but the
+validator checks it is a number when it is present, so a stray
+label cannot sit where budget math expects a price.
+
+Full take provenance arrived with graph version 2, so the validator
+rejects a version 2 take missing any of these fields, because a
 take without provenance cannot be audited or safely re-run. Version
-1 graphs were written before `lockfile_revision` existed and still
-validate without it; there, missing means not recorded, not hosted.
-When you next edit one, fill the field in (the revision, or null)
+1 graphs were written before some of these fields existed, so a
+version 1 take may leave any of them out and still validate; there,
+missing means not recorded. A field that is present in a version 1
+take still has to be well-formed, so an old graph cannot carry a
+broken model name or a negative cost just because it is old. When
+you next edit a version 1 graph, fill the fields in where you can
 and bump the graph to version 2.
 One take is marked active; switching the active take is how you roll
 back.

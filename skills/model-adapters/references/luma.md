@@ -22,6 +22,11 @@ space.
 - Character identity across clips needs the same asset discipline as
   everywhere else.
 
+- Supported modes: keyframe start and end frame workflows are noted
+  above where supported. The rest are not recorded here. Check
+  current model docs and verify before planning a shot around any
+  mode, first-last-frame included.
+
 ## Good at / weak at
 
 - Good at: smooth camera motion, environmental shots, dreamlike movement.

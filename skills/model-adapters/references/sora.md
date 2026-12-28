@@ -24,6 +24,10 @@ storyboard-style prompting.
 - Duration and resolution caps depend on model version and plan. Verify.
 - Complex multi-character interaction still drifts; keep casts small.
 
+- Supported modes: not recorded here. Check current model docs and
+  verify before planning a shot around any mode, first-last-frame
+  included.
+
 ## Good at / weak at
 
 - Good at: coherent longer shots, camera motion through space, stylized

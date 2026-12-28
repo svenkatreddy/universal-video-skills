@@ -20,7 +20,8 @@ shots survive into the final cut.
    (`references/frame-evidence.md`, `scripts/contact_sheet.py`). For volume,
    run the embedding triage first (`references/automated-identity-qa.md`,
    `scripts/identity_score.py`). Humans review the failures plus a sample
-   of passes. Eyes miss drift that stills catch.
+   of passes for a closer identity check. Eyes miss drift that
+   stills catch.
 3. **Check the joins.** Continuity across every cut
    (`references/continuity.md`): geography, light, wardrobe, screen
    direction.
@@ -42,18 +43,25 @@ a human before anything is cut.
 1. File facts: duration, dimensions, frame rate, audio streams. Free.
 2. Contact sheet across the full duration, tails included. Seconds.
 3. Embedding triage against the reference, where volume justifies it.
-4. Human review: every triage failure, a sample of triage passes, and
-   a full-speed watch with sound for clips that passed 1 to 3. The
-   written verdict comes from this step, never from the score alone.
+4. Human review: every triage failure, plus a sample of triage
+   passes for a closer identity check. The sample is for that check
+   only. Every clip that passed 1 to 3, and every triage failure a
+   human clears, still gets a full-speed watch with sound before it
+   can ship. The written verdict comes from this step, never from
+   the score alone.
 
 A beat-local failure goes back alone: regenerate only that beat, not
 the batch around it. A fix that touches a shared input, such as a
 reference image, an entity lock, or timing other shots depend on,
 makes the neighboring and downstream nodes that used it stale.
-Re-review those, regenerate the ones the change actually breaks, and
-say which in the verdict. Cache verdicts and prompts in the
-production graph so a passed clip is never re-reviewed or re-rolled
-by accident, and a stale one is never mistaken for passed.
+Re-review those and regenerate the ones the change actually breaks.
+For the ones it does not break, explicitly accept them unchanged, in
+writing; that acceptance is what clears the stale state. Until a
+stale node is re-run or accepted that way, it stays stale, not
+passed. Say which happened, node by node, in the verdict. Cache
+verdicts and prompts in the production graph so a passed clip is
+never re-reviewed or re-rolled by accident, and a stale one is
+never mistaken for passed.
 
 ## Rules that don't bend
 

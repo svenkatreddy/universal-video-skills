@@ -17,13 +17,18 @@ engineered with words, pictures, and IDs that don't change.
    (`references/asset-registry.md`). The registry is the single source of
    truth.
 2. **Write the reference sheet.** One canonical description per asset:
-   physical, specific, frozen (`references/reference-sheets.md`). This text
-   gets pasted verbatim into every prompt. Verbatim. Not "in your own words."
+   physical, specific, frozen (`references/reference-sheets.md`). Where
+   text carries identity, this text gets pasted verbatim into every
+   prompt. Verbatim. Not "in your own words." Image-to-video is the
+   exception: the reference image carries identity there, so subtract
+   the description and keep only the motion plus what must be
+   preserved (`../video-prompt-craft/references/i2v-prompting.md`).
 3. **Attach reference images where the model allows.** Image inputs lock
    identity far better than text. The adapters note per-model support.
-4. **Cite, don't describe.** In every shot-brief, write the asset ID and paste
-   the frozen description. Never paraphrase, never summarize, never
-   "improve" it mid-project.
+4. **Cite, don't describe.** In every shot-brief, write the asset ID and,
+   for text-to-video, paste the frozen description. For image-to-video,
+   cite the ID and carry the motion and Preserve notes instead. Never
+   paraphrase, never summarize, never "improve" it mid-project.
 5. **Verify across shots.** Check identity at every join
    (`../video-qa/references/continuity.md`). Drift caught at the join is a
    reshoot; drift caught at delivery is a disaster.

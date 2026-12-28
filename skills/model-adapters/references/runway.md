@@ -24,6 +24,10 @@ workflows, and editor-adjacent features around generation.
 - Photoreal human consistency across long sequences still needs the asset
   discipline; tools don't replace it.
 
+- Supported modes: not recorded here. Check current model docs and
+  verify before planning a shot around any mode, first-last-frame
+  included.
+
 ## Good at / weak at
 
 - Good at: stylized and artistic looks, creative transitions, extending

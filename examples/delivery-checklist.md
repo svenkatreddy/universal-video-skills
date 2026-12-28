@@ -25,7 +25,8 @@ Picture:
 - [ ] Dimensions and frame rate match the target row above
 - [ ] First and last frames are intentional, not half a transition
 - [ ] Every join watched at full size, sound on, two seconds on each
-      side of the cut, where tail drift shows
+      side of the cut, where tail_decay shows, the last seconds of a
+      clip falling apart
 - [ ] No unapproved watermark, draft overlay, or generator logo left in
       frame; an intentional brand watermark stays only if it was planned
 

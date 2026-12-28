@@ -23,6 +23,10 @@ human movement and dynamic shots.
   longer.
 - Text rendering unreliable, as everywhere.
 
+- Supported modes: image-to-video is recorded above. The rest are
+  not recorded here. Check current model docs and verify before
+  planning a shot around any other mode, first-last-frame included.
+
 ## Good at / weak at
 
 - Good at: realistic human motion, camera moves, action shots.
