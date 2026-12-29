@@ -23,6 +23,14 @@ What works:
   color, and audio drift a little per handoff, and references are the
   brake. Note that some partner surfaces cannot attach references on
   extension; the API can. Check your surface before planning a chain.
+- On surfaces that hand back a snapshot ID for the generation, chain
+  with it: pass the previous segment's snapshot as the resume point
+  for the next one, and say in the prompt which part of the whole
+  piece this segment is ("part 2 of 3, seconds 20 to 40, same people,
+  same room, same light"). Write only this segment's shots, not the
+  whole film again. The snapshot carries context the prompt cannot,
+  but it does not replace the references above. If identity still
+  drifts with both in place, shorten the hops.
 - Restate the sound bed every hop. Music restarts, ambience shifts,
   and silence fills in unless forbidden again.
 - Plan hop length around 10 seconds. Longer hops drift more and cost

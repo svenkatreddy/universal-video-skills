@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Muse Video 2 app-surface notes in `muse-video-2`: state the
+  target duration in the prompt when there is no duration field,
+  keep reference file names ASCII, chain segments with the
+  snapshot ID where the surface returns one, and tell a 403
+  account block apart from a busy service. POV and talking-head
+  prompt shapes added.
+
 ## 0.3.1 (2026-12-28)
 
 - Production graph validator accepts version 1 graphs without

@@ -22,6 +22,8 @@ grow and some items to get fixed. Date your own findings the same way.
 | Edit collateral | Hands, clothing, or voice redrawn during an edit | Whole-clip edits, explicit keep-list, re-lay original audio |
 | Moderation blocks | Prompt, reference, or output refused | Stop and redesign the shot; do not reword around safety checks |
 | Input rejection | Wrong size, frame rate, or rotation metadata | Convert to exact output size at 24fps, probe before sending |
+| Account cannot generate | 403 `video_not_available` | Availability varies by account and region. Stop; retrying with different settings will not change it |
+| Service busy | `model_overloaded` | Temporary. Wait and retry the same prompt instead of rewriting it |
 
 ## QA order, cheapest first
 

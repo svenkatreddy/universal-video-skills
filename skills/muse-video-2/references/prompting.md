@@ -62,6 +62,21 @@ headcount ("CAST: exactly 2 people"), set described wall by wall, action
 in timed intervals. This is the pattern in Meta's own showcase prompts
 and it is what testers copied for 15 to 30 second dialogue scenes.
 
+## POV and talking head
+
+Two shapes fail in predictable ways.
+
+First-person POV: say it hard and say it first. "Strict first
+person throughout. The camera is her eyes. She never appears in
+frame; only her hands may cross the edge of it." A soft version of
+that line gets ignored and a shoulder walks into shot.
+
+Talking head: face the speaker to camera, eyes on the lens, and say
+what it is not. "Not a selfie. No phone or camera visible." Quote
+the lines, name the tone in plain words, and ask for lip sync in so
+many words. Then listen to the result yourself. Frame checks cannot
+hear a wrong word or a wrong accent.
+
 ## Text in frame
 
 Short, large, named text works. Name the exact words and the surface:
@@ -94,6 +109,13 @@ Six ratios: 16:9 (default), 9:16, 4:3, 3:4, 1:1, and 21:9, all at 720p.
 Duration is whole seconds, 4 to 30, default 10 on the API. Shorter is
 cheaper to fail: draft beats at 4 to 6 seconds to check look and
 casting, then generate the full timed version once the design holds.
+
+In the Muse app there is no duration field to set, so state the
+target length in the prompt itself, up front: "20 seconds, vertical".
+Leave it out and the clip comes back around 10 seconds with your
+beats squeezed to fit. Spread the time-coded beats across the full
+length you asked for, then probe the finished file. A prompt that
+says 20 seconds does not prove the clip is 20 seconds.
 
 ## Prompt length
 
