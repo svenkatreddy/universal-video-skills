@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- HyperFrames adapter: HTML in, MP4 out for graphics, captions
+  and explainers. Pinned version, telemetry off, local render,
+  untrusted compositions treated as untrusted code.
+
 ## 0.3.1 (2026-12-28)
 
 - Production graph validator accepts version 1 graphs without

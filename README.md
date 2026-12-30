@@ -45,7 +45,7 @@ sheets that are dated and honest about going stale.
 | `dialogue-and-audio` | Voiceover writing and casting, subtitles, mixing |
 | `editing-existing-footage` | Transcript-first cuts, edit plans, local render checks, short-form repurposing |
 | `assembly-and-delivery` | ffmpeg stitching, transitions, titles, watermarks, platform exports |
-| `model-adapters` | Per-model translation sheets: Muse, Veo, Sora, Kling, Runway, Pika, Luma, Hailuo |
+| `model-adapters` | Per-model translation sheets: Muse, Veo, Sora, Kling, Runway, Pika, Luma, Hailuo, plus HyperFrames HTML video |
 | `video-qa` | Per-shot checklists, frame evidence, continuity across joins, written verdicts |
 | `muse-google-veo-web` | End-to-end Veo via Google Flow on the web: setup, prompting, browser ops, full-duration QA, stitching |
 | `muse-video-2` | Meta Muse Video 2: multi-shot prompts, references, extension chains, video edits, native dialogue, per-second cost control |
