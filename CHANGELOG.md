@@ -2,9 +2,12 @@
 
 ## Unreleased
 
-- HyperFrames adapter: HTML in, MP4 out for graphics, captions
-  and explainers. Pinned version, telemetry off, local render,
-  untrusted compositions treated as untrusted code.
+- Muse Video 2 app-surface notes in `muse-video-2`: state the
+  target duration in the prompt when there is no duration field,
+  keep reference file names ASCII, chain segments from the
+  previous segment (`previous_video` on the API), and tell a 403
+  account block apart from a busy service. POV and talking-head
+  prompt shapes added.
 
 ## 0.3.1 (2026-12-28)
 
