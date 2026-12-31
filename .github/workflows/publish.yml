@@ -1,8 +1,8 @@
 name: Publish to npm
 
 # Manual only. Run this from the Actions tab after merging to main.
-# Needs an NPM_TOKEN secret in the deploy environment. The token is stage-only, so this stages the release and a maintainer approves it on npm.
-# The token stays in GitHub Secrets and is never printed.
+# Publishes directly via npm trusted publishing (OIDC): no token secret,
+# no approval step. Provenance is attached automatically by npm.
 
 on:
   workflow_dispatch:
@@ -36,7 +36,5 @@ jobs:
       - name: Show what will be published
         run: npm pack --dry-run
 
-      - name: Stage publish
-        run: npm stage publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish
+        run: npm publish --access public
