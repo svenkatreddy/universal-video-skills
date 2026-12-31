@@ -23,14 +23,20 @@ What works:
   color, and audio drift a little per handoff, and references are the
   brake. Note that some partner surfaces cannot attach references on
   extension; the API can. Check your surface before planning a chain.
-- On surfaces that hand back a snapshot ID for the generation, chain
-  with it: pass the previous segment's snapshot as the resume point
-  for the next one, and say in the prompt which part of the whole
-  piece this segment is ("part 2 of 3, seconds 20 to 40, same people,
-  same room, same light"). Write only this segment's shots, not the
-  whole film again. The snapshot carries context the prompt cannot,
-  but it does not replace the references above. If identity still
-  drifts with both in place, shorten the hops.
+- Chain with the previous segment itself, not a bare ID. On the API
+  that is `previous_video`, sent as a `video_url`, `file_id`, or
+  `video_id`. App surfaces may hand back a snapshot ID instead; use
+  it only where that surface documents it as a resume point, and do
+  not carry an ID from one surface to another. Either way, say in
+  the prompt which part of the whole piece this segment is ("part 2
+  of 3, seconds 20 to 40, same people, same room, same light").
+  Write only this segment's shots, not the whole film again. The
+  previous segment carries context the prompt cannot, but it does
+  not replace the references above.
+- If identity still drifts with both in place, look at where. Drift
+  that grows inside a segment means shorter hops. Drift that jumps
+  at each handoff means the opposite: fewer, longer extensions, so
+  there are fewer handoffs to drift across.
 - Restate the sound bed every hop. Music restarts, ambience shifts,
   and silence fills in unless forbidden again.
 - Plan hop length around 10 seconds. Longer hops drift more and cost

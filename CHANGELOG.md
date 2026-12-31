@@ -4,8 +4,8 @@
 
 - Muse Video 2 app-surface notes in `muse-video-2`: state the
   target duration in the prompt when there is no duration field,
-  keep reference file names ASCII, chain segments with the
-  snapshot ID where the surface returns one, and tell a 403
+  keep reference file names ASCII, chain segments from the
+  previous segment (`previous_video` on the API), and tell a 403
   account block apart from a busy service. POV and talking-head
   prompt shapes added.
 
