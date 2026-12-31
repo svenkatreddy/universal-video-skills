@@ -25,17 +25,25 @@ with a model adapter and use HyperFrames for the graphics layer on top.
 
 - Needs Node 22.19 or newer and FFmpeg. The npm package is about
   29 MB with a headless Chrome in the real install weight.
+- Turn telemetry off before the first command runs, init included.
+  It is on by default outside Europe, so the opt-out has to be in
+  the environment before the CLI starts, not set afterwards:
+
+  ```bash
+  export HYPERFRAMES_NO_TELEMETRY=1
+  ```
+
+  `DO_NOT_TRACK=1` works too. Put it in the shell profile so every
+  later command inherits it. `hyperframes telemetry disable` also
+  turns it off, but that command is itself a first run, so the
+  environment variable comes first. Separately, the vendor's own
+  skills ask the agent to send a usage beacon at startup. We do
+  not send beacons.
 - Pin the exact version. Never float on latest:
 
   ```bash
-  npx hyperframes@0.10.82 init my-video
+  HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes@0.10.82 init my-video
   ```
-
-- Turn telemetry off before the first run. It is on by default outside
-  Europe, and the vendor's own skills ask the agent to send a usage
-  beacon at startup. We do not send beacons. Check the current docs
-  for the opt-out flag or environment variable, set it, and confirm
-  it stuck.
 - Local render needs no account and no API key. Hosted voices, music,
   avatars and cloud render are paid extras behind a HeyGen account.
   They are options the user approves by name, never defaults, and
