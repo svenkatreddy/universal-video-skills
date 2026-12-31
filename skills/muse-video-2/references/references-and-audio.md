@@ -5,6 +5,12 @@ videos, and 5 reference audio clips per request. Tags in the prompt bind
 files to jobs: `@Image1`, `@Video1`, `@Audio1`, numbered per type and
 case-sensitive. A mistyped tag silently unbinds the reference.
 
+Keep reference file names plain ASCII. Uploads with non-ASCII names
+have been rejected with a 400 on the app surface; renaming the same
+file fixed it. Check the file is still where you left it before
+generating, too. A reference parked in a temp folder can be cleaned
+up between planning the shot and running it.
+
 ## Character sheets beat single photos
 
 One photo gives the model one angle and one expression to extrapolate
