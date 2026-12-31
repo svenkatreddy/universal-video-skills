@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-31)
 
+- HyperFrames adapter in `model-adapters`: HTML in, MP4 out for
+  graphics, captions and explainers. Pinned version, telemetry
+  off before the first command, local render by default, hosted
+  options approval-gated, untrusted compositions treated as
+  untrusted code.
 - Muse Video 2 app-surface notes in `muse-video-2`: state the
   target duration in the prompt when there is no duration field,
   keep reference file names ASCII, chain segments from the
