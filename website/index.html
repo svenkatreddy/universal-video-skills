@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Video Skills: teach your AI agent to direct video</title>
+<meta name="description" content="Twelve vendor-neutral skills that teach Muse, Claude, Gemini, Grok, Cursor and Codex to plan, prompt, generate, edit and QA AI video. One install, any model.">
+<link rel="canonical" href="https://svenkatreddy.github.io/universal-video-skills/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Universal Video Skills">
+<meta property="og:description" content="Twelve skills. Every video model. One install. Teach your AI agent to direct video like a production team.">
+<meta property="og:url" content="https://svenkatreddy.github.io/universal-video-skills/">
+<meta property="og:image" content="https://raw.githubusercontent.com/svenkatreddy/universal-video-skills/main/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0e17'/%3E%3Cpolygon points='38,28 76,50 38,72' fill='%23ffb454'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b0e17; --card:#11162a; --card2:#161c36;
+  --ink:#f2f4ff; --muted:#a7aec9; --line:#232a4a;
+  --amber:#ffb454; --rose:#ff6b8a; --teal:#3ee6c4; --violet:#9a7bff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,10,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.logo{font-weight:800;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo:hover{text-decoration:none}
+.logo .play{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--amber),var(--rose));display:grid;place-items:center;color:#14100a;font-size:13px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px}
+nav .links a{color:var(--muted)}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:720px){nav .links a:not(.cta){display:none}}
+.cta{background:linear-gradient(135deg,var(--amber),var(--rose));color:#1a1206!important;font-weight:700;padding:8px 16px;border-radius:999px}
+.cta:hover{text-decoration:none;filter:brightness(1.08)}
+.hero{position:relative;overflow:hidden;padding:86px 0 70px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 380px at 18% -5%,rgba(154,123,255,.28),transparent 65%),
+  radial-gradient(700px 380px at 85% 0%,rgba(255,107,138,.22),transparent 65%),
+  radial-gradient(900px 500px at 50% 115%,rgba(62,230,196,.14),transparent 65%)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(17,22,42,.7)}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.06;letter-spacing:-.02em;margin:26px auto 18px;max-width:880px}
+h1 .grad{background:linear-gradient(92deg,var(--amber),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:760px;margin:0 auto 34px}
+.install{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:16px}
+.cmd{display:flex;align-items:center;gap:12px;background:#0d1122;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dfe6ff;max-width:100%;overflow-x:auto;white-space:nowrap}
+.cmd .dollar{color:var(--teal)}
+.copy{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.copy:hover{border-color:var(--amber)}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px}
+.btn.primary{background:linear-gradient(135deg,var(--amber),var(--rose));color:#1a1206}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(17,22,42,.6)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.heroimg{margin:52px auto 0;max-width:980px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.heroimg img{width:100%;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:38px}
+.stat{background:rgba(17,22,42,.72);border:1px solid var(--line);border-radius:14px;padding:14px 22px;min-width:150px}
+.stat b{display:block;font-size:26px;letter-spacing:-.01em}
+.stat span{color:var(--muted);font-size:13.5px}
+section{padding:78px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.14;letter-spacing:-.015em;margin-bottom:16px;max-width:820px}
+.sub{color:var(--muted);font-size:18px;max-width:780px;margin-bottom:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.skill{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .18s ease,border-color .18s ease}
+.skill:hover{transform:translateY(-3px);border-color:#3a4470}
+.skill .tag{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--teal);display:block;margin-bottom:10px;word-break:break-all}
+.skill h3{font-size:19px;margin-bottom:8px}
+.skill p{color:var(--muted);font-size:15px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.prompt .who{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.prompt blockquote{font-size:18px;line-height:1.55}
+.prompt p{color:var(--muted);font-size:15px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--rose));color:#1a1206;font-weight:800;margin-bottom:14px}
+.step h3{margin-bottom:8px;font-size:18px}
+.step p{color:var(--muted);font-size:15px}
+.step code,.prompt code{background:#0d1122;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13.5px;color:#dfe6ff}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-bottom:56px}
+.show:last-child{margin-bottom:0}
+.show.flip{direction:rtl}.show.flip>*{direction:ltr}
+@media(max-width:820px){.show{grid-template-columns:1fr}}
+.show figure{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.show img{width:100%;display:block}
+.show h3{font-size:26px;margin-bottom:12px;letter-spacing:-.01em}
+.show p{color:var(--muted);margin-bottom:14px}
+.show ul{list-style:none}
+.show li{padding-left:26px;position:relative;color:var(--muted);margin-bottom:8px}
+.show li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.profile{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:radial-gradient(320px 160px at 0% 0%,rgba(154,123,255,.16),transparent 70%),var(--card)}
+.profile h3{font-size:17.5px;margin-bottom:8px}
+.profile p{color:var(--muted);font-size:14.5px}
+.models{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink)}
+.chip b{color:var(--amber)}
+.honest{border:1px solid var(--line);border-radius:20px;padding:32px;background:linear-gradient(180deg,var(--card2),var(--card))}
+.honest p{color:var(--muted);max-width:820px;margin-bottom:12px}
+.honest p:last-child{margin-bottom:0}
+.final{text-align:center;padding:96px 0}
+.final h2{margin-left:auto;margin-right:auto}
+.final .sub{margin-left:auto;margin-right:auto}
+footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+footer .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="play">&#9654;</span>Universal Video Skills</a>
+    <div class="links">
+      <a href="#skills">Skills</a>
+      <a href="#usage">Usage</a>
+      <a href="#examples">Examples</a>
+      <a href="https://www.npmjs.com/package/universal-video-skills">npm</a>
+      <a class="cta" href="https://github.com/svenkatreddy/universal-video-skills">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Twelve skills &middot; every video model &middot; one install</span>
+    <h1>Your AI agent can chat.<br><span class="grad">Now teach it to direct video.</span></h1>
+    <p class="lede">Universal Video Skills is a production team in a folder: story, camera, characters, dialogue, editing, QA and delivery. It works in Muse, Claude, Gemini, Grok, Cursor and Codex, and it refuses to lock you into any single video generator.</p>
+    <div class="install">
+      <div class="cmd"><span class="dollar">$</span><span id="cmd1">npx skills add svenkatreddy/universal-video-skills</span><button class="copy" data-copy="npx skills add svenkatreddy/universal-video-skills">Copy</button></div>
+      <a class="btn primary" href="#usage">See it in action</a>
+    </div>
+    <p style="color:var(--muted);font-size:15px">Also on npm: <code style="color:#dfe6ff">npm install universal-video-skills</code> &middot; MIT licensed &middot; plain English, no build step</p>
+    <div class="heroimg">
+      <img src="https://raw.githubusercontent.com/svenkatreddy/universal-video-skills/main/assets/hero.webp" alt="A video production studio with a storyboard wall, editing timeline, and scenes from many genres" width="2048" height="1152">
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>skills, brief to delivery</span></div>
+      <div class="stat"><b>8+</b><span>generators with adapter sheets</span></div>
+      <div class="stat"><b>30+</b><span>worked examples included</span></div>
+      <div class="stat"><b>5</b><span>gates before anything ships</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Why this exists</p>
+    <h2>Every video skill was welded to one tool. This one took the craft and left the lock-in.</h2>
+    <p class="sub">Prompt grammars, continuity systems, review gates: the good stuff inside model-specific skills could never travel to a different generator. Here the craft is written once, in plain English, and the model-specific bits live in dated adapter sheets you can swap as the landscape moves. Write the prompt once. Translate it for whichever generator you are using today, and the next one tomorrow.</p>
+    <div class="models">
+      <span class="chip"><b>Muse Video 2</b> multi-shot, edits, extension chains</span>
+      <span class="chip"><b>Veo</b> via Google Flow on the web</span>
+      <span class="chip"><b>Sora</b></span>
+      <span class="chip"><b>Kling</b></span>
+      <span class="chip"><b>Runway</b></span>
+      <span class="chip"><b>Pika</b></span>
+      <span class="chip"><b>Luma</b></span>
+      <span class="chip"><b>Hailuo</b></span>
+      <span class="chip"><b>HyperFrames</b> HTML to video</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <p class="kicker">The twelve skills</p>
+    <h2>A whole crew, one folder each.</h2>
+    <p class="sub">Install all twelve for the full pipeline, or take only the roles you need. Each skill is a thin router into deep references, so your agent loads exactly the craft the current step needs and nothing more.</p>
+    <div class="grid">
+      <article class="skill"><span class="tag">video-production</span><h3>The director</h3><p>Start here. One intake, routing to the skill that owns each step, five gates from brief to delivery.</p></article>
+      <article class="skill"><span class="tag">story-and-shots</span><h3>The storyteller</h3><p>Beats, shot lists, storyboards, episode runtime audits, and a fast track for simple jobs.</p></article>
+      <article class="skill"><span class="tag">video-prompt-craft</span><h3>The prompt writer</h3><p>Shot-brief grammar, JSON prompting, negative prompts, and hardening against known failure modes.</p></article>
+      <article class="skill"><span class="tag">cinematic-direction</span><h3>The cinematographer</h3><p>Camera language, lighting and color, blocking, and style lenses that survive across shots.</p></article>
+      <article class="skill"><span class="tag">character-consistency</span><h3>The casting director</h3><p>Asset registry, reference sheets, verbatim descriptions. Same face, same outfit, every clip.</p></article>
+      <article class="skill"><span class="tag">dialogue-and-audio</span><h3>The sound department</h3><p>Voiceover writing and casting, voice cloning with consent records, subtitles, localization, mixing.</p></article>
+      <article class="skill"><span class="tag">editing-existing-footage</span><h3>The editor</h3><p>Transcript-first cuts, written edit plans, local render checks, short-form repurposing.</p></article>
+      <article class="skill"><span class="tag">assembly-and-delivery</span><h3>The finishing suite</h3><p>ffmpeg stitching, transitions, titles, watermarks, loudness, and exports per platform.</p></article>
+      <article class="skill"><span class="tag">model-adapters</span><h3>The translator</h3><p>Per-model sheets that turn one brief into the dialect each generator actually speaks, with cost ledgers.</p></article>
+      <article class="skill"><span class="tag">video-qa</span><h3>The quality gate</h3><p>Per-shot checklists, frame evidence, continuity across joins, written ship or fix verdicts.</p></article>
+      <article class="skill"><span class="tag">muse-google-veo-web</span><h3>The Veo specialist</h3><p>End-to-end Veo via Google Flow on the web: setup, credit budgeting, prompting, full-duration QA.</p></article>
+      <article class="skill"><span class="tag">muse-video-2</span><h3>The Muse specialist</h3><p>Multi-shot prompts, reference binding, extension chains, footage edits, native dialogue, per-second cost control.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="wrap">
+    <p class="kicker">Usage</p>
+    <h2>Install once. Then just ask.</h2>
+    <p class="sub">The skills follow the open Agent Skills format, read natively by 24+ tools. After installing, you talk to your agent the way you would talk to a producer.</p>
+    <div class="steps" style="margin-bottom:44px">
+      <div class="step"><h3>Install</h3><p>Run <code>npx skills add svenkatreddy/universal-video-skills</code>, or grab it from npm and copy the skill folders into your agent.</p></div>
+      <div class="step"><h3>Brief your agent</h3><p>Say what you want to make, where it will play, and your budget. The router skill runs the intake and picks the route.</p></div>
+      <div class="step"><h3>Approve the gates</h3><p>Plan, rights and budget, per-clip QA, verified assembly, delivery. Nothing expensive happens without a checkpoint.</p></div>
+      <div class="step"><h3>Ship it</h3><p>Stitched, mixed, subtitled, exported per platform, with a written QA verdict on the file you actually made.</p></div>
+    </div>
+    <div class="say">
+      <div class="prompt"><p class="who">You say</p><blockquote>&ldquo;Plan a 6 minute narrated episode: 16 beats, one clip per beat, narration first, and price it before we generate anything.&rdquo;</blockquote><p>The serial profile kicks in: beat map, clip budget with a ceiling, attempt caps, dub-ready subtitle cues.</p></div>
+      <div class="prompt"><p class="who">You say</p><blockquote>&ldquo;Turn this interview into three vertical shorts. Score the moments first, show me before you render.&rdquo;</blockquote><p>Transcript-first editing: candidate scoring, boundary snapping, human approval, then the render.</p></div>
+      <div class="prompt"><p class="who">You say</p><blockquote>&ldquo;Same courier character in every shot. Rainy city, neon, sunrise delivery. Generate it on Veo, then show me the QA frames.&rdquo;</blockquote><p>Character locks, a storyboard, the Veo web workflow, and frame evidence before assembly.</p></div>
+      <div class="prompt"><p class="who">You say</p><blockquote>&ldquo;Extend this clip three more hops on Muse Video 2, keep the dialogue, and keep the whole chain under five dollars.&rdquo;</blockquote><p>Extension chain planning with seam rules and a cost ledger that counts retries, not just successes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="examples">
+  <div class="wrap">
+    <p class="kicker">Examples</p>
+    <h2>Consistency is the whole game.</h2>
+    <p class="sub">Anyone can generate one pretty clip. The pack exists for clip fourteen, episode nine, and the third language dub, where faces drift, outfits change, and budgets quietly explode.</p>
+
+    <div class="show">
+      <figure><img src="https://raw.githubusercontent.com/svenkatreddy/universal-video-skills/main/assets/storyboard-example.webp" alt="Eight storyboard frames following a courier through a rainy city to a sunrise delivery" loading="lazy" width="2048" height="1152"></figure>
+      <div>
+        <h3>One character, eight beats</h3>
+        <p>Same face, same red backpack, same teal jacket in every frame, from rainy neon streets to the sunrise delivery. That is the bar the QA skill checks against, with frame evidence, before anything is stitched.</p>
+        <ul>
+          <li>Beats planned before a single credit is spent</li>
+          <li>One unique clip per beat, no looping to fill time</li>
+          <li>Regenerate only the beat that failed, never the episode</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="show flip">
+      <figure><img src="https://raw.githubusercontent.com/svenkatreddy/universal-video-skills/main/assets/character-sheet-example.webp" alt="Character reference sheet with front, side, and three-quarter views, expressions, and costume details" loading="lazy" width="2048" height="1152"></figure>
+      <div>
+        <h3>Lock the design before generation</h3>
+        <p>A reference sheet pins the views, expressions and costume pieces that must not drift. Pair it with a verbatim description block and an asset registry, and your cast survives across clips, episodes and generators.</p>
+        <ul>
+          <li>Front, side and three-quarter views on one sheet</li>
+          <li>Entity locks for characters, props and locations</li>
+          <li>Series-level registry, so episode nine matches episode one</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="show">
+      <figure><img src="https://raw.githubusercontent.com/svenkatreddy/universal-video-skills/main/assets/pipeline.webp" alt="The production pipeline from script to storyboard, generation, editing, QA, and delivery in every aspect ratio" loading="lazy" width="2048" height="1152"></figure>
+      <div>
+        <h3>Script to every screen</h3>
+        <p>Intake, beats, shot lists, locked characters, timed briefs, per-model translation, generation, frame QA, stitch, mix, subtitles, platform exports. The router keeps the whole pipeline in order and tells you which gate you are at.</p>
+        <ul>
+          <li>16:9, 9:16 and 1:1 from the same production</li>
+          <li>Sentence-level subtitle cues shared across language dubs</li>
+          <li>Short-form cuts planned from the same beats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Production profiles</p>
+    <h2>Ready-made shapes for real work.</h2>
+    <p class="sub">Not every job needs the full pipeline. Profiles package the intake defaults, budget math, gates and deliverables for the shapes people actually produce, so your agent loads only what the job needs.</p>
+    <div class="profiles">
+      <div class="profile"><h3>Serial narrated episode</h3><p>Short clips, narration-first timing, credit ceiling with attempt caps, dubs over identical visuals.</p></div>
+      <div class="profile"><h3>Single short</h3><p>Fast track: brief, generate, QA, ship. No ceremony for a ten second clip.</p></div>
+      <div class="profile"><h3>Multi-language dub pack</h3><p>One visual master, many voices. Shared cues, casting records, honest lip-sync rungs.</p></div>
+      <div class="profile"><h3>Talking-head edit</h3><p>Transcript-first cutting with diarization, edit plans and verified local renders.</p></div>
+      <div class="profile"><h3>Product clip</h3><p>Reference-locked product, exact text where it matters, code-rendered graphics when footage is the wrong tool.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Honest limits</p>
+    <h2>What it will not pretend to do.</h2>
+    <div class="honest">
+      <p>This pack does not generate video. It teaches agents to direct it. It cannot make a model do what the model cannot do: readable text, perfect lip sync and complex physics are still hard everywhere.</p>
+      <p>Model specs go stale, so every adapter sheet is dated and honest about it. Budgets include retries and ceilings, consent and rights checks come before reuse, and QA verdicts are written against the rendered file, not the plan. The full list lives in the repo, and reading it before you install is encouraged.</p>
+      <p><a href="https://github.com/svenkatreddy/universal-video-skills/blob/main/docs/honest-limits.md">Read the honest limits</a> &middot; <a href="https://github.com/svenkatreddy/universal-video-skills/tree/main/examples">Browse 30+ worked examples</a> &middot; <a href="https://github.com/svenkatreddy/universal-video-skills/blob/main/docs/install.md">Per-agent install guide</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Give your agent a production team.</h2>
+    <p class="sub">Free, MIT licensed, plain English. Install it, brief your agent, and make the video you have been putting off.</p>
+    <div class="install">
+      <div class="cmd"><span class="dollar">$</span><span>npx skills add svenkatreddy/universal-video-skills</span><button class="copy" data-copy="npx skills add svenkatreddy/universal-video-skills">Copy</button></div>
+    </div>
+    <div class="install">
+      <a class="btn primary" href="https://github.com/svenkatreddy/universal-video-skills">Star it on GitHub</a>
+      <a class="btn ghost" href="https://www.npmjs.com/package/universal-video-skills">Get it on npm</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Universal Video Skills &middot; MIT licensed</span>
+    <div class="links">
+      <a href="https://github.com/svenkatreddy/universal-video-skills">GitHub</a>
+      <a href="https://www.npmjs.com/package/universal-video-skills">npm</a>
+      <a href="https://github.com/svenkatreddy/universal-video-skills/tree/main/examples">Examples</a>
+      <a href="https://github.com/svenkatreddy/universal-video-skills/blob/main/docs/install.md">Install guide</a>
+      <a href="https://github.com/svenkatreddy/universal-video-skills/blob/main/CHANGELOG.md">Changelog</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var text=btn.getAttribute("data-copy");
+    function done(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy";},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>

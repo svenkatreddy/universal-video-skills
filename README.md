@@ -15,6 +15,8 @@ the prompt once, then translate it for whichever generator you are using
 (Muse, Gemini/Veo, Sora, Kling, Runway, Pika, Luma, or Hailuo) with a
 per-model adapter sheet.
 
+Website: https://svenkatreddy.github.io/universal-video-skills/
+
 It works in any agent that reads the open
 [Agent Skills](https://agentskills.io) format: Claude Code, Muse,
 Gemini CLI, Grok, Cursor, Codex, and the rest.
