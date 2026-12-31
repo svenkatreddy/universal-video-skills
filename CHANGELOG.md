@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 (2026-12-31)
+
+- No skill changes. Releases now publish from GitHub Actions
+  through npm trusted publishing, so there is no manual approval
+  step and no long-lived token. This patch is the first release
+  on the new route.
+
 ## 0.4.0 (2026-12-31)
 
 - HyperFrames adapter in `model-adapters`: HTML in, MP4 out for
