@@ -33,10 +33,11 @@ with a model adapter and use HyperFrames for the graphics layer on top.
   export HYPERFRAMES_NO_TELEMETRY=1
   ```
 
-  `DO_NOT_TRACK=1` works too. Put it in the shell profile so every
-  later command inherits it. `hyperframes telemetry disable` also
-  turns it off, but that command is itself a first run, so the
-  environment variable comes first. Separately, the vendor's own
+  `export DO_NOT_TRACK=1` works too. Put the export in the shell
+  profile so every later command inherits it.
+  `npx hyperframes@0.10.82 telemetry disable` also turns it off,
+  but that command is itself a first run, so the environment
+  variable comes first. Separately, the vendor's own
   skills ask the agent to send a usage beacon at startup. We do
   not send beacons.
 - Pin the exact version. Never float on latest:
