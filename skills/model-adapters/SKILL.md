@@ -1,6 +1,6 @@
 ---
 name: model-adapters
-description: Translate a finished shot-brief into per-model instructions for Muse, Gemini/Veo, Sora, Kling, Runway, Pika, Luma, and Hailuo. Constraint sheets, prompt quirks, and what to verify. Use after the prompt is written, before generating.
+description: Translate a finished shot-brief into per-model instructions for Muse, Gemini/Veo, Sora, Kling, Runway, Pika, Luma, and Hailuo, plus HyperFrames for HTML-rendered graphics video. Constraint sheets, prompt quirks, and what to verify. Use after the prompt is written, before generating.
 ---
 
 # Model Adapters
@@ -36,6 +36,7 @@ in, model-ready instructions out.
 | Pika | `references/pika.md` | Quick social clips, effects |
 | Luma (Dream Machine) | `references/luma.md` | Natural camera motion |
 | Hailuo / MiniMax | `references/hailuo.md` | Character acting, Chinese-language content |
+| HyperFrames (HeyGen) | `references/hyperframes.md` | Not a model: HTML in, MP4 out. Graphics, captions, explainers, exact text |
 
 Choosing which model runs which stage, capability matrices, estimates,
 and the cost ledger: `references/model-routing-and-cost.md`.
